@@ -36,7 +36,10 @@ def string(data, key, low, high, optional=False, strip=True):
 def integer(data, key, low, high, default=None, query=False):
     value = data.get(key, default)
     if query and isinstance(value, str) and re.fullmatch(r"[0-9]+", value):
-        value = int(value)
+        digits = value.lstrip('0') or '0'
+        # Reject out-of-range input before Python's integer-string size limit.
+        if len(digits) <= len(str(high)):
+            value = int(digits)
     if type(value) is not int or not low <= value <= high:
         fail(key, f"{key} phải là số nguyên từ {low} đến {high}")
     return value

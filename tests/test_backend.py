@@ -111,6 +111,9 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(len(self.call(self.public, "GET", "/api/categories")), 4)
         result = self.call(self.public, "GET", "/api/products?search=INTEL&category_id=1&brand=intel&sort=price_asc")
         prices = [x["price"] for x in result["items"]]
+        self.assertEqual(result["total"], 15)
+        self.assertEqual(len(result["items"]), 12)
+        self.assertTrue(all(x["category_id"] == 1 and x["brand"] == "Intel" and "intel" in x["name"].casefold() for x in result["items"]))
         self.assertEqual(prices, sorted(prices))
         for query in ("page=0", "page_size=51", "min_price=20&max_price=10", "sort=bad", "category_id=9", "page=1.5"):
             self.call(self.public, "GET", "/api/products?"+query, expected=400)
@@ -120,6 +123,14 @@ class BackendTests(unittest.TestCase):
         self.call(self.public, "GET", "/api/products/4", expected=404)
         self.assertEqual(self.call(self.customer, "GET", f"/api/orders/{order['id']}")["items"][0]["product_name"], "Intel Core i5-12400F")
         self.assertEqual(self.call(self.public, "GET", "/api/products")["total"], 99)
+
+    def test_query_integer_extreme_length(self):
+        for key in ('page', 'page_size', 'category_id', 'min_price', 'max_price'):
+            with self.subTest(field=key):
+                response = self.call(self.public, 'GET', '/api/products?' + key + '=' + '9'*5000, expected=400)
+                self.assertIn(key, response['errors'])
+        result = self.call(self.public, 'GET', '/api/products?page=' + '0'*5000 + '1')
+        self.assertEqual(result['page'], 1)
 
     def test_cart_limits_and_ownership(self):
         self.call(self.customer, "POST", "/api/cart/items", {"product_id": 1, "quantity": 1}, 409)

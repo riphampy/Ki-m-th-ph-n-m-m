@@ -1,0 +1,238 @@
+test_TC01_login_customer (qa.selenium_suite.ShopUI.test_TC01_login_customer) ... ok
+test_TC02_login_admin (qa.selenium_suite.ShopUI.test_TC02_login_admin) ... ok
+test_TC03_login_wrong (qa.selenium_suite.ShopUI.test_TC03_login_wrong) ... ok
+test_TC04_register_valid (qa.selenium_suite.ShopUI.test_TC04_register_valid) ... ERROR
+test_TC05_register_duplicate (qa.selenium_suite.ShopUI.test_TC05_register_duplicate) ... ok
+test_TC06_register_password_short (qa.selenium_suite.ShopUI.test_TC06_register_password_short) ... ok
+test_TC07_customer_admin_denied (qa.selenium_suite.ShopUI.test_TC07_customer_admin_denied) ... ok
+test_TC08_search (qa.selenium_suite.ShopUI.test_TC08_search) ... ok
+test_TC09_search_empty (qa.selenium_suite.ShopUI.test_TC09_search_empty) ... ok
+test_TC10_price_filter (qa.selenium_suite.ShopUI.test_TC10_price_filter) ... ok
+test_TC11_filter_invalid (qa.selenium_suite.ShopUI.test_TC11_filter_invalid) ... ok
+test_TC12_cart_update (qa.selenium_suite.ShopUI.test_TC12_cart_update) ... ERROR
+test_TC13_cart_quantity_zero (qa.selenium_suite.ShopUI.test_TC13_cart_quantity_zero) ... ERROR
+test_TC14_cart_quantity_ten (qa.selenium_suite.ShopUI.test_TC14_cart_quantity_ten) ... ERROR
+test_TC15_cart_quantity_eleven (qa.selenium_suite.ShopUI.test_TC15_cart_quantity_eleven) ... ERROR
+test_TC16_cart_delete (qa.selenium_suite.ShopUI.test_TC16_cart_delete) ... ERROR
+test_TC17_checkout_cancel (qa.selenium_suite.ShopUI.test_TC17_checkout_cancel) ... ERROR
+test_TC18_profile_update (qa.selenium_suite.ShopUI.test_TC18_profile_update) ... ERROR
+test_TC19_product_create (qa.selenium_suite.ShopUI.test_TC19_product_create) ... ok
+test_TC20_product_edit (qa.selenium_suite.ShopUI.test_TC20_product_edit) ... ok
+test_TC21_product_delete (qa.selenium_suite.ShopUI.test_TC21_product_delete) ... ok
+test_TC22_product_invalid_price (qa.selenium_suite.ShopUI.test_TC22_product_invalid_price) ... ok
+test_TC23_receipt (qa.selenium_suite.ShopUI.test_TC23_receipt) ... ok
+test_TC24_revenue (qa.selenium_suite.ShopUI.test_TC24_revenue) ... ok
+test_TC25_user_lock_unlock (qa.selenium_suite.ShopUI.test_TC25_user_lock_unlock) ... ERROR
+
+======================================================================
+ERROR: test_TC04_register_valid (qa.selenium_suite.ShopUI.test_TC04_register_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 122, in test_TC04_register_valid
+    self.text_is('toast-message', 'Đăng ký thành công')
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in text_is
+    self.wait.until(lambda _: self.el(tid).text == expected)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+======================================================================
+ERROR: test_TC12_cart_update (qa.selenium_suite.ShopUI.test_TC12_cart_update)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 178, in test_TC12_cart_update
+    self.add()
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 80, in add
+    self.text_is('toast-message', 'Đã thêm sản phẩm vào giỏ')
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in text_is
+    self.wait.until(lambda _: self.el(tid).text == expected)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in <lambda>
+    self.wait.until(lambda _: self.el(tid).text == expected)
+                              ^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 41, in el
+    return self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, f'[data-testid="{tid}"]')))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+======================================================================
+ERROR: test_TC13_cart_quantity_zero (qa.selenium_suite.ShopUI.test_TC13_cart_quantity_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 190, in test_TC13_cart_quantity_zero
+    self.add()
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 80, in add
+    self.text_is('toast-message', 'Đã thêm sản phẩm vào giỏ')
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in text_is
+    self.wait.until(lambda _: self.el(tid).text == expected)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in <lambda>
+    self.wait.until(lambda _: self.el(tid).text == expected)
+                              ^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 41, in el
+    return self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, f'[data-testid="{tid}"]')))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+======================================================================
+ERROR: test_TC14_cart_quantity_ten (qa.selenium_suite.ShopUI.test_TC14_cart_quantity_ten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 201, in test_TC14_cart_quantity_ten
+    self.add(10)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 80, in add
+    self.text_is('toast-message', 'Đã thêm sản phẩm vào giỏ')
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in text_is
+    self.wait.until(lambda _: self.el(tid).text == expected)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in <lambda>
+    self.wait.until(lambda _: self.el(tid).text == expected)
+                              ^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 41, in el
+    return self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, f'[data-testid="{tid}"]')))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+======================================================================
+ERROR: test_TC15_cart_quantity_eleven (qa.selenium_suite.ShopUI.test_TC15_cart_quantity_eleven)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 211, in test_TC15_cart_quantity_eleven
+    self.text_is('product-quantity-error', 'quantity phải là số nguyên từ 1 đến 10')
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in text_is
+    self.wait.until(lambda _: self.el(tid).text == expected)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in <lambda>
+    self.wait.until(lambda _: self.el(tid).text == expected)
+                              ^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 41, in el
+    return self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, f'[data-testid="{tid}"]')))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+======================================================================
+ERROR: test_TC16_cart_delete (qa.selenium_suite.ShopUI.test_TC16_cart_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 217, in test_TC16_cart_delete
+    self.add()
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 80, in add
+    self.text_is('toast-message', 'Đã thêm sản phẩm vào giỏ')
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in text_is
+    self.wait.until(lambda _: self.el(tid).text == expected)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in <lambda>
+    self.wait.until(lambda _: self.el(tid).text == expected)
+                              ^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 41, in el
+    return self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, f'[data-testid="{tid}"]')))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+======================================================================
+ERROR: test_TC17_checkout_cancel (qa.selenium_suite.ShopUI.test_TC17_checkout_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 226, in test_TC17_checkout_cancel
+    self.add(2)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 80, in add
+    self.text_is('toast-message', 'Đã thêm sản phẩm vào giỏ')
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in text_is
+    self.wait.until(lambda _: self.el(tid).text == expected)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in <lambda>
+    self.wait.until(lambda _: self.el(tid).text == expected)
+                              ^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 41, in el
+    return self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, f'[data-testid="{tid}"]')))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+======================================================================
+ERROR: test_TC18_profile_update (qa.selenium_suite.ShopUI.test_TC18_profile_update)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 245, in test_TC18_profile_update
+    self.text_is('nav-user-name', 'Khách QA cập nhật')
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 56, in text_is
+    self.wait.until(lambda _: self.el(tid).text == expected)
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+======================================================================
+ERROR: test_TC25_user_lock_unlock (qa.selenium_suite.ShopUI.test_TC25_user_lock_unlock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 318, in test_TC25_user_lock_unlock
+    self.login()
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 70, in login
+    self.fill('login-email-input', email or ('admin@test.com' if admin else 'customer1@test.com'))
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 50, in fill
+    element = self.el(tid)
+              ^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\selenium_suite.py", line 41, in el
+    return self.wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, f'[data-testid="{tid}"]')))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff798c09cf5]
+	(No symbol) [0x7ff798b09540]
+	(No symbol) [0x7ff798992763]
+	(No symbol) [0x7ff7991ee5d1]
+	(No symbol) [0x7ff7991ee82c]
+	(No symbol) [0x7ff79921c787]
+	(No symbol) [0x7ff7989c5481]
+	(No symbol) [0x7ff7989ab389]
+	(No symbol) [0x7ff7989ac6b3]
+	(No symbol) [0x7ff7990d52e1]
+	(No symbol) [0x7ff7990fc54b]
+	(No symbol) [0x7ff7990f0c00]
+	(No symbol) [0x7ff798d32f3e]
+	(No symbol) [0x7ff798b18d85]
+	(No symbol) [0x7ff798b13424]
+	(No symbol) [0x7ff798b135b4]
+	(No symbol) [0x7ff798afc7ec]
+	(No symbol) [0x7ffe68037374]
+	(No symbol) [0x7ffe696fcc91]
+
+
+----------------------------------------------------------------------
+Ran 25 tests in 244.791s
+
+FAILED (errors=9)

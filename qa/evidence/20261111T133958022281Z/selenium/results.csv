@@ -1,0 +1,26 @@
+﻿id,status,seconds,actual,detail,evidence
+TC01,Pass,4.429,nav-user-name: Khách hàng 1,,TC01.png
+TC02,Pass,5.512,nav-user-name: Quản trị viên,,TC02.png
+TC03,Pass,5.372,login-error-message: Email hoặc mật khẩu không đúng,,TC03.png
+TC04,Pass,5.306,toast-message: Đăng ký thành công; nav-user-name: Người kiểm thử,,TC04.png
+TC05,Pass,5.393,register-email-error: Email đã được sử dụng,,TC05.png
+TC06,Pass,5.33,register-password-error: Mật khẩu phải có từ 8 đến 32 ký tự,,TC06.png
+TC07,Pass,5.442,access-denied-message: Bạn không có quyền truy cập,,TC07.png
+TC08,Pass,5.344,product-card-name-4: Intel Core i5-12400F,,TC08.png
+TC09,Pass,5.349,index-empty-message: Không tìm thấy sản phẩm phù hợp,,TC09.png
+TC10,Pass,5.196,product-card-price-4: 3000000 VND; product-card-price-5: 3400000 VND,,TC10.png
+TC11,Pass,5.483,filter-min-price-error: Giá tối thiểu không được lớn hơn giá tối đa,,TC11.png
+TC12,Pass,6.33,toast-message: Đã thêm sản phẩm vào giỏ; cart-item-subtotal-4: 6000000 VND; cart-total-amount: 6000000 VND; cart-total-amount: 6000000 VND,,TC12.png
+TC13,Pass,5.893,toast-message: Đã thêm sản phẩm vào giỏ; cart-item-4-quantity-error: quantity phải là số nguyên từ 1 đến 10; cart-total-amount: 3000000 VND,,TC13.png
+TC14,Pass,5.537,toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 30000000 VND,,TC14.png
+TC15,Pass,6.376,product-quantity-error: quantity phải là số nguyên từ 1 đến 10; cart-total-amount: 0 VND,,TC15.png
+TC16,Pass,6.383,toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 0 VND,,TC16.png
+TC17,Pass,7.262,toast-message: Đã thêm sản phẩm vào giỏ; checkout-total-amount: 6000000 VND; order-status-11: Chờ xác nhận; order-detail-quantity-4: 2; order-detail-total-amount: 6000000 VND; order-status-11: Đã hủy; cart-total-amount: 0 VND,,TC17.png
+TC18,Pass,5.218,nav-user-name: Khách QA cập nhật,,TC18.png
+TC19,Pass,6.385,admin-product-name-101: CPU Selenium QA; admin-product-price-101: 1000 VND; admin-product-stock-101: 10; product-name-text: CPU Selenium QA,,TC19.png
+TC20,Pass,6.361,admin-product-price-4: 4500000 VND; product-price-amount: 4500000 VND,,TC20.png
+TC21,Pass,4.707,admin-products-count: 0 sản phẩm đang bán; product-page-error-message: Không tìm thấy dữ liệu hoặc sản phẩm đã bị xóa,,TC21.png
+TC22,Pass,5.38,admin-product-price-error: price phải là số nguyên từ 1000 đến 500000000,,TC22.png
+TC23,Pass,6.471,admin-inventory-quantity-1: 3; admin-inventory-cost-1: 1000 VND; product-stock-quantity: Còn 106 sản phẩm,,TC23.png
+TC24,Pass,5.334,admin-report-total-amount: 22800000 VND; admin-report-revenue-amount-2026-01-06: 4200000 VND; admin-report-revenue-amount-2026-01-11: 18600000 VND; admin-report-order-count-2026-01-06: 1; admin-report-order-count-2026-01-11: 1,,TC24.png
+TC25,Pass,7.43,admin-user-status-2: Đã khóa; admin-user-status-2: Đang hoạt động; nav-user-name: Khách hàng 1,,TC25.png

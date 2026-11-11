@@ -1,0 +1,30 @@
+test_TC01_login_customer (qa.selenium_suite.ShopUI.test_TC01_login_customer) ... ok
+test_TC02_login_admin (qa.selenium_suite.ShopUI.test_TC02_login_admin) ... ok
+test_TC03_login_wrong (qa.selenium_suite.ShopUI.test_TC03_login_wrong) ... ok
+test_TC04_register_valid (qa.selenium_suite.ShopUI.test_TC04_register_valid) ... ok
+test_TC05_register_duplicate (qa.selenium_suite.ShopUI.test_TC05_register_duplicate) ... ok
+test_TC06_register_password_short (qa.selenium_suite.ShopUI.test_TC06_register_password_short) ... ok
+test_TC07_customer_admin_denied (qa.selenium_suite.ShopUI.test_TC07_customer_admin_denied) ... ok
+test_TC08_search (qa.selenium_suite.ShopUI.test_TC08_search) ... ok
+test_TC09_search_empty (qa.selenium_suite.ShopUI.test_TC09_search_empty) ... ok
+test_TC10_price_filter (qa.selenium_suite.ShopUI.test_TC10_price_filter) ... ok
+test_TC11_filter_invalid (qa.selenium_suite.ShopUI.test_TC11_filter_invalid) ... ok
+test_TC12_cart_update (qa.selenium_suite.ShopUI.test_TC12_cart_update) ... ok
+test_TC13_cart_quantity_zero (qa.selenium_suite.ShopUI.test_TC13_cart_quantity_zero) ... ok
+test_TC14_cart_quantity_ten (qa.selenium_suite.ShopUI.test_TC14_cart_quantity_ten) ... ok
+test_TC15_cart_quantity_eleven (qa.selenium_suite.ShopUI.test_TC15_cart_quantity_eleven) ... ok
+test_TC16_cart_delete (qa.selenium_suite.ShopUI.test_TC16_cart_delete) ... ok
+test_TC17_checkout_cancel (qa.selenium_suite.ShopUI.test_TC17_checkout_cancel) ... ok
+test_TC18_profile_update (qa.selenium_suite.ShopUI.test_TC18_profile_update) ... ok
+test_TC19_product_create (qa.selenium_suite.ShopUI.test_TC19_product_create) ... ok
+test_TC20_product_edit (qa.selenium_suite.ShopUI.test_TC20_product_edit) ... ok
+test_TC21_product_delete (qa.selenium_suite.ShopUI.test_TC21_product_delete) ... ok
+test_TC22_product_invalid_price (qa.selenium_suite.ShopUI.test_TC22_product_invalid_price) ... ok
+test_TC23_receipt (qa.selenium_suite.ShopUI.test_TC23_receipt) ... ok
+test_TC24_revenue (qa.selenium_suite.ShopUI.test_TC24_revenue) ... ok
+test_TC25_user_lock_unlock (qa.selenium_suite.ShopUI.test_TC25_user_lock_unlock) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 143.224s
+
+OK

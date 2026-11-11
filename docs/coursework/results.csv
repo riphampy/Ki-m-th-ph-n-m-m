@@ -1,0 +1,37 @@
+﻿id,scenario,requirements,tool,status,actual,reason,evidence,automation
+TC01,SC01,BR08 BR10,Selenium,Pass,nav-user-name: Khách hàng 1,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC01_*
+TC02,SC01,BR10,Selenium,Pass,nav-user-name: Quản trị viên,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC02_*
+TC03,SC01,BR08,Selenium,Pass,login-error-message: Email hoặc mật khẩu không đúng,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC03_*
+TC04,SC01,BR03 BR04 BR05 BR06 BR07,Selenium,Pass,toast-message: Đăng ký thành công; nav-user-name: Người kiểm thử,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC04_*
+TC05,SC01,BR04,Selenium,Pass,register-email-error: Email đã được sử dụng,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC05_*
+TC06,SC01,BR06,Selenium,Pass,register-password-error: Mật khẩu phải có từ 8 đến 32 ký tự,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC06_*
+TC07,SC02,BR02 BR10,Selenium,Pass,access-denied-message: Bạn không có quyền truy cập,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC07_*
+TC08,SC03,BR18,Selenium,Pass,product-card-name-4: Intel Core i5-12400F,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC08_*
+TC09,SC03,BR18,Selenium,Pass,index-empty-message: Không tìm thấy sản phẩm phù hợp,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC09_*
+TC10,SC03,BR18 BR19,Selenium,Pass,product-card-price-4: 3000000 VND; product-card-price-5: 3400000 VND,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC10_*
+TC11,SC03,BR18,Selenium,Pass,filter-min-price-error: Giá tối thiểu không được lớn hơn giá tối đa,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC11_*
+TC12,SC04,BR21 BR22,Selenium,Pass,toast-message: Đã thêm sản phẩm vào giỏ; cart-item-subtotal-4: 6000000 VND; cart-total-amount: 6000000 VND; cart-total-amount: 6000000 VND,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC12_*
+TC13,SC04,BR22,Selenium,Pass,toast-message: Đã thêm sản phẩm vào giỏ; cart-item-4-quantity-error: quantity phải là số nguyên từ 1 đến 10; cart-total-amount: 3000000 VND,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC13_*
+TC14,SC04,BR22,Selenium,Pass,toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 30000000 VND,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC14_*
+TC15,SC04,BR22,Selenium,Pass,product-quantity-error: quantity phải là số nguyên từ 1 đến 10; cart-total-amount: 0 VND,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC15_*
+TC16,SC04,BR23,Selenium,Pass,toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 0 VND,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC16_*
+TC17,SC05,BR24 BR25 BR28,Selenium,Pass,toast-message: Đã thêm sản phẩm vào giỏ; checkout-total-amount: 6000000 VND; order-status-11: Chờ xác nhận; order-detail-quantity-4: 2; order-detail-total-amount: 6000000 VND; order-status-11: Đã hủy; cart-total-amount: 0 VND,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC17_*
+TC18,SC06,BR11,Selenium,Pass,nav-user-name: Khách QA cập nhật,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC18_*
+TC19,SC07,BR13 BR14 BR15,Selenium,Pass,admin-product-name-101: CPU Selenium QA; admin-product-price-101: 1000 VND; admin-product-stock-101: 10; product-name-text: CPU Selenium QA,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC19_*
+TC20,SC07,BR14,Selenium,Pass,admin-product-price-4: 4500000 VND; product-price-amount: 4500000 VND,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC20_*
+TC21,SC07,BR17,Selenium,Pass,admin-products-count: 0 sản phẩm đang bán; product-page-error-message: Không tìm thấy dữ liệu hoặc sản phẩm đã bị xóa,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC21_*
+TC22,SC07,BR14,Selenium,Pass,admin-product-price-error: price phải là số nguyên từ 1000 đến 500000000,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC22_*
+TC23,SC08,BR32,Selenium,Pass,admin-inventory-quantity-1: 3; admin-inventory-cost-1: 1000 VND; product-stock-quantity: Còn 106 sản phẩm,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC23_*
+TC24,SC09,BR38 BR39,Selenium,Pass,admin-report-total-amount: 22800000 VND; admin-report-revenue-amount-2026-01-06: 4200000 VND; admin-report-revenue-amount-2026-01-11: 18600000 VND; admin-report-order-count-2026-01-06: 1; admin-report-order-count-2026-01-11: 1,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC24_*
+TC25,SC10,BR09,Selenium,Pass,admin-user-status-2: Đã khóa; admin-user-status-2: Đang hoạt động; nav-user-name: Khách hàng 1,,qa/evidence/20261111T133958022281Z/selenium,qa/selenium_suite.py::test_TC25_*
+TC26,SC02,BR02 BR10,JMeter,Pass,"TC26 guest admin forbidden: HTTP 401, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC26
+TC27,SC11,BR02 BR20,JMeter,Pass,"TC27 pagination huge integer: HTTP 400, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC27
+TC28,SC02,BR02 BR10,JMeter,Pass,"TC28 customer admin forbidden: HTTP 403, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC28
+TC29,SC11,BR22,JMeter,Pass,"TC29 cart quantity type: HTTP 400, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC29
+TC30,SC04,BR21 BR22,JMeter,Pass,"TC30 cart add totals: HTTP 201, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC30
+TC31,SC05,BR24 BR25,JMeter,Pass,"TC31 checkout COD: HTTP 201, success=true, ; TC31 checkout clears cart: HTTP 200, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC31
+TC32,SC05,BR26,JMeter,Pass,"TC32 reject skipped status: HTTP 409, success=true, ; TC32 status unchanged: HTTP 200, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC32
+TC33,SC05,BR27,JMeter,Pass,"TC33 confirm order: HTTP 200, success=true, ; TC33 stock decremented: HTTP 200, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC33
+TC34,SC05,BR29 BR30,JMeter,Pass,"TC34 cancel confirmed: HTTP 200, success=true, ; TC34 stock restored: HTTP 200, success=true, ; TC34 repeated cancel rejected: HTTP 409, success=true, ; TC34 stock restored once: HTTP 200, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC34
+TC35,SC09,BR38 BR39,JMeter,Pass,"TC35 revenue seed oracle: HTTP 200, success=true, ",,qa/evidence/20261111T133958022281Z/functional,qa/jmeter/functional.jmx::TC35
+TC36,SC12,BR17 BR20 NFR01,JMeter,Pass,"TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ",,qa/evidence/20261111T133958022281Z/load,qa/jmeter/catalog-load.jmx::TC36

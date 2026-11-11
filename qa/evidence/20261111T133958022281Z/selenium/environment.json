@@ -1,0 +1,27 @@
+{
+  "started_utc": "20261111T133523082342Z",
+  "duration_seconds": 143.228,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.11.0",
+  "selenium": "4.52.0",
+  "flask": "3.1.3",
+  "waitress": "3.0.2",
+  "chrome": "157.0.8103.50",
+  "chromedriver": "157.0.8103.50 (049750111b1e5c11565c792b2aeed5541f332bad-refs/branch-heads/8103_38@{#8})",
+  "commit": "825e5b4778b16f5d46bad67e24e1b56d3aa295e9",
+  "source_sha256": {
+    "qa\\selenium_suite.py": "c2cf31aa1cd26817afa0c1319b29389e59991cd8a40d6a4e3a4ebcaafd791c87",
+    "app\\__init__.py": "496aa25531961f92c26f7f41efc950f1ac5b88702334fd6ee56dfbdc87cb5138",
+    "app\\api_docs.py": "2de7bfabc2cf14dd3dbb61efe5080b5b04cd97e4c370f01ca4c98e99c1a83dbb",
+    "app\\auth.py": "3188fa71fdea3454b65aaaff32bb00d716ffde5326d758f614e7ce82c4064e38",
+    "app\\core.py": "829ae58420575e159357098a320f449500be9ca3f40a6e8aac37a34e165e302a",
+    "app\\inventory.py": "91dd99ec71fa314c3b47986f169c9dfa7a4a67b67769df52f124e2ec8d6b6f97",
+    "app\\models.py": "806a468016cf791f8e457d807faf2e6a72cddd64c511bf948938e42d5b293460",
+    "app\\orders.py": "386864da4f36817e13bb77cf5ae7855e52da4181a7749f8993b43174a747439f",
+    "app\\products.py": "745c0be4920e59e46d392eee2354ead1bc264c36d39102dd9e584930af7e98c3",
+    "app\\reports.py": "72852049feed8abe606cc21f1b031a422d09cc1e8ff809bcaf3500b5f5ca1bfd",
+    "app\\reviews.py": "cb678d1bf6971223e30c0ceb3ca1e853730c5779b4f2f8edbc073afb23f7404d",
+    "app\\seed.py": "f8d605a7a2e9933f83aca83f6ed0c495381d062695b280badc65bffd48da9ca4"
+  },
+  "database": "temporary isolated database reset before each TC"
+}

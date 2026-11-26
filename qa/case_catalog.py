@@ -38,7 +38,7 @@ ROWS = [
 ('TC16','SC04','BR23','Xóa dòng giỏ','ID4; quantity=1','Login; thêm; mở giỏ; xóa; xác nhận','Không còn dòng ID4; total=0','Luồng xóa'),
 ('TC17','SC05','BR24 BR25 BR28','Đặt COD và hủy đơn PENDING','ID4; quantity=2; thông tin giao hàng seed','Login; thêm 2; checkout; xác nhận; xem đơn11; hủy; xác nhận; mở giỏ','Đơn11 Chờ xác nhận, quantity=2, total=6000000; sau hủy Đã hủy; giỏ=0','Chuyển trạng thái'),
 ('TC18','SC06','BR11','Cập nhật tên hồ sơ','Khách QA cập nhật','Login; hồ sơ; sửa tên; lưu; tải lại','Tên điều hướng và input sau tải lại đều Khách QA cập nhật','Lưu dữ liệu'),
-('TC19','SC07','BR13 BR14 BR15','Thêm sản phẩm giá biên thấp','CPU Selenium QA; QA; CPU; price=1000; stock=10','Admin; sản phẩm; thêm; nhập; lưu; mở chi tiết101','ID101 đúng tên; price=1000; stock=10; chi tiết công khai tồn tại','Biên hợp lệ 1000'),
+('TC19','SC07','BR13 BR14 BR15','Thêm sản phẩm giá biên thấp','CPU Playwright QA; QA; CPU; price=1000; stock=10','Admin; sản phẩm; thêm; nhập; lưu; mở chi tiết101','ID101 đúng tên; price=1000; stock=10; chi tiết công khai tồn tại','Biên hợp lệ 1000'),
 ('TC20','SC07','BR14','Sửa giá sản phẩm','ID4; price=4500000','Admin; tìm i5-12400f; sửa giá; lưu; mở chi tiết4','Giá quản trị và công khai đều 4500000','Cập nhật'),
 ('TC21','SC07','BR17','Xóa mềm sản phẩm','ID4','Admin; tìm i5-12400f; xóa; xác nhận; mở chi tiết4','Danh sách tìm kiếm 0 sản phẩm; Không tìm thấy dữ liệu hoặc sản phẩm đã bị xóa','Xóa mềm'),
 ('TC22','SC07','BR14','Giá dưới biên','Form TC19 nhưng price=999','Admin; thêm sản phẩm; nhập; lưu','price phải là số nguyên từ 1000 đến 500000000','Biên 999'),
@@ -69,11 +69,11 @@ def main():
     md = '# Test cases\n\nNguồn oracle: `docs/BUSINESS_RULES.md` và hợp đồng UI. Thiết kế được tách khỏi kết quả chạy; không ghi đè expected bằng actual.\n\nNFR01 là mục tiêu đề xuất cho bài tập trên localhost, không phải SLA của khách hàng: tải đọc 10 users × 10 loops, ramp 5s, lỗi 0%, p95 ≤ 2000ms. Không suy rộng thành năng lực production.\n\n'
     for row in ROWS:
         code, sc, br, objective, data, steps, expected, technique = row
-        tool = 'Selenium' if int(code[2:]) <= 25 else 'JMeter'
-        pre = 'Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.' if tool == 'Selenium' else 'Server QA database tạm; functional.jmx chạy tuần tự từ reset. TC30→TC31→TC32→TC33→TC34 dùng chung giỏ/đơn11. Không chạy lẻ sample phụ thuộc.'
+        tool = 'Playwright' if int(code[2:]) <= 25 else 'JMeter'
+        pre = 'Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.' if tool == 'Playwright' else 'Server QA database tạm; functional.jmx chạy tuần tự từ reset. TC30→TC31→TC32→TC33→TC34 dùng chung giỏ/đơn11. Không chạy lẻ sample phụ thuộc.'
         if code == 'TC36':
-            pre = 'Server QA database tạm sạch riêng; không chạy Selenium hoặc tác vụ ghi đồng thời; Waitress16threads; ghi cấu hình máy trước chạy.'
-        case = dict(id=code, scenario=sc, requirements=br, objective=objective, preconditions=pre, data=data, steps=steps, expected=expected, criteria='Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.', technique=technique, tool=tool, automation='qa/selenium_suite.py::test_' + code + '_*' if tool == 'Selenium' else 'qa/jmeter/' + ('catalog-load.jmx' if code == 'TC36' else 'functional.jmx') + '::' + code)
+            pre = 'Server QA database tạm sạch riêng; không chạy Playwright hoặc tác vụ ghi đồng thời; Waitress16threads; ghi cấu hình máy trước chạy.'
+        case = dict(id=code, scenario=sc, requirements=br, objective=objective, preconditions=pre, data=data, steps=steps, expected=expected, criteria='Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.', technique=technique, tool=tool, automation='qa/playwright_suite.py::test_' + code + '_*' if tool == 'Playwright' else 'qa/jmeter/' + ('catalog-load.jmx' if code == 'TC36' else 'functional.jmx') + '::' + code)
         cases.append(case)
         md += f'## {code} {objective}\n\n' + '\n'.join(f'- **{label}:** {case[key]}' for key, label in [('scenario','Scenario'),('requirements','Yêu cầu'),('preconditions','Tiền điều kiện'),('data','Dữ liệu'),('steps','Các bước theo thứ tự'),('expected','Kết quả mong đợi'),('criteria','Tiêu chí'),('technique','Kỹ thuật'),('automation','Tự động hóa')]) + '\n\n'
     (out/'TEST_CASES.md').write_text(md, encoding='utf-8')

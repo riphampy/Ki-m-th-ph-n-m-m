@@ -24,7 +24,7 @@ Nêu khách chưa đăng nhập, CUSTOMER, ADMIN. Tóm tắt kiến trúc HTML/C
 
 Giải thích ngắn test plan/scenario/case, assertion, equivalence partitioning, boundary value analysis, chuyển trạng thái, hồi quy [1]. Ví dụ quantity: 0,1,2,10,11; giá:999,1000. Đây là tập biên chọn lọc, không tuyên bố bao phủ mọi biên.
 
-Chọn Selenium WebDriver + Python unittest cho UI, JMeter cho API và tải đọc. Phân biệt Selenium thao tác trình duyệt với JMeter gửi HTTP, không chạy JavaScript giao diện. `unittest` chỉ tổ chức ca chạy và assertion; test gọi Flask/DB không tự động trở thành unit test thuần [2][3][4].
+Chọn Playwright Python + unittest cho UI, JMeter cho API và tải đọc. Phân biệt Playwright thao tác trình duyệt với JMeter gửi HTTP, không chạy JavaScript giao diện. `unittest` chỉ tổ chức ca chạy và assertion; test gọi Flask/DB không tự động trở thành unit test thuần [2][3][4].
 
 ## 2 Lập kế hoạch kiểm thử — 2,5 điểm
 
@@ -44,11 +44,11 @@ Dùng `TEST_CASES.md` hoặc `test-cases.csv` làm phụ lục. Trình bày vài
 
 ### 3.1 Chuẩn bị — 0,5 điểm
 
-Dùng `RUN_GUIDE.md`, ghi đúng phiên bản trong `environment.json` của lần chạy. Chụp cấu hình trình duyệt/công cụ khi cần. Giải thích server và DB tạm, reset từng case Selenium, chạy JMeter tuần tự. Đưa lệnh đủ để máy khác chạy lại.
+Dùng `RUN_GUIDE.md`, ghi đúng phiên bản trong `environment.json` của lần chạy. Chụp cấu hình trình duyệt/công cụ khi cần. Giải thích server và DB tạm, reset từng case Playwright, chạy JMeter tuần tự. Đưa lệnh đủ để máy khác chạy lại.
 
 ### 3.2 Thực hiện tự động — 1,5 điểm
 
-Trình bày mã assertion TC12: kiểm tra quantity=2 và subtotal/total=6.000.000, tải lại vẫn giữ. Trình bày JMeter Cookie Manager, HTTP Request, JSR223 Assertion và expected negative status. Chụp cây test plan JMeter, kết quả Selenium và dashboard thực tế. Không dùng ảnh thao tác thay thế assertion.
+Trình bày mã assertion TC12: kiểm tra quantity=2 và subtotal/total=6.000.000, tải lại vẫn giữ. Trình bày JMeter Cookie Manager, HTTP Request, JSR223 Assertion và expected negative status. Chụp cây test plan JMeter, kết quả Playwright và dashboard thực tế. Không dùng ảnh thao tác thay thế assertion.
 
 ### 3.3 Ghi nhận kết quả — 0,5 điểm
 
@@ -56,7 +56,7 @@ Dùng `RESULTS.md` và `results.csv` sau lần chạy được chọn. Ghi Pass/
 
 ### 3.4 Đánh giá công cụ — 0,5 điểm
 
-Dựa trên thời gian và vấn đề thực tế: Selenium cần chờ UI, locator và profile browser; JMeter có JTL/dashboard nhưng phải tự kiểm tra JSON. Ghi p95, tải, ramp, số mẫu và môi trường cùng nhau. Không so sánh nhanh hơn kiểm thử thủ công khi chưa đo cùng phạm vi. Chưa chạy lại nhiều lần thì không khẳng định ổn định tuyệt đối.
+Dựa trên thời gian và vấn đề thực tế: Playwright cần chờ UI, locator và profile browser; JMeter có JTL/dashboard nhưng phải tự kiểm tra JSON. Ghi p95, tải, ramp, số mẫu và môi trường cùng nhau. Không so sánh nhanh hơn kiểm thử thủ công khi chưa đo cùng phạm vi. Chưa chạy lại nhiều lần thì không khẳng định ổn định tuyệt đối.
 
 ## 4 Kết luận và hướng phát triển — 1,0 điểm
 
@@ -77,7 +77,7 @@ Gắn từng đề xuất với giới hạn: thêm biên mật khẩu/địa ch
 
 [1] ISTQB, CTFL Syllabus v4.0.1, mục 1 về kiểm thử, 4.2 về kỹ thuật hộp đen: https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
 
-[2] Selenium, Getting started và Selenium Manager: https://www.selenium.dev/documentation/webdriver/getting_started/ ; https://www.selenium.dev/documentation/selenium_manager/
+[2] Playwright Python, Installation và Assertions: https://playwright.dev/python/docs/intro ; https://playwright.dev/python/docs/test-assertions
 
 [3] Python 3.11, unittest: https://docs.python.org/3.11/library/unittest.html
 
@@ -85,4 +85,4 @@ Gắn từng đề xuất với giới hạn: thêm biên mật khẩu/địa ch
 
 [5] Quy tắc nghiệp vụ của dự án: `docs/BUSINESS_RULES.md`; mã nguồn https://github.com/riphampy/Ki-m-th-ph-n-m-m (nhóm ghi commit đã dùng).
 
-Ghi ngày truy cập nguồn và định dạng trích dẫn nhất quán. Phụ lục: case catalog, nguồn Selenium/JMX, hướng dẫn, kết quả, bug report. Đánh số Bảng 2.1, Hình 3.1… và dẫn chiếu trong nội dung.
+Ghi ngày truy cập nguồn và định dạng trích dẫn nhất quán. Phụ lục: case catalog, nguồn Playwright/JMX, hướng dẫn, kết quả, bug report. Đánh số Bảng 2.1, Hình 3.1… và dẫn chiếu trong nội dung.

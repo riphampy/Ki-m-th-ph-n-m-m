@@ -1,0 +1,202 @@
+[
+  {
+    "id": "TC01",
+    "status": "Pass",
+    "seconds": 1.215,
+    "actual": "nav-user-name: Khách hàng 1",
+    "detail": "",
+    "evidence": "TC01.png"
+  },
+  {
+    "id": "TC02",
+    "status": "Pass",
+    "seconds": 1.021,
+    "actual": "nav-user-name: Quản trị viên",
+    "detail": "",
+    "evidence": "TC02.png"
+  },
+  {
+    "id": "TC03",
+    "status": "Pass",
+    "seconds": 0.854,
+    "actual": "login-error-message: Email hoặc mật khẩu không đúng",
+    "detail": "",
+    "evidence": "TC03.png"
+  },
+  {
+    "id": "TC04",
+    "status": "Pass",
+    "seconds": 1.309,
+    "actual": "toast-message: Đăng ký thành công; nav-user-name: Người kiểm thử",
+    "detail": "",
+    "evidence": "TC04.png"
+  },
+  {
+    "id": "TC05",
+    "status": "Pass",
+    "seconds": 0.93,
+    "actual": "register-email-error: Email đã được sử dụng",
+    "detail": "",
+    "evidence": "TC05.png"
+  },
+  {
+    "id": "TC06",
+    "status": "Pass",
+    "seconds": 0.868,
+    "actual": "register-password-error: Mật khẩu phải có từ 8 đến 32 ký tự",
+    "detail": "",
+    "evidence": "TC06.png"
+  },
+  {
+    "id": "TC07",
+    "status": "Pass",
+    "seconds": 0.958,
+    "actual": "access-denied-message: Bạn không có quyền truy cập",
+    "detail": "",
+    "evidence": "TC07.png"
+  },
+  {
+    "id": "TC08",
+    "status": "Pass",
+    "seconds": 0.868,
+    "actual": "product-card-name-4: Intel Core i5-12400F",
+    "detail": "",
+    "evidence": "TC08.png"
+  },
+  {
+    "id": "TC09",
+    "status": "Pass",
+    "seconds": 0.85,
+    "actual": "index-empty-message: Không tìm thấy sản phẩm phù hợp",
+    "detail": "",
+    "evidence": "TC09.png"
+  },
+  {
+    "id": "TC10",
+    "status": "Pass",
+    "seconds": 0.889,
+    "actual": "product-card-price-4: 3000000 VND; product-card-price-5: 3400000 VND",
+    "detail": "",
+    "evidence": "TC10.png"
+  },
+  {
+    "id": "TC11",
+    "status": "Pass",
+    "seconds": 0.932,
+    "actual": "filter-min-price-error: Giá tối thiểu không được lớn hơn giá tối đa",
+    "detail": "",
+    "evidence": "TC11.png"
+  },
+  {
+    "id": "TC12",
+    "status": "Pass",
+    "seconds": 1.257,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; cart-item-subtotal-4: 6000000 VND; cart-total-amount: 6000000 VND; cart-total-amount: 6000000 VND",
+    "detail": "",
+    "evidence": "TC12.png"
+  },
+  {
+    "id": "TC13",
+    "status": "Pass",
+    "seconds": 1.248,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; cart-item-4-quantity-error: quantity phải là số nguyên từ 1 đến 10; cart-total-amount: 3000000 VND",
+    "detail": "",
+    "evidence": "TC13.png"
+  },
+  {
+    "id": "TC14",
+    "status": "Pass",
+    "seconds": 1.104,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 30000000 VND",
+    "detail": "",
+    "evidence": "TC14.png"
+  },
+  {
+    "id": "TC15",
+    "status": "Pass",
+    "seconds": 1.077,
+    "actual": "product-quantity-error: quantity phải là số nguyên từ 1 đến 10; cart-total-amount: 0 VND",
+    "detail": "",
+    "evidence": "TC15.png"
+  },
+  {
+    "id": "TC16",
+    "status": "Fail",
+    "seconds": 1.063,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ",
+    "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\Admin\\Downloads\\Kiểm thử phần mềm\\pc-parts-shop\\qa\\playwright_suite.py\", line 223, in test_TC16_cart_delete\n    self.money_is('cart-total-amount', 0)\n  File \"C:\\Users\\Admin\\Downloads\\Kiểm thử phần mềm\\pc-parts-shop\\qa\\playwright_suite.py\", line 69, in money_is\n    self.assertEqual(int(re.sub(r'\\D', '', locator.inner_text())), expected)\nAssertionError: 3000000 != 0\n",
+    "evidence": "console.log"
+  },
+  {
+    "id": "TC17",
+    "status": "Pass",
+    "seconds": 1.303,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; checkout-total-amount: 6000000 VND; order-status-11: Chờ xác nhận; order-detail-quantity-4: 2; order-detail-total-amount: 6000000 VND; order-status-11: Đã hủy; cart-total-amount: 0 VND",
+    "detail": "",
+    "evidence": "TC17.png"
+  },
+  {
+    "id": "TC18",
+    "status": "Pass",
+    "seconds": 1.087,
+    "actual": "nav-user-name: Khách QA cập nhật",
+    "detail": "",
+    "evidence": "TC18.png"
+  },
+  {
+    "id": "TC19",
+    "status": "Pass",
+    "seconds": 1.211,
+    "actual": "admin-product-name-101: CPU Playwright QA; admin-product-price-101: 1000 VND; admin-product-stock-101: 10; product-name-text: CPU Playwright QA",
+    "detail": "",
+    "evidence": "TC19.png"
+  },
+  {
+    "id": "TC20",
+    "status": "Pass",
+    "seconds": 1.241,
+    "actual": "admin-product-price-4: 4500000 VND; product-price-amount: 4500000 VND",
+    "detail": "",
+    "evidence": "TC20.png"
+  },
+  {
+    "id": "TC21",
+    "status": "Pass",
+    "seconds": 1.249,
+    "actual": "admin-products-count: 0 sản phẩm đang bán; product-page-error-message: Không tìm thấy dữ liệu hoặc sản phẩm đã bị xóa",
+    "detail": "",
+    "evidence": "TC21.png"
+  },
+  {
+    "id": "TC22",
+    "status": "Pass",
+    "seconds": 1.146,
+    "actual": "admin-product-price-error: price phải là số nguyên từ 1000 đến 500000000",
+    "detail": "",
+    "evidence": "TC22.png"
+  },
+  {
+    "id": "TC23",
+    "status": "Pass",
+    "seconds": 1.228,
+    "actual": "admin-inventory-quantity-1: 3; admin-inventory-cost-1: 1000 VND; product-stock-quantity: Còn 106 sản phẩm",
+    "detail": "",
+    "evidence": "TC23.png"
+  },
+  {
+    "id": "TC24",
+    "status": "Pass",
+    "seconds": 1.066,
+    "actual": "admin-report-total-amount: 22800000 VND; admin-report-revenue-amount-2026-01-06: 4200000 VND; admin-report-revenue-amount-2026-01-11: 18600000 VND; admin-report-order-count-2026-01-06: 1; admin-report-order-count-2026-01-11: 1",
+    "detail": "",
+    "evidence": "TC24.png"
+  },
+  {
+    "id": "TC25",
+    "status": "Pass",
+    "seconds": 1.57,
+    "actual": "admin-user-status-2: Đã khóa; admin-user-status-2: Đang hoạt động; nav-user-name: Khách hàng 1",
+    "detail": "",
+    "evidence": "TC25.png"
+  }
+]

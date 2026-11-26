@@ -4,11 +4,12 @@ Backend Flask + Flask-SQLAlchemy + SQLite, chạy bằng Waitress. Có 36 API ng
 
 ## Bộ bài tập lớn kiểm thử
 
-Xem [docs/coursework/README.md](docs/coursework/README.md): outline theo thang điểm, Test Plan, 12 scenario, 36 test case, mã Selenium/JMeter, hướng dẫn chạy, kết quả và bug report. Bộ mới bổ sung kiểm thử tự động UI/API/tải vào các kiểm tra backend trước đây. Không cần chạy server demo: runner tạo server và database tạm riêng.
+Xem [docs/coursework/README.md](docs/coursework/README.md): outline theo thang điểm, Test Plan, 12 scenario, 36 test case, mã Playwright/JMeter, hướng dẫn chạy, kết quả và bug report. Bộ mới bổ sung kiểm thử tự động UI/API/tải vào các kiểm tra backend trước đây. Không cần chạy server demo: runner tạo server và database tạm riêng.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-test.txt
-.\.venv\Scripts\python.exe -X utf8 -m qa.run_selenium
+.\.venv\Scripts\python.exe -X utf8 -m playwright install chromium
+.\.venv\Scripts\python.exe -X utf8 -m qa.run_playwright
 .\.venv\Scripts\python.exe -X utf8 -m qa.run_jmeter --plan functional
 .\.venv\Scripts\python.exe -X utf8 -m qa.run_jmeter --plan catalog-load
 ```
@@ -130,7 +131,7 @@ Hoặc chỉ chạy smoke test ngắn theo đề bài:
 
 Test dùng DB tạm, không xóa `shop.db`. Bao phủ đăng ký → đăng nhập → giỏ → đặt đơn → xác nhận → trừ kho → hủy → hoàn kho, validation, phân quyền, báo cáo, reset, API prod, và 100 request HTTP qua Waitress. Test đồng thời xác nhận 2 đơn tranh 1 sản phẩm kiểm tra không bán quá kho.
 
-Đã có bộ Selenium và JMeter trong `qa/`, liên kết TC trong `docs/coursework/`. Locator được mô tả trong `docs/UI_LOCATORS.md`. Request ghi SQLite được tuần tự hóa; kết quả thử 100 request không phải cam kết throughput cho mọi kịch bản.
+Đã có bộ Playwright và JMeter trong `qa/`, liên kết TC trong `docs/coursework/`. Locator được mô tả trong `docs/UI_LOCATORS.md`. Request ghi SQLite được tuần tự hóa; kết quả thử 100 request không phải cam kết throughput cho mọi kịch bản.
 
 ## Cấu trúc
 
@@ -193,5 +194,5 @@ Không cần Node.js, npm hoặc build step để sử dụng. Flask phục vụ
 - Toast không tự ẩn; có nút Đóng. Xóa/hủy/khóa dùng dialog HTML; loading hiện trong suốt các request đang chờ.
 - Ngày giờ hiển thị theo giờ Việt Nam; khoảng báo cáo vẫn tính theo UTC. Dashboard mặc định từ 01/01 năm hiện tại đến hôm nay.
 - Minh họa linh kiện là SVG theo danh mục, không phải ảnh model thực; không tải ảnh/font ngoài.
-- Đã kiểm tra thủ công bằng trình duyệt các luồng chính; bộ Selenium bổ sung sau đó ở `qa/selenium_suite.py`, kết quả ở `docs/coursework/RESULTS.md`.
+- Đã kiểm tra thủ công bằng trình duyệt các luồng chính; bộ Playwright bổ sung sau đó ở `qa/playwright_suite.py`, kết quả ở `docs/coursework/RESULTS.md`.
 - Dữ liệu kiểm tra giao diện đã tạo tài khoản `frontend.qa.20261111@test.com`, đơn #11 (hủy), đơn #12 (hoàn thành), phiếu nhập #1 và sản phẩm #101 (đã xóa mềm). Có thể gọi API reset theo phần trên để trở về seed chuẩn trước bài test; không reset tự động sau khi kiểm tra để tránh xóa dữ liệu người dùng.

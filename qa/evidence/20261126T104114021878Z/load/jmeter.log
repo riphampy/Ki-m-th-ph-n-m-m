@@ -1,0 +1,162 @@
+2026-11-11 20:39:05,022 INFO o.a.j.u.JMeterUtils: Setting Locale to en_US
+2026-11-11 20:39:06,633 INFO o.a.j.JMeter: Loading user properties from: C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.tools\apache-jmeter-5.6.3\bin\user.properties
+2026-11-11 20:39:06,634 INFO o.a.j.JMeter: Loading system properties from: C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.tools\apache-jmeter-5.6.3\bin\system.properties
+2026-11-11 20:39:06,634 INFO o.a.j.JMeter: Setting JMeter property: host=127.0.0.1
+2026-11-11 20:39:06,634 INFO o.a.j.JMeter: Setting JMeter property: port=52953
+2026-11-11 20:39:06,634 INFO o.a.j.JMeter: Setting JMeter property: users=10
+2026-11-11 20:39:06,634 INFO o.a.j.JMeter: Setting JMeter property: loops=10
+2026-11-11 20:39:06,634 INFO o.a.j.JMeter: Setting JMeter property: ramp=5
+2026-11-11 20:39:06,634 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.assertion_results_failure_message=true
+2026-11-11 20:39:06,638 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-11-11 20:39:06,638 INFO o.a.j.JMeter: Version 5.6.3
+2026-11-11 20:39:06,638 INFO o.a.j.JMeter: java.version=17.0.12
+2026-11-11 20:39:06,638 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+2026-11-11 20:39:06,638 INFO o.a.j.JMeter: os.name=Windows 10
+2026-11-11 20:39:06,638 INFO o.a.j.JMeter: os.arch=amd64
+2026-11-11 20:39:06,638 INFO o.a.j.JMeter: os.version=10.0
+2026-11-11 20:39:06,638 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-11-11 20:39:06,639 INFO o.a.j.JMeter: java.awt.headless=true
+2026-11-11 20:39:06,639 INFO o.a.j.JMeter: Max memory     =6425673728
+2026-11-11 20:39:06,639 INFO o.a.j.JMeter: Available Processors =12
+2026-11-11 20:39:06,644 INFO o.a.j.JMeter: Default Locale=English (United States)
+2026-11-11 20:39:06,644 INFO o.a.j.JMeter: JMeter  Locale=English (United States)
+2026-11-11 20:39:06,646 INFO o.a.j.JMeter: JMeterHome=C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.tools\apache-jmeter-5.6.3
+2026-11-11 20:39:06,646 INFO o.a.j.JMeter: user.dir  =C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop
+2026-11-11 20:39:06,646 INFO o.a.j.JMeter: PWD       =C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop
+2026-11-11 20:39:17,226 INFO o.a.j.JMeter: IP: 26.86.1.226 Name: DESKTOP-J0P32TL FullName: DESKTOP-J0P32TL
+2026-11-11 20:39:17,235 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\results\jmeter-catalog-load-20261111T133904059553Z\dashboard'
+2026-11-11 20:39:17,236 INFO o.a.j.s.FileServer: Default base='C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop'
+2026-11-11 20:39:17,237 INFO o.a.j.s.FileServer: Set new base='C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\jmeter'
+2026-11-11 20:39:17,365 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-11-11 20:39:17,383 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-11-11 20:39:17,386 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-11-11 20:39:17,389 INFO o.a.j.s.SaveService: Loading file: qa\jmeter\catalog-load.jmx
+2026-11-11 20:39:17,418 INFO o.a.j.p.h.c.CookieManager: Settings: Delete null: true Check: true Allow variable: true Save: false Prefix: COOKIE_
+2026-11-11 20:39:17,431 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-11 20:39:17,431 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-11 20:39:17,431 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-11 20:39:17,431 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-11 20:39:17,431 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-11-11 20:39:17,431 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-11-11 20:39:17,452 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-11-11 20:39:17,460 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-11-11 20:39:17,461 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: qa\results\jmeter-catalog-load-20261111T133904059553Z\samples.jtl
+2026-11-11 20:39:17,461 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.tools\apache-jmeter-5.6.3\bin\reportgenerator.properties
+2026-11-11 20:39:17,461 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-11-11 20:39:17,465 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-11-11 20:39:17,466 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-11-11 20:39:17,466 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-11-11 20:39:17,466 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-11-11 20:39:17,467 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-11-11 20:39:17,467 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-11-11 20:39:17,467 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-11-11 20:39:17,467 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-11-11 20:39:17,470 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-11-11 20:39:17,473 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,473 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,473 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,474 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,474 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,474 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,474 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,474 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,474 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,475 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-11-11 20:39:17,475 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-11-11 20:39:17,475 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-11-11 20:39:17,475 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-11-11 20:39:17,476 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-11-11 20:39:17,476 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-11-11 20:39:17,476 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-11-11 20:39:17,486 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-11-11 20:39:17,486 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-11 20:39:17,486 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-11 20:39:17,489 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-11-11 20:39:17,490 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-11-11 20:39:17,698 INFO o.a.j.JMeter: Running test (1794404357698)
+2026-11-11 20:39:17,714 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : TC36 catalog read load
+2026-11-11 20:39:17,714 INFO o.a.j.e.StandardJMeterEngine: Starting 10 threads for group TC36 catalog read load.
+2026-11-11 20:39:17,714 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-11-11 20:39:17,714 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=10 ramp-up=5 delayedStart=false
+2026-11-11 20:39:17,718 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-1
+2026-11-11 20:39:17,719 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-11-11 20:39:17,719 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-11-11 20:39:17,728 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = DESKTOP-J0P32TL
+2026-11-11 20:39:17,731 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-11-11 20:39:17,732 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-11-11 20:39:17,732 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-11-11 20:39:17,732 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-11-11 20:39:17,732 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-11-11 20:39:18,218 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-2
+2026-11-11 20:39:18,342 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-2
+2026-11-11 20:39:18,342 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-2
+2026-11-11 20:39:18,349 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-1
+2026-11-11 20:39:18,349 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-1
+2026-11-11 20:39:18,716 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-3
+2026-11-11 20:39:18,774 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-3
+2026-11-11 20:39:18,774 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-3
+2026-11-11 20:39:19,216 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-4
+2026-11-11 20:39:19,279 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-4
+2026-11-11 20:39:19,280 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-4
+2026-11-11 20:39:19,715 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-5
+2026-11-11 20:39:19,773 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-5
+2026-11-11 20:39:19,773 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-5
+2026-11-11 20:39:20,214 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-6
+2026-11-11 20:39:20,269 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-6
+2026-11-11 20:39:20,269 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-6
+2026-11-11 20:39:20,715 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-7
+2026-11-11 20:39:20,777 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-7
+2026-11-11 20:39:20,777 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-7
+2026-11-11 20:39:21,215 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-8
+2026-11-11 20:39:21,271 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-8
+2026-11-11 20:39:21,271 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-8
+2026-11-11 20:39:21,715 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-9
+2026-11-11 20:39:21,772 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-9
+2026-11-11 20:39:21,772 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-9
+2026-11-11 20:39:22,214 INFO o.a.j.t.JMeterThread: Thread started: TC36 catalog read load 1-10
+2026-11-11 20:39:22,276 INFO o.a.j.t.JMeterThread: Thread is done: TC36 catalog read load 1-10
+2026-11-11 20:39:22,276 INFO o.a.j.t.JMeterThread: Thread finished: TC36 catalog read load 1-10
+2026-11-11 20:39:22,276 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-11-11 20:39:22,279 INFO o.a.j.r.Summariser: summary =    100 in 00:00:05 =   21.8/s Avg:     6 Min:     4 Max:    34 Err:     0 (0.00%)
+2026-11-11 20:39:22,279 INFO o.a.j.JMeter: Generating Dashboard
+2026-11-11 20:39:22,279 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-11-11 20:39:22,288 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-11-11 20:39:30,347 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-11-11 20:39:30,347 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-11-11 20:39:30,348 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-11-11 20:39:30,348 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-11-11 20:39:30,351 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-11-11 20:39:30,353 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-11-11 20:39:30,353 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-11-11 20:39:30,353 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-11-11 20:39:30,365 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-11-11 20:39:30,365 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-11-11 20:39:30,366 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-11-11 20:39:30,366 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 700 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 1500 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 300 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 100 samples
+2026-11-11 20:39:30,368 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 100 samples produced in 8s 64 ms on channel 0
+2026-11-11 20:39:30,368 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-11-11 20:39:30,427 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-11-11 20:39:30,427 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-11-11 20:39:30,427 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-11-11 20:39:30,427 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-11-11 20:39:30,428 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\results\jmeter-catalog-load-20261111T133904059553Z\dashboard\statistics.json
+2026-11-11 20:39:30,455 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-11-11 20:39:30,457 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\results\jmeter-catalog-load-20261111T133904059553Z\dashboard
+2026-11-11 20:39:30,529 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\results\jmeter-catalog-load-20261111T133904059553Z\dashboard, creating folder structure
+2026-11-11 20:39:30,530 INFO o.a.j.r.d.TemplateVisitor: Copying folder from 'C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\.tools\apache-jmeter-5.6.3\bin\report-template' to 'C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\results\jmeter-catalog-load-20261111T133904059553Z\dashboard', got message: C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\results\jmeter-catalog-load-20261111T133904059553Z\dashboard, found non empty folder with following content [C:\Users\Admin\Downloads\Kiểm thử phần mềm\pc-parts-shop\qa\results\jmeter-catalog-load-20261111T133904059553Z\dashboard\statistics.json], will be ignored
+2026-11-11 20:39:30,754 INFO o.a.j.JMeter: Dashboard generated

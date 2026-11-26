@@ -8,301 +8,301 @@ NFR01 là mục tiêu đề xuất cho bài tập trên localhost, không phải
 
 - **Scenario:** SC01
 - **Yêu cầu:** BR08 BR10
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** customer1@test.com / Customer@123
 - **Các bước theo thứ tự:** Mở login; nhập email/mật khẩu; bấm Đăng nhập
 - **Kết quả mong đợi:** Đến index.html; tên Khách hàng 1; có liên kết Giỏ hàng
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Phân vùng hợp lệ
-- **Tự động hóa:** qa/selenium_suite.py::test_TC01_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC01_*
 
 ## TC02 Đăng nhập ADMIN
 
 - **Scenario:** SC01
 - **Yêu cầu:** BR10
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** admin@test.com / Admin@123
 - **Các bước theo thứ tự:** Mở login; đăng nhập admin
 - **Kết quả mong đợi:** Đến admin/index.html; tên Quản trị viên; có quản lý sản phẩm
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Phân vùng vai trò
-- **Tự động hóa:** qa/selenium_suite.py::test_TC02_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC02_*
 
 ## TC03 Mật khẩu sai
 
 - **Scenario:** SC01
 - **Yêu cầu:** BR08
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** customer1@test.com / wrong
 - **Các bước theo thứ tự:** Mở login; gửi thông tin sai một lần
 - **Kết quả mong đợi:** Ở login.html; hiện Email hoặc mật khẩu không đúng
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Phân vùng không hợp lệ
-- **Tự động hóa:** qa/selenium_suite.py::test_TC03_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC03_*
 
 ## TC04 Đăng ký và đăng nhập tài khoản mới
 
 - **Scenario:** SC01
 - **Yêu cầu:** BR03 BR04 BR05 BR06 BR07
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** Người kiểm thử; ui.qa@test.com; Testing@123; 0912345678; 123 Nguyễn Trãi, Hà Nội
 - **Các bước theo thứ tự:** Điền đủ form đăng ký; gửi; đăng nhập bằng tài khoản mới
 - **Kết quả mong đợi:** Đến login.html; Đăng ký thành công; sau login hiện Người kiểm thử
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Luồng hợp lệ
-- **Tự động hóa:** qa/selenium_suite.py::test_TC04_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC04_*
 
 ## TC05 Email trùng không phân biệt hoa thường
 
 - **Scenario:** SC01
 - **Yêu cầu:** BR04
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** Form hợp lệ như TC04 nhưng email CUSTOMER1@TEST.COM
 - **Các bước theo thứ tự:** Điền form; gửi
 - **Kết quả mong đợi:** Lỗi email: Email đã được sử dụng
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Phân vùng trùng
-- **Tự động hóa:** qa/selenium_suite.py::test_TC05_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC05_*
 
 ## TC06 Mật khẩu dưới biên
 
 - **Scenario:** SC01
 - **Yêu cầu:** BR06
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** Form TC04 nhưng password Abcd1!a (7 ký tự)
 - **Các bước theo thứ tự:** Điền form; gửi
 - **Kết quả mong đợi:** Lỗi password: Mật khẩu phải có từ 8 đến 32 ký tự
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Giá trị biên 7 < 8
-- **Tự động hóa:** qa/selenium_suite.py::test_TC06_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC06_*
 
 ## TC07 Chặn giao diện ADMIN với CUSTOMER
 
 - **Scenario:** SC02
 - **Yêu cầu:** BR02 BR10
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** customer1@test.com
 - **Các bước theo thứ tự:** Đăng nhập; mở admin/products.html
 - **Kết quả mong đợi:** Bạn không có quyền truy cập; không có nút thêm sản phẩm
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Bảng quyền
-- **Tự động hóa:** qa/selenium_suite.py::test_TC07_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC07_*
 
 ## TC08 Tìm không phân biệt hoa thường
 
 - **Scenario:** SC03
 - **Yêu cầu:** BR18
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** i5-12400f
 - **Các bước theo thứ tự:** Mở index; nhập tìm kiếm; bấm Tìm kiếm
 - **Kết quả mong đợi:** Đúng 1 thẻ Intel Core i5-12400F, ID4
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Phân vùng tìm kiếm
-- **Tự động hóa:** qa/selenium_suite.py::test_TC08_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC08_*
 
 ## TC09 Không có kết quả
 
 - **Scenario:** SC03
 - **Yêu cầu:** BR18
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** NO_SUCH_PART_QA
 - **Các bước theo thứ tự:** Tìm từ khóa
 - **Kết quả mong đợi:** Không tìm thấy sản phẩm phù hợp; 0 thẻ sản phẩm
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Phân vùng rỗng
-- **Tự động hóa:** qa/selenium_suite.py::test_TC09_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC09_*
 
 ## TC10 Lọc kết hợp và bao gồm biên
 
 - **Scenario:** SC03
 - **Yêu cầu:** BR18 BR19
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** CPU=1; Intel; min=3000000; max=3400000; price_asc
 - **Các bước theo thứ tự:** Chọn danh mục/hãng; nhập giá; chọn tăng dần; áp dụng
 - **Kết quả mong đợi:** Đúng 2 thẻ theo thứ tự ID4 giá 3000000, ID5 giá 3400000
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Biên bao gồm và kết hợp điều kiện
-- **Tự động hóa:** qa/selenium_suite.py::test_TC10_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC10_*
 
 ## TC11 Khoảng giá đảo ngược
 
 - **Scenario:** SC03
 - **Yêu cầu:** BR18
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** min=2000; max=1000
 - **Các bước theo thứ tự:** Nhập giá; áp dụng
 - **Kết quả mong đợi:** Giá tối thiểu không được lớn hơn giá tối đa
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Phân vùng không hợp lệ
-- **Tự động hóa:** qa/selenium_suite.py::test_TC11_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC11_*
 
 ## TC12 Cập nhật số lượng và tổng tiền
 
 - **Scenario:** SC04
 - **Yêu cầu:** BR21 BR22
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4 đơn giá 3000000; từ 1 lên 2
 - **Các bước theo thứ tự:** Login; thêm 1; mở giỏ; sửa 2; cập nhật; tải lại
 - **Kết quả mong đợi:** quantity=2; subtotal=6000000; total=6000000; tải lại vẫn đúng
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Luồng cập nhật và lưu dữ liệu
-- **Tự động hóa:** qa/selenium_suite.py::test_TC12_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC12_*
 
 ## TC13 Số lượng dưới biên
 
 - **Scenario:** SC04
 - **Yêu cầu:** BR22
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4 đang có 1; sửa 0
 - **Các bước theo thứ tự:** Login; thêm 1; sửa 0; cập nhật; tải lại
 - **Kết quả mong đợi:** quantity phải là số nguyên từ 1 đến 10; dữ liệu vẫn 1 và total=3000000
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Biên 0 < 1
-- **Tự động hóa:** qa/selenium_suite.py::test_TC13_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC13_*
 
 ## TC14 Số lượng biên trên hợp lệ
 
 - **Scenario:** SC04
 - **Yêu cầu:** BR22
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4; quantity=10
 - **Các bước theo thứ tự:** Login; thêm 10; mở giỏ
 - **Kết quả mong đợi:** quantity=10; total=30000000
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Biên 10
-- **Tự động hóa:** qa/selenium_suite.py::test_TC14_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC14_*
 
 ## TC15 Số lượng vượt biên
 
 - **Scenario:** SC04
 - **Yêu cầu:** BR22
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4; quantity=11
 - **Các bước theo thứ tự:** Login; ở chi tiết nhập 11; thêm; mở giỏ
 - **Kết quả mong đợi:** quantity phải là số nguyên từ 1 đến 10; giỏ total=0
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Biên 11 > 10
-- **Tự động hóa:** qa/selenium_suite.py::test_TC15_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC15_*
 
 ## TC16 Xóa dòng giỏ
 
 - **Scenario:** SC04
 - **Yêu cầu:** BR23
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4; quantity=1
 - **Các bước theo thứ tự:** Login; thêm; mở giỏ; xóa; xác nhận
 - **Kết quả mong đợi:** Không còn dòng ID4; total=0
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Luồng xóa
-- **Tự động hóa:** qa/selenium_suite.py::test_TC16_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC16_*
 
 ## TC17 Đặt COD và hủy đơn PENDING
 
 - **Scenario:** SC05
 - **Yêu cầu:** BR24 BR25 BR28
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4; quantity=2; thông tin giao hàng seed
 - **Các bước theo thứ tự:** Login; thêm 2; checkout; xác nhận; xem đơn11; hủy; xác nhận; mở giỏ
 - **Kết quả mong đợi:** Đơn11 Chờ xác nhận, quantity=2, total=6000000; sau hủy Đã hủy; giỏ=0
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Chuyển trạng thái
-- **Tự động hóa:** qa/selenium_suite.py::test_TC17_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC17_*
 
 ## TC18 Cập nhật tên hồ sơ
 
 - **Scenario:** SC06
 - **Yêu cầu:** BR11
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** Khách QA cập nhật
 - **Các bước theo thứ tự:** Login; hồ sơ; sửa tên; lưu; tải lại
 - **Kết quả mong đợi:** Tên điều hướng và input sau tải lại đều Khách QA cập nhật
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Lưu dữ liệu
-- **Tự động hóa:** qa/selenium_suite.py::test_TC18_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC18_*
 
 ## TC19 Thêm sản phẩm giá biên thấp
 
 - **Scenario:** SC07
 - **Yêu cầu:** BR13 BR14 BR15
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
-- **Dữ liệu:** CPU Selenium QA; QA; CPU; price=1000; stock=10
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Dữ liệu:** CPU Playwright QA; QA; CPU; price=1000; stock=10
 - **Các bước theo thứ tự:** Admin; sản phẩm; thêm; nhập; lưu; mở chi tiết101
 - **Kết quả mong đợi:** ID101 đúng tên; price=1000; stock=10; chi tiết công khai tồn tại
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Biên hợp lệ 1000
-- **Tự động hóa:** qa/selenium_suite.py::test_TC19_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC19_*
 
 ## TC20 Sửa giá sản phẩm
 
 - **Scenario:** SC07
 - **Yêu cầu:** BR14
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4; price=4500000
 - **Các bước theo thứ tự:** Admin; tìm i5-12400f; sửa giá; lưu; mở chi tiết4
 - **Kết quả mong đợi:** Giá quản trị và công khai đều 4500000
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Cập nhật
-- **Tự động hóa:** qa/selenium_suite.py::test_TC20_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC20_*
 
 ## TC21 Xóa mềm sản phẩm
 
 - **Scenario:** SC07
 - **Yêu cầu:** BR17
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4
 - **Các bước theo thứ tự:** Admin; tìm i5-12400f; xóa; xác nhận; mở chi tiết4
 - **Kết quả mong đợi:** Danh sách tìm kiếm 0 sản phẩm; Không tìm thấy dữ liệu hoặc sản phẩm đã bị xóa
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Xóa mềm
-- **Tự động hóa:** qa/selenium_suite.py::test_TC21_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC21_*
 
 ## TC22 Giá dưới biên
 
 - **Scenario:** SC07
 - **Yêu cầu:** BR14
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** Form TC19 nhưng price=999
 - **Các bước theo thứ tự:** Admin; thêm sản phẩm; nhập; lưu
 - **Kết quả mong đợi:** price phải là số nguyên từ 1000 đến 500000000
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Biên 999
-- **Tự động hóa:** qa/selenium_suite.py::test_TC22_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC22_*
 
 ## TC23 Nhập kho tăng tồn
 
 - **Scenario:** SC08
 - **Yêu cầu:** BR32
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** ID4 tồn seed103; quantity=3; unit_cost=1000
 - **Các bước theo thứ tự:** Admin; nhập kho; chọn4; nhập; lưu; xem chi tiết4
 - **Kết quả mong đợi:** Phiếu1 quantity=3; unit_cost=1000; tồn kho106
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Bảo toàn số lượng
-- **Tự động hóa:** qa/selenium_suite.py::test_TC23_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC23_*
 
 ## TC24 Báo cáo doanh thu UI
 
 - **Scenario:** SC09
 - **Yêu cầu:** BR38 BR39
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** 2026-01-01 đến 2026-03-31
 - **Các bước theo thứ tự:** Admin; chọn khoảng ngày; xem báo cáo
 - **Kết quả mong đợi:** Tổng22800000; 06/01=4200000 và1đơn; 11/01=18600000 và1đơn
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Đối chiếu oracle seed
-- **Tự động hóa:** qa/selenium_suite.py::test_TC24_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC24_*
 
 ## TC25 Khóa và mở khóa
 
 - **Scenario:** SC10
 - **Yêu cầu:** BR09
-- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chrome profile mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
+- **Tiền điều kiện:** Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 3 đánh giá.
 - **Dữ liệu:** User2 customer1
 - **Các bước theo thứ tự:** Admin; người dùng; khóa2; xác nhận; mở khóa2; logout; login customer1
 - **Kết quả mong đợi:** Đã khóa rồi Đang hoạt động; đăng nhập lại thành công Khách hàng 1
 - **Tiêu chí:** Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.
 - **Kỹ thuật:** Chuyển trạng thái
-- **Tự động hóa:** qa/selenium_suite.py::test_TC25_*
+- **Tự động hóa:** qa/playwright_suite.py::test_TC25_*
 
 ## TC26 API ADMIN chưa login
 
@@ -428,7 +428,7 @@ NFR01 là mục tiêu đề xuất cho bài tập trên localhost, không phải
 
 - **Scenario:** SC12
 - **Yêu cầu:** BR17 BR20 NFR01
-- **Tiền điều kiện:** Server QA database tạm sạch riêng; không chạy Selenium hoặc tác vụ ghi đồng thời; Waitress16threads; ghi cấu hình máy trước chạy.
+- **Tiền điều kiện:** Server QA database tạm sạch riêng; không chạy Playwright hoặc tác vụ ghi đồng thời; Waitress16threads; ghi cấu hình máy trước chạy.
 - **Dữ liệu:** 10 users; ramp5s; 10 loops; GET products?page_size=12
 - **Các bước theo thứ tự:** Server DB tạm sạch; chạy catalog-load.jmx non-GUI; tổng100 samples; thống kê
 - **Kết quả mong đợi:** 100 samples; lỗi0%; mỗi response HTTP200 success=true total100 và12items active giá>=1000; p95<=2000ms

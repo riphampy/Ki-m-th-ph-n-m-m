@@ -6,15 +6,15 @@ Xác minh chức năng tối thiểu của đề BTL và các rủi ro giao dị
 
 ## Phạm vi
 
-Trong phạm vi: 25 ca Selenium UI TC01–TC25 và 10 ca API JMeter TC26–TC35; TC36 đo tải đọc. Bao gồm đăng nhập, đăng ký, phân quyền, thêm/sửa/xóa sản phẩm, tìm kiếm/lọc, giỏ hàng, checkout/hủy, hồ sơ, nhập kho, doanh thu, khóa/mở khóa. Bộ backend cũ được chạy hồi quy bổ trợ và không cộng 12 test methods của nó vào tổng 36 TC.
+Trong phạm vi: 25 ca Playwright UI TC01–TC25 và 10 ca API JMeter TC26–TC35; TC36 đo tải đọc. Bao gồm đăng nhập, đăng ký, phân quyền, thêm/sửa/xóa sản phẩm, tìm kiếm/lọc, giỏ hàng, checkout/hủy, hồ sơ, nhập kho, doanh thu, khóa/mở khóa. Bộ backend cũ được chạy hồi quy bổ trợ và không cộng 12 test methods của nó vào tổng 36 TC.
 
-Ngoài phạm vi bộ 36 TC: thanh toán online (không có chức năng), email thật, kiểm thử xâm nhập, nhiều trình duyệt/điện thoại, tải ghi lâu dài, hạ tầng production, toàn bộ biên dữ liệu. Review/đổi mật khẩu và tranh chấp kho đã có một số test backend nhưng chưa nằm trong Selenium/JMeter catalog này. Không tuyên bố bao phủ tất cả website.
+Ngoài phạm vi bộ 36 TC: thanh toán online (không có chức năng), email thật, kiểm thử xâm nhập, nhiều trình duyệt/điện thoại, tải ghi lâu dài, hạ tầng production, toàn bộ biên dữ liệu. Review/đổi mật khẩu và tranh chấp kho đã có một số test backend nhưng chưa nằm trong Playwright/JMeter catalog này. Không tuyên bố bao phủ tất cả website.
 
 ## Môi trường và dữ liệu
 
-- Windows, Python3.11, dependency theo `requirements-test.txt`; Selenium4.52.0, Chrome/driver do Selenium Manager quản lý; Java17, JMeter5.6.3. Phiên bản thực tế ghi trong mỗi `environment.json`.
+- Windows, Python3.11, dependency theo `requirements-test.txt`; Playwright1.65.2, Chromium do Playwright cài đặt; Java17, JMeter5.6.3. Phiên bản thực tế ghi trong mỗi `environment.json`.
 - Waitress16threads, Flask/SQLite WAL. Mỗi runner tạo server127.0.0.1 cổng tự chọn và DB tạm riêng; không truy cập `shop.db` hay website cổng5000.
-- Selenium reset seed trước từng TC, profile Chrome mới; không chạy parallel các TC trên cùng DB.
+- Playwright reset seed trước từng TC, browser context mới; không chạy parallel các TC trên cùng DB.
 - JMeter functional một thread/một vòng, reset đầu test plan. Các bước giỏ/đơn có phụ thuộc được ghi trong catalog. JMeter tải dùng server sạch riêng, không reset trong mỗi request.
 - Admin `admin@test.com / Admin@123`; khách `customer1@test.com / Customer@123`. Tài khoản thử đăng ký `ui.qa@test.com / Testing@123` chỉ nằm trong DB tạm.
 - Seed100 sản phẩm,4users,10đơn,3review. Product4 giá3.000.000,tồn103; product5 giá3.400.000. Hai đơn COMPLETED cho doanh thu22.800.000 trong quý1/2026.
@@ -22,23 +22,22 @@ Ngoài phạm vi bộ 36 TC: thanh toán online (không có chức năng), email
 ## Quy trình
 
 1. Nhóm duyệt phạm vi, quy tắc, expected, dữ liệu và mã TC trước lần chạy chấm chính thức.
-2. Cài môi trường; chạy một ca Selenium và JMeter functional để kiểm tra công cụ. Lỗi driver/Java/locator ghi riêng.
-3. Chạy đầy đủ Selenium; chạy JMeter functional; sau đó chạy tải để tránh nhiễu giữa các công cụ.
+2. Cài môi trường; chạy một ca Playwright và JMeter functional để kiểm tra công cụ. Lỗi browser/Java/locator ghi riêng.
+3. Chạy đầy đủ Playwright; chạy JMeter functional; sau đó chạy tải để tránh nhiễu giữa các công cụ.
 4. Lưu thư mục run riêng; phân tích assertion và lỗi; không xóa lần thất bại để thay bằng lần đạt.
 5. Ghi bug của ứng dụng bằng bước tái hiện/expected/actual/môi trường; sửa và chạy lại case lỗi cùng hồi quy liên quan.
 6. Chọn rõ run làm kết quả cuối; tổng hợp theo TC không đếm trùng lần chạy; so sánh trước/sau nếu có.
 7. Nhóm tự viết báo cáo và diễn tập demo trên máy trình bày.
 
-## Phân công đề xuất
+## Phân công nhóm ba người
 
-| Vai trò cần điền tên | Trách nhiệm | Sản phẩm |
+| Thành viên | Trách nhiệm | Sản phẩm |
 |---|---|---|
-| Điều phối/phân tích | Chốt BR, phạm vi, kế hoạch, tiến độ và rà soát báo cáo | TP01, outline, traceability |
-| Thiết kế/UI | Rà soát SC/TC, dữ liệu biên, chạy Selenium, đọc ảnh/log | Case catalog, Selenium evidence |
-| API/hiệu năng | JMeter, cookie/assertion, tải, phân tích JTL | JMX, dashboard, số liệu tải |
-| Tổng hợp/QA | Kiểm tra trạng thái, bug/retest, nguồn và demo | Results, bug report, checklist nộp |
+| Hiển — nhóm trưởng, phụ trách kỹ thuật | Chốt yêu cầu/kế hoạch; hướng dẫn môi trường; phụ trách TC26–TC35, bug/retest; duyệt assertion và tổng hợp kết quả | Test Plan; kiểm thử API; bug report; bảng kết quả cuối; phần báo cáo 2.1, 3.3, 4 |
+| Trúc — thiết kế kiểm thử và Playwright | Rà soát SC01–SC10, TC01–TC25; chạy và giải thích Playwright; thu thập ảnh/log; biên tập báo cáo | Scenario/case UI; minh chứng 25 TC; phần báo cáo 1.1–1.2, 2.2–2.3, phần Playwright của 3.1–3.2 và 3.4 |
+| Châu — JMeter tải đọc và tài liệu công cụ | Phụ trách SC12/TC36 theo JMX có sẵn; cấu hình workload đã chốt; chạy, lưu JTL/dashboard; đọc số liệu | Minh chứng TC36; bảng thông số và kết quả tải; phần báo cáo 1.3 cùng phần JMeter tải của 3.1–3.2 và 3.4 |
 
-Nếu nhóm ít người có thể kiêm nhiệm. Điền người thực hiện và người rà soát thật; mỗi thành viên cần hiểu phần mình và luồng tổng thể.
+Hiển rà soát kỹ thuật phần Trúc và Châu; Trúc kiểm tra tính đầy đủ của bảng kết quả và tài liệu Hiển. Châu tự chạy và giải thích bài tải; Hiển hỗ trợ lỗi cài đặt/Java hoặc sửa Groovy phức tạp. Chi tiết đầu việc, mốc bàn giao và nghiệm thu trong [PHAN_CONG.md](PHAN_CONG.md). Đây là phân công dự kiến, không phải xác nhận đóng góp đã hoàn thành.
 
 ## Tiến độ hai tuần đề xuất
 
@@ -47,7 +46,7 @@ Nếu nhóm ít người có thể kiêm nhiệm. Điền người thực hiện
 | 1 | Xác định yêu cầu và rủi ro | BR/phạm vi được nhóm duyệt |
 | 2 | Chọn công cụ, cài môi trường | Lệnh chạy thử và phiên bản |
 | 3–4 | Viết SC và TC, dữ liệu/expected | Mỗi TC đủ trường; SC có mã |
-| 5–6 | Xây Selenium, rà locator/assertion | Chạy được case UI tiêu biểu |
+| 5–6 | Xây Playwright, rà locator/assertion | Chạy được case UI tiêu biểu |
 | 7 | Chạy UI đầy đủ, phân loại lỗi | Báo cáo và ảnh theo TC |
 | 8–9 | Xây JMeter API và tải | JMX có assertion, tải chốt trước chạy |
 | 10 | Chạy API và tải | JTL/dashboard, môi trường và thông số |
@@ -60,7 +59,7 @@ Nhóm gắn ngày cụ thể theo lịch học; bảng này không chứng minh 
 
 ## Tiêu chí bắt đầu và hoàn thành
 
-Bắt đầu khi chạy được app, fixture seed đúng, driver/Java/JMeter sẵn sàng và TC có expected đã duyệt.
+Bắt đầu khi chạy được app, fixture seed đúng, browser/Java/JMeter sẵn sàng và TC có expected đã duyệt.
 
 Hoàn thành thực thi khi 36/36 TC có trạng thái nhất quán, actual và đường dẫn minh chứng; Blocked/Not run phải ghi nguyên nhân. Không có TC thiếu trạng thái. Mọi Fail được phân loại lỗi app/kịch bản/môi trường. Bug đã sửa phải liên kết retest. Chạy lại demo được trên máy nhóm.
 
@@ -70,4 +69,4 @@ Thống kê: Pass/(Pass+Fail); Blocked/Not run báo riêng. Một TC JMeter có 
 
 ## Rủi ro thực hiện
 
-Thiếu mạng tải Chrome/driver: chuẩn bị trước và dùng cache/CHROME_BINARY. Đường dẫn Windows có dấu với Java: runner dùng đường dẫn tương đối. Popup quản lý mật khẩu Chrome: tắt trong profile tự động riêng. Locator đổi: cập nhật theo UI_LOCATORS, kiểm tra oracle không đổi tùy tiện. Máy bị tải nền: chạy lại workload đã chốt, giữ cả log và nêu điều kiện. Không reset server demo đang chứa dữ liệu người dùng.
+Thiếu mạng tải Chromium: cài browser trước buổi demo bằng `python -m playwright install chromium`. Đường dẫn Windows có dấu với Java: runner dùng đường dẫn tương đối. Locator đổi: cập nhật theo UI_LOCATORS, giữ nguyên oracle nghiệp vụ. Máy bị tải nền: chạy lại workload đã chốt, giữ log và nêu điều kiện. Không reset server demo đang chứa dữ liệu người dùng.

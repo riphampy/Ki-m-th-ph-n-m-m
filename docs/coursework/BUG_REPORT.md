@@ -1,5 +1,9 @@
 # Bug report và vấn đề kiểm thử
 
+## Chuyển công cụ UI sang Playwright
+
+Lượt chuyển đổi đầu `playwright-20261126T103939576144Z` có 24 Pass/1 Fail tại TC16. Đây là lỗi assertion của kịch bản: biểu thức chờ tiền0 chưa neo đầu/cuối, nên khớp đuôi của3.000.000 trước khi UI cập nhật; assertion số nguyên sau đó phát hiện sai khác. Đã neo toàn bộ chuỗi và chạy lại đủ25TC với expected không đổi. Không tính vấn đề này là bug website. Kết quả cuối và trace nằm trong RESULTS.md.
+
 ## BUG01 Query số nguyên quá dài gây HTTP500
 
 - Loại: lỗi hệ thống, validation đầu vào. Mức độ đề xuất Medium; ưu tiên sửa trước nộp. Không có bằng chứng mất dữ liệu hay chiếm quyền.
@@ -18,6 +22,8 @@
 Không dựng lỗi giả. Không sửa expected400 thành500 để làm test Pass. JMX sau đó có thêm log response nhằm hỗ trợ phân tích, nhưng assertionTC27 không thay đổi.
 
 ## Các vấn đề không phải bug nghiệp vụ
+
+Các vấn đề Selenium bên dưới thuộc giai đoạn trước khi chuyển sang Playwright. Giữ nguyên log lịch sử để truy vết; không coi chúng là lỗi hoặc kết quả chạy của bộ Playwright hiện tại. BUG01 ở backend và minh chứng JMeter vẫn áp dụng.
 
 | Mã | Loại | Hiện tượng và cách xác định | Khắc phục |
 |---|---|---|---|

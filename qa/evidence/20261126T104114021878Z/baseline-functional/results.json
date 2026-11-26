@@ -1,0 +1,107 @@
+{
+  "duration_seconds": 24.919,
+  "total_samples_including_setup": 19,
+  "failed_samples_including_setup": 1,
+  "test_cases": [
+    {
+      "id": "TC26",
+      "status": "Pass",
+      "samples": 1,
+      "failed_samples": 0,
+      "p95_ms": 2,
+      "actual": "TC26 guest admin forbidden: HTTP 401, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC27",
+      "status": "Fail",
+      "samples": 1,
+      "failed_samples": 1,
+      "p95_ms": 19,
+      "actual": "TC27 pagination huge integer: HTTP 500, success=false, java.lang.AssertionError: Unexpected HTTP 500. Expression: (prev.getResponseCode() == 400)",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC28",
+      "status": "Pass",
+      "samples": 1,
+      "failed_samples": 0,
+      "p95_ms": 4,
+      "actual": "TC28 customer admin forbidden: HTTP 403, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC29",
+      "status": "Pass",
+      "samples": 1,
+      "failed_samples": 0,
+      "p95_ms": 3,
+      "actual": "TC29 cart quantity type: HTTP 400, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC30",
+      "status": "Pass",
+      "samples": 1,
+      "failed_samples": 0,
+      "p95_ms": 7,
+      "actual": "TC30 cart add totals: HTTP 201, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC31",
+      "status": "Pass",
+      "samples": 2,
+      "failed_samples": 0,
+      "p95_ms": 5,
+      "actual": "TC31 checkout COD: HTTP 201, success=true, ; TC31 checkout clears cart: HTTP 200, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC32",
+      "status": "Pass",
+      "samples": 2,
+      "failed_samples": 0,
+      "p95_ms": 5,
+      "actual": "TC32 reject skipped status: HTTP 409, success=true, ; TC32 status unchanged: HTTP 200, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC33",
+      "status": "Pass",
+      "samples": 2,
+      "failed_samples": 0,
+      "p95_ms": 6,
+      "actual": "TC33 confirm order: HTTP 200, success=true, ; TC33 stock decremented: HTTP 200, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC34",
+      "status": "Pass",
+      "samples": 4,
+      "failed_samples": 0,
+      "p95_ms": 4,
+      "actual": "TC34 cancel confirmed: HTTP 200, success=true, ; TC34 stock restored: HTTP 200, success=true, ; TC34 repeated cancel rejected: HTTP 409, success=true, ; TC34 stock restored once: HTTP 200, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    },
+    {
+      "id": "TC35",
+      "status": "Pass",
+      "samples": 1,
+      "failed_samples": 0,
+      "p95_ms": 4,
+      "actual": "TC35 revenue seed oracle: HTTP 200, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    }
+  ]
+}

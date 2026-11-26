@@ -1,0 +1,22 @@
+[
+  "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\java.EXE",
+  "-Dfile.encoding=UTF-8",
+  "-jar",
+  ".tools\\apache-jmeter-5.6.3\\bin\\ApacheJMeter.jar",
+  "-n",
+  "-t",
+  "qa\\jmeter\\catalog-load.jmx",
+  "-l",
+  "qa\\results\\jmeter-catalog-load-20261111T133904059553Z\\samples.jtl",
+  "-j",
+  "qa\\results\\jmeter-catalog-load-20261111T133904059553Z\\jmeter.log",
+  "-e",
+  "-o",
+  "qa\\results\\jmeter-catalog-load-20261111T133904059553Z\\dashboard",
+  "-Jhost=127.0.0.1",
+  "-Jport=52953",
+  "-Jusers=10",
+  "-Jloops=10",
+  "-Jramp=5",
+  "-Jjmeter.save.saveservice.assertion_results_failure_message=true"
+]

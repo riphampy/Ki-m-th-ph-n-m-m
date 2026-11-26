@@ -1,0 +1,34 @@
+{
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 100,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 6.1,
+    "medianResTime" : 5.5,
+    "minResTime" : 4.0,
+    "maxResTime" : 34.0,
+    "pct1ResTime" : 8.0,
+    "pct2ResTime" : 9.0,
+    "pct3ResTime" : 33.84999999999992,
+    "throughput" : 22.153300841825434,
+    "receivedKBytesPerSec" : 84.89214111652636,
+    "sentKBytesPerSec" : 4.197012073548959
+  },
+  "TC36 catalog read" : {
+    "transaction" : "TC36 catalog read",
+    "sampleCount" : 100,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 6.1,
+    "medianResTime" : 5.5,
+    "minResTime" : 4.0,
+    "maxResTime" : 34.0,
+    "pct1ResTime" : 8.0,
+    "pct2ResTime" : 9.0,
+    "pct3ResTime" : 33.84999999999992,
+    "throughput" : 22.153300841825434,
+    "receivedKBytesPerSec" : 84.89214111652636,
+    "sentKBytesPerSec" : 4.197012073548959
+  }
+}

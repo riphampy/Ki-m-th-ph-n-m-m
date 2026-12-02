@@ -38,7 +38,7 @@ def add_sample_orders(count):
     products = Product.query.filter(Product.is_active.is_(True), Product.stock >= 10).order_by(Product.id).all()
     customers = User.query.filter_by(role="CUSTOMER").order_by(User.id).all()
     if not products or not customers:
-        fail("count", "Cần có customer và sản phẩm đang bán có tồn kho ít nhất 10", 409)
+        fail("count", "Cần có khách hàng và sản phẩm đang bán có tồn kho ít nhất 10", 409)
     statuses = ["PENDING", "CONFIRMED", "SHIPPING", "COMPLETED", "CANCELLED"]
     ids = []
     for i in range(count):
@@ -46,7 +46,7 @@ def add_sample_orders(count):
         status, quantity = statuses[i % 5], i % 3 + 1
         if status in ("CONFIRMED", "SHIPPING", "COMPLETED"):
             if product.stock < quantity:
-                fail("stock", f"Không đủ tồn kho để seed: {product.name}", 409)
+                fail("stock", f"Không đủ tồn kho để tạo dữ liệu mẫu: {product.name}", 409)
             product.stock -= quantity
         created = SEED_DATE + timedelta(days=i % 60)
         order = Order(user_id=customer.id, recipient_name=customer.name, phone=customer.phone, address=customer.address, status=status, created_at=created, completed_at=created + timedelta(days=2) if status == "COMPLETED" else None)
@@ -75,8 +75,8 @@ def seed_data():
             db.session.add(Product(id=(category_id-1)*25+i+1, category_id=category_id, name=name, name_key=name.casefold(), brand=brand, description=f"{category} {name}. Dữ liệu mô phỏng phục vụ kiểm thử, giá không phải báo giá thị trường.", price=base+i*step, stock=stock, created_at=SEED_DATE))
     db.session.flush()
     add_sample_orders(10)
-    for i in range(1, 4):
-        db.session.add(Review(id=i, user_id=i+1, product_id=4, rating=i+2, comment="Sản phẩm hoạt động ổn định, đóng gói cẩn thận.", created_at=SEED_DATE))
+    for i, order in enumerate(Order.query.filter_by(status="COMPLETED").order_by(Order.id), 1):
+        db.session.add(Review(id=i, user_id=order.user_id, product_id=order.items[0].product_id, rating=i+3, comment="Sản phẩm hoạt động ổn định, đóng gói cẩn thận.", created_at=order.completed_at))
     db.session.flush()
 
 @bp.post("/reset")
@@ -85,7 +85,7 @@ def reset():
         raise ApiError("Không tìm thấy API", 404)
     seed_data()
     session.clear()
-    return ok({"users": 4, "products": 100, "orders": 10, "reviews": 3}, "Đã khôi phục dữ liệu ban đầu")
+    return ok({"users": 4, "products": 100, "orders": 10, "reviews": 2}, "Đã khôi phục dữ liệu ban đầu")
 
 @bp.post("/seed-orders")
 def seed_orders():

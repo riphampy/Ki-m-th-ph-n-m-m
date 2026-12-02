@@ -8,7 +8,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   try {
     let response;
     try { response = await fetch(`/api${path}`, { method, credentials: 'same-origin', headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }); }
-    catch { throw new ApiError('Không kết nối được máy chủ. Kiểm tra server rồi thử lại.'); }
+    catch { throw new ApiError('Không kết nối được máy chủ. Kiểm tra máy chủ rồi thử lại.'); }
     let result;
     try { result = await response.json(); } catch { throw new ApiError('Máy chủ không trả về dữ liệu JSON. Vui lòng thử lại.', response.status); }
     if (!response.ok || !result.success) throw new ApiError(result.message, response.status, result.errors || {});

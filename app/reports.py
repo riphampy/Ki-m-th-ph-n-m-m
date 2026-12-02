@@ -18,7 +18,7 @@ def date_range():
             if value.year >= 9999:
                 raise ValueError
         except ValueError:
-            fail(key, f"{key} phải là ngày hợp lệ dạng YYYY-MM-DD, năm từ 0001 đến 9998")
+            fail(key, f"{field_label(key)} phải là ngày hợp lệ dạng năm-tháng-ngày, năm từ 0001 đến 9998")
         values.append(value)
     if values[0] > values[1]:
         fail("from", "Ngày bắt đầu không được sau ngày kết thúc")
@@ -30,7 +30,7 @@ def revenue():
     start, end = date_range()
     group = request.args.get("group_by", "day")
     if group not in ("day", "month"):
-        fail("group_by", "group_by chỉ nhận day hoặc month")
+        fail("group_by", "Báo cáo chỉ hỗ trợ nhóm theo ngày hoặc tháng")
     period = func.strftime("%Y-%m-%d" if group == "day" else "%Y-%m", Order.completed_at)
     rows = db.session.query(period.label("period"), func.sum(OrderItem.unit_price * OrderItem.quantity).label("revenue"), func.count(func.distinct(Order.id)).label("order_count")).join(OrderItem, OrderItem.order_id == Order.id).filter(Order.status == "COMPLETED", Order.completed_at >= start, Order.completed_at < end).group_by(period).order_by(period).all()
     return ok([dict(row._mapping) for row in rows])

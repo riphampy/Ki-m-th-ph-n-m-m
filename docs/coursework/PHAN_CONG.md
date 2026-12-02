@@ -21,7 +21,7 @@ Nghiệm thu: chạy được 10 TC API và bộ hồi quy; giải thích đư�
 - Lưu screenshot/log, ghi actual và trạng thái; báo Hiển khi gặp lỗi môi trường hoặc không rõ lỗi website/kịch bản.
 - Viết mục2.2–2.3 và phần Playwright trong3.1–3.2, 3.4. Ghép báo cáo, định dạng Heading/mục lục, bảng/hình và tài liệu tham khảo; Hiển duyệt bản cuối.
 
-Nghiệm thu: tự chạy lại Playwright, tìm được minh chứng từngTC; giải thích TC12 kiểm tra quantity và tiền sau refresh; giải thích biên0/10/11 ở TC13–TC15 và cách chờ DOM thay mới. Bảng testcase đủ mục tiêu, tiền điều kiện, dữ liệu, bước, expected và Pass/Fail.
+Nghiệm thu: tự chạy lại Playwright, tìm được minh chứng từngTC; giải thích TC12 kiểm tra quantity và tiền sau refresh; giải thích biên dưới1 và biên tồn kho103/104 ở TC13–TC15 và cách chờ DOM thay mới. Bảng testcase đủ mục tiêu, tiền điều kiện, dữ liệu, bước, expected và Pass/Fail.
 
 ## Châu — JMeter tải đọc với phạm vi rõ ràng
 

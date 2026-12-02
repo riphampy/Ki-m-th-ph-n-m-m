@@ -1,5 +1,9 @@
 # Kết quả thực thi được chọn
 
+> Lưu ý: Giá lọc đã đổi định dạng; BR35/BR37 yêu cầu người mua có đơn hoàn thành; seed mới có 2 đánh giá hợp lệ. Các kết quả dưới đây dùng dữ liệu/quy tắc cũ.
+
+> Lưu ý: đây là kết quả lịch sử trước khi đổi BR22 từ giới hạn 10 sang giới hạn tồn kho và Việt hóa thông báo. TC13–TC15, TC22, TC27, TC29 đã được cập nhật thiết kế; không dùng kết quả cũ này để chứng minh phiên bản mới đạt. Xem lần chạy mới trong `qa/results/` và chọn lại minh chứng trước khi nộp.
+
 - playwright: `playwright-20261126T104028741324Z` → `qa/evidence/20261126T104114021878Z/playwright`
 - functional: `functional` → `qa/evidence/20261126T104114021878Z/functional`
 - load: `load` → `qa/evidence/20261126T104114021878Z/load`

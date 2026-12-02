@@ -12,9 +12,13 @@ def cart_json():
         items.append({**serialize(item), "product_name": product.name, "unit_price": product.price, "subtotal": product.price * item.quantity, "stock": product.stock, "is_active": product.is_active})
     return {"items": items, "total": sum(x["subtotal"] for x in items)}
 
+def cart_quantity(data):
+    quantity = data.get("quantity")
+    if type(quantity) is not int or quantity < 1:
+        fail("quantity", "Số lượng phải là số nguyên từ 1 trở lên")
+    return quantity
+
 def check_quantity(product, quantity):
-    if quantity > 10:
-        fail("quantity", "Tổng số lượng một dòng giỏ hàng không được vượt quá 10")
     if quantity > product.stock:
         fail("quantity", f"Sản phẩm {product.name} chỉ còn {product.stock} trong kho", 409)
 
@@ -28,7 +32,7 @@ def cart():
 def add_cart():
     data = body("product_id quantity")
     product = get_or_404(Product, integer(data, "product_id", 1, 2147483647))
-    quantity = integer(data, "quantity", 1, 10)
+    quantity = cart_quantity(data)
     item = CartItem.query.filter_by(user_id=g.user.id, product_id=product.id).first()
     quantity += item.quantity if item else 0
     check_quantity(product, quantity)
@@ -46,7 +50,7 @@ def update_cart(id):
     if not item:
         raise ApiError("Không tìm thấy dòng giỏ hàng", 404)
     data = body("quantity")
-    quantity = integer(data, "quantity", 1, 10)
+    quantity = cart_quantity(data)
     check_quantity(get_or_404(Product, item.product_id), quantity)
     item.quantity = quantity
     return ok(cart_json())

@@ -48,8 +48,8 @@ Sinh từ `app/api_docs.py`; cập nhật bằng `python scripts/export_api.py`.
 | GET | `/api/admin/receipts` | ADMIN | Danh sách phiếu nhập |
 | GET | `/api/admin/inventory/low-stock` | ADMIN | Sản phẩm đang bán có tồn kho nhỏ hơn hoặc bằng threshold |
 | GET | `/api/products/{id}/reviews` | PUBLIC | Đánh giá sản phẩm, mới nhất trước |
-| POST | `/api/products/{id}/reviews` | CUSTOMER | Một đánh giá cho mỗi customer/sản phẩm, không yêu cầu mua hàng |
-| PUT | `/api/reviews/{id}` | CUSTOMER | Sửa đánh giá của mình |
+| POST | `/api/products/{id}/reviews` | CUSTOMER | Một đánh giá cho mỗi khách hàng/sản phẩm; phải có đơn hàng chứa sản phẩm đã hoàn thành |
+| PUT | `/api/reviews/{id}` | CUSTOMER | Sửa đánh giá của mình; vẫn phải có đơn hàng hoàn thành |
 | DELETE | `/api/reviews/{id}` | LOGIN | Customer xóa đánh giá của mình; admin xóa bất kỳ |
 | GET | `/api/admin/reports/revenue` | ADMIN | Doanh thu theo ngày hoàn thành UTC, gồm cả from và to; chỉ trả kỳ có doanh thu |
 | GET | `/api/admin/reports/top-products` | ADMIN | Top 10 theo số lượng đơn COMPLETED; from/to tùy chọn nhưng phải đi cùng nhau |
@@ -387,7 +387,7 @@ Response 200:
         "stock": 103,
         "is_active": true,
         "created_at": "2026-01-01T09:00:00",
-        "average_rating": 4.0
+        "average_rating": 0
       }
     ],
     "page": 1,
@@ -401,6 +401,8 @@ Response 200:
 Mã lỗi: 400 — Dữ liệu đầu vào vi phạm quy tắc của trường; 401 — Bạn chưa đăng nhập hoặc email/mật khẩu không đúng; 403 — Không đủ quyền hoặc tài khoản đã bị khóa; 404 — Không tìm thấy dữ liệu hoặc sản phẩm đã bị xóa; 409 — Xung đột: email/tên/đánh giá trùng, thiếu tồn kho hoặc trạng thái đơn không cho phép.
 
 ## GET /api/products/{id}
+
+Trả thêm `can_review`: chỉ đúng khi phiên đăng nhập thuộc khách hàng đang hoạt động có đơn chứa sản phẩm đã hoàn thành. Danh sách đánh giá và điểm trung bình chỉ tính người mua đủ điều kiện.
 
 Chi tiết sản phẩm và điểm trung bình
 
@@ -423,7 +425,7 @@ Response 200:
     "stock": 103,
     "is_active": true,
     "created_at": "2026-01-01T09:00:00",
-    "average_rating": 4.0
+    "average_rating": 0
   },
   "message": "Thành công"
 }
@@ -537,7 +539,7 @@ Response 201:
     "stock": 103,
     "is_active": true,
     "created_at": "2026-01-01T09:00:00",
-    "average_rating": 4.0
+    "average_rating": 0
   },
   "message": "Thành công"
 }
@@ -591,7 +593,7 @@ Response 200:
     "stock": 103,
     "is_active": true,
     "created_at": "2026-01-01T09:00:00",
-    "average_rating": 4.0
+    "average_rating": 0
   },
   "message": "Thành công"
 }
@@ -694,7 +696,7 @@ Trường bắt buộc: product_id, quantity.
 | Trường | Kiểu và ràng buộc |
 |---|---|
 | product_id | `{"type": "integer", "minimum": 1}` |
-| quantity | `{"type": "integer", "minimum": 1, "maximum": 10}` |
+| quantity | `{"type": "integer", "minimum": 1}`; tổng số lượng trong giỏ không vượt tồn kho hiện tại |
 
 Response 201:
 
@@ -742,7 +744,7 @@ Trường bắt buộc: quantity.
 
 | Trường | Kiểu và ràng buộc |
 |---|---|
-| quantity | `{"type": "integer", "minimum": 1, "maximum": 10}` |
+| quantity | `{"type": "integer", "minimum": 1}`; tổng số lượng trong giỏ không vượt tồn kho hiện tại |
 
 Response 200:
 
@@ -1153,7 +1155,7 @@ Response 200:
         "stock": 103,
         "is_active": true,
         "created_at": "2026-01-01T09:00:00",
-        "average_rating": 4.0
+        "average_rating": 0
       }
     ],
     "page": 1,
@@ -1204,7 +1206,7 @@ Mã lỗi: 400 — Dữ liệu đầu vào vi phạm quy tắc của trường; 
 
 ## POST /api/products/{id}/reviews
 
-Một đánh giá cho mỗi customer/sản phẩm, không yêu cầu mua hàng
+Một đánh giá cho mỗi khách hàng/sản phẩm; phải có đơn hàng chứa sản phẩm đã hoàn thành
 
 Quyền: CUSTOMER. Sử dụng session cookie sau khi đăng nhập. Các thay đổi ghi dữ liệu được xử lý nguyên tử.
 
@@ -1246,7 +1248,7 @@ Mã lỗi: 400 — Dữ liệu đầu vào vi phạm quy tắc của trường; 
 
 ## PUT /api/reviews/{id}
 
-Sửa đánh giá của mình
+Sửa đánh giá của mình; vẫn phải có đơn hàng hoàn thành
 
 Quyền: CUSTOMER. Sử dụng session cookie sau khi đăng nhập. Các thay đổi ghi dữ liệu được xử lý nguyên tử.
 
@@ -1379,7 +1381,7 @@ Response 200:
     "users": 4,
     "products": 100,
     "orders": 10,
-    "reviews": 3
+    "reviews": 2
   },
   "message": "Thành công"
 }

@@ -21,6 +21,10 @@ export function toast(message, type = 'success') {
 export function flash(message, type = 'success') { sessionStorage.setItem('pc-shop-flash', JSON.stringify({ message, type })); }
 export function loginRedirect(message = 'Bạn cần đăng nhập để tiếp tục.') { flash(message, 'error'); location.assign('/login.html'); }
 export function showError(error, form = null) {
+  if (!(error instanceof ApiError)) {
+    console.error(error);
+    error = new ApiError('Không thể hoàn tất thao tác. Vui lòng thử lại.');
+  }
   if (error.status === 401 && document.body.dataset.role !== 'public') { loginRedirect(error.message); return; }
   if (form) {
     const box = $('[data-form-error]', form); if (box) { box.textContent = error.message; box.hidden = false; }
@@ -60,6 +64,35 @@ export function field(prefix, name, label, { type = 'text', value = '', options 
   const common = `id="${id}" name="${name}" data-testid="${testid || `${id}-${options ? 'select' : type === 'textarea' ? 'textarea' : 'input'}`}" aria-describedby="${id}-error" ${readonly ? 'readonly' : ''} ${autocomplete ? `autocomplete="${autocomplete}"` : ''} ${inputmode ? `inputmode="${inputmode}"` : ''}`;
   const input = options ? `<select ${common}>${options.map(([val, text]) => `<option value="${esc(val)}" ${String(val) === String(value) ? 'selected' : ''}>${esc(text)}</option>`).join('')}</select>` : type === 'textarea' ? `<textarea ${common}>${esc(value)}</textarea>` : `<input ${common} type="${type}" value="${esc(value)}" ${type === 'number' ? 'step="1"' : ''}>`;
   return `<div class="field ${full ? 'full' : ''}"><label for="${id}">${label}</label>${input}${hint ? `<span class="hint">${hint}</span>` : ''}<p id="${id}-error" class="field-error" data-testid="${id}-error" role="alert" hidden></p></div>`;
+}
+export function bindPriceInput(input) {
+  input.addEventListener('input', () => {
+    if (!/^[\d,]*$/.test(input.value)) return;
+    const beforeCaret = input.value.slice(0, input.selectionStart).replaceAll(',', '').length;
+    const digits = input.value.replaceAll(',', '');
+    input.value = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    let position = 0, seen = 0;
+    while (position < input.value.length && seen < beforeCaret) {
+      if (input.value[position] !== ',') seen++;
+      position++;
+    }
+    input.setSelectionRange(position, position);
+  });
+}
+export function bindQuantity(input, stock) {
+  input.min = '1';
+  input.max = String(Math.max(1, stock));
+  input.step = '1';
+  input.disabled = stock < 1;
+  const normalize = () => {
+    const value = Number(input.value);
+    input.value = String(Math.min(Number(input.max), Math.max(1, Number.isFinite(value) ? Math.trunc(value) : 1)));
+    return Number(input.value);
+  };
+  input.addEventListener('input', () => { if (input.value !== '') normalize(); });
+  input.addEventListener('change', normalize);
+  input.addEventListener('blur', normalize);
+  return normalize;
 }
 export function heading(title, description = '', extra = '') { return `<div class="page-heading"><div><h1>${title}</h1>${description ? `<p>${description}</p>` : ''}</div>${extra}</div>`; }
 export function empty(message, link = '') { return `<div class="empty-state" data-testid="${page}-empty-message"><p>${message}</p>${link}</div>`; }

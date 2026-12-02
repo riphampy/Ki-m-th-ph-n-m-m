@@ -2,12 +2,13 @@ from flask import Blueprint, request
 from sqlalchemy import func
 from .models import db, Product, Category, Review
 from .core import *
+from .reviews import can_review, verified_reviews
 
 bp = Blueprint("products", __name__, url_prefix="/api")
 
 def product_json(product):
     data = serialize(product)
-    data["average_rating"] = round(db.session.query(func.avg(Review.rating)).filter_by(product_id=product.id).scalar() or 0, 2)
+    data["average_rating"] = round(verified_reviews().with_entities(func.avg(Review.rating)).filter(Review.product_id == product.id).scalar() or 0, 2)
     return data
 
 @bp.get("/products")
@@ -30,12 +31,15 @@ def products():
     sort = request.args.get("sort", "newest")
     sorts = {"price_asc": Product.price.asc(), "price_desc": Product.price.desc(), "newest": Product.created_at.desc()}
     if sort not in sorts:
-        fail("sort", "sort chỉ nhận price_asc, price_desc hoặc newest")
+        fail("sort", "Chỉ hỗ trợ sắp xếp theo giá tăng dần, giá giảm dần hoặc mới nhất")
     return ok(paginate(query.order_by(sorts[sort], Product.id.desc()), product_json))
 
 @bp.get("/products/<int:id>")
 def detail(id):
-    return ok(product_json(get_or_404(Product, id)))
+    data = product_json(get_or_404(Product, id))
+    user = db.session.get(User, session.get("user_id")) if session.get("user_id") else None
+    data["can_review"] = bool(user and user.role == "CUSTOMER" and not user.is_locked and can_review(user.id, id))
+    return ok(data)
 
 @bp.get("/categories")
 def categories():

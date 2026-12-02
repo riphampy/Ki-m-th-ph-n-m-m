@@ -56,7 +56,7 @@ Trong Swagger, gọi `/api/auth/login` trước rồi gọi API cần đăng nh�
 
 Các mật khẩu trên chỉ là fixture công khai của bài tập. Mật khẩu lưu trong DB dưới dạng hash Werkzeug.
 
-Seed gồm 4 danh mục (ID 1 CPU, 2 RAM, 3 VGA, 4 PSU), mỗi danh mục 25 sản phẩm, 10 đơn ở 5 trạng thái, 3 đánh giá. Sản phẩm ID 1/26/51/76 tồn kho 0; ID 2/27/52/77 tồn kho 1; ID 3/28/53/78 tồn kho 5. Giá và biến thể cấu hình là dữ liệu mô phỏng, không phải báo giá/catalog thương mại chính xác. Đơn mẫu có thời gian cố định trong tháng 1–3/2026.
+Seed gồm 4 danh mục (ID 1 CPU, 2 RAM, 3 VGA, 4 PSU), mỗi danh mục 25 sản phẩm, 10 đơn ở 5 trạng thái, 2 đánh giá từ đơn hoàn thành. Sản phẩm ID 1/26/51/76 tồn kho 0; ID 2/27/52/77 tồn kho 1; ID 3/28/53/78 tồn kho 5. Giá và biến thể cấu hình là dữ liệu mô phỏng, không phải báo giá/catalog thương mại chính xác. Đơn mẫu có thời gian cố định trong tháng 1–3/2026.
 
 ## Reset và tạo đơn mẫu
 
@@ -94,7 +94,7 @@ Chuỗi thông thường được trim hai đầu trước khi kiểm tra; mật
 | Hãng/mô tả | Hãng bắt buộc 1–50; mô tả 0–1000 |
 | Giá/giá nhập | Số nguyên 1.000–500.000.000 VND |
 | Tồn kho | Số nguyên 0–9.999 |
-| Số lượng giỏ | 1–10, cộng dồn vẫn ≤10 và ≤ tồn kho |
+| Số lượng giỏ | Số nguyên ≥1; cộng dồn không vượt tồn kho hiện tại |
 | Số lượng nhập | 1–1.000; tồn kho sau nhập ≤9.999 |
 | Đánh giá | Điểm nguyên 1–5; bình luận 10–500 |
 | Phân trang | page ≥1, page_size 1–50, mặc định 12 |
@@ -112,7 +112,7 @@ Chuỗi thông thường được trim hai đầu trước khi kiểm tra; mật
 | Customer hủy | Chỉ đơn PENDING của chính mình |
 | Admin hủy | PENDING hoặc CONFIRMED; CONFIRMED hoàn kho đúng một lần |
 | Xóa sản phẩm | Xóa mềm; API công khai trả 404, đơn cũ giữ snapshot |
-| Đánh giá | Một customer/sản phẩm; không yêu cầu đã mua hàng |
+| Đánh giá | Một khách hàng/sản phẩm; chỉ được gửi và sửa khi có đơn chứa sản phẩm đã hoàn thành |
 | Doanh thu/top sản phẩm | Chỉ đơn COMPLETED; doanh thu theo thời điểm hoàn thành UTC |
 
 Mọi request ghi dữ liệu dùng `BEGIN IMMEDIATE`, giữ khóa ghi trước khi đọc kiểm tra nghiệp vụ. SQLite bật WAL, foreign keys, busy_timeout 30 giây. Khi xung đột nghiệp vụ trả 409, khi DB bận quá thời gian chờ trả 503. Cơ chế khóa dựa trên [giao dịch SQLite](https://www.sqlite.org/isolation.html); Waitress dùng [worker threads](https://docs.pylonsproject.org/projects/waitress/en/stable/api.html).

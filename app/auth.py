@@ -81,10 +81,10 @@ def users():
 def lock(id):
     data = body("is_locked")
     if type(data.get("is_locked")) is not bool:
-        fail("is_locked", "is_locked phải là true hoặc false")
+        fail("is_locked", "Trạng thái khóa phải là giá trị đúng hoặc sai")
     user = get_or_404(User, id)
     if user.role != "CUSTOMER":
-        raise ApiError("Chỉ được khóa hoặc mở khóa tài khoản customer", 403)
+        raise ApiError("Chỉ được khóa hoặc mở khóa tài khoản khách hàng", 403)
     user.is_locked = data["is_locked"]
     if not user.is_locked:
         user.failed_attempts = 0

@@ -23,7 +23,7 @@
 | BR19 | Sort hỗ trợ price_asc, price_desc, newest (mặc định); cùng giá/thời gian thì ID giảm dần. Hãng lọc không phân biệt hoa thường. |
 | BR20 | Phân trang page 1–1000000, page_size 1–50 mặc định 12. Trang vượt dữ liệu trả items rỗng và total đúng. |
 | BR21 | Giỏ lưu server theo customer. Dòng gồm unit_price hiện tại, quantity, subtotal; total là tổng subtotal. Giỏ không giữ giá hoặc giữ chỗ kho. |
-| BR22 | Số lượng dòng 1–10; thêm cùng sản phẩm cộng dồn, tổng ≤10 (400) và ≤ tồn kho (409 kèm tên sản phẩm). |
+| BR22 | Số lượng dòng là số nguyên từ 1 trở lên (sai kiểu/nhỏ hơn 1 trả 400); thêm cùng sản phẩm cộng dồn, tổng không vượt tồn kho hiện tại (409 kèm tên sản phẩm). Không giới hạn cố định 10. Ô số lượng trên giao diện chặn dưới 1 và trên tồn kho; sản phẩm hết hàng không cho thêm. |
 | BR23 | Chỉ chủ sở hữu sửa/xóa dòng giỏ; dòng người khác trả 404. DELETE /cart chỉ xóa giỏ của người gọi. |
 | BR24 | Checkout yêu cầu giỏ không trống, người nhận/phone/address hợp lệ, chỉ COD. Kiểm tra mọi dòng còn bán và đủ kho. |
 | BR25 | Checkout tạo PENDING, lưu giá/tên tại thời điểm đặt, xóa giỏ trong cùng giao dịch; KHÔNG trừ kho. |
@@ -36,14 +36,14 @@
 | BR32 | Phiếu nhập chỉ admin tạo, quantity nguyên 1–1000, unit_cost theo BR14, note 0–1000; tăng kho ngay; vượt 9999 trả 409. |
 | BR33 | Phiếu nhập bất biến: chỉ POST/GET; không có API sửa/xóa. |
 | BR34 | Kho thấp gồm sản phẩm đang bán stock ≤ threshold; mặc định 5, threshold nguyên 0–9999; có phân trang. |
-| BR35 | Customer đánh giá sản phẩm đang bán, không bắt buộc đã mua: rating nguyên 1–5, comment trim 10–500. |
+| BR35 | Khách hàng chỉ được tạo/sửa đánh giá sản phẩm đang bán khi có đơn của chính mình chứa sản phẩm ở trạng thái COMPLETED; chưa mua, đơn đang xử lý/đã hủy trả 403. rating nguyên 1–5, comment trim 10–500. Hệ thống chưa có quy trình hoàn tiền. |
 | BR36 | Mỗi customer có tối đa một đánh giá mỗi sản phẩm; gửi trùng 409. Customer sửa/xóa của mình; admin chỉ xóa bất kỳ đánh giá. |
-| BR37 | Danh sách đánh giá công khai, mới nhất trước, phân trang; chi tiết sản phẩm có average_rating làm tròn 2 chữ số, chưa có đánh giá là 0. |
+| BR37 | Danh sách công khai và average_rating chỉ tính đánh giá có đơn mua COMPLETED tương ứng; đánh giá cũ không đủ điều kiện được ẩn, không xóa dữ liệu. Danh sách mới nhất trước, có phân trang; điểm trung bình làm tròn 2 chữ số, chưa có đánh giá hợp lệ là 0. Chi tiết sản phẩm trả can_review theo phiên đăng nhập. |
 | BR38 | Doanh thu chỉ tính COMPLETED, sum(unit_price snapshot × quantity), nhóm theo completed_at UTC ngày hoặc tháng. |
 | BR39 | from/to bắt buộc cho doanh thu, YYYY-MM-DD hợp lệ, năm 0001–9998, from ≤ to, bao gồm hai đầu ngày; chỉ trả kỳ có doanh thu. |
 | BR40 | Top 10 bán chạy tính tổng quantity của COMPLETED, giảm dần, hòa thì product_id tăng; from/to tùy chọn nhưng đi cùng nhau. |
 | BR41 | Mặc định APP_ENV=test. POST reset/seed-orders không yêu cầu login; APP_ENV khác test trả 404, đặc biệt prod. |
-| BR42 | Reset xóa dữ liệu nghiệp vụ, seed 4 user/100 product/10 order/3 review với ID, giá, kho, thời gian cố định; không random dữ liệu nghiệp vụ. Hash mật khẩu có salt. |
+| BR42 | Reset xóa dữ liệu nghiệp vụ, seed 4 user/100 product/10 order/2 review hợp lệ từ đơn COMPLETED với ID, giá, kho, thời gian cố định; không random dữ liệu nghiệp vụ. Hash mật khẩu có salt. |
 | BR43 | Seed-orders count nguyên 1–1000; thêm đơn luân phiên 5 trạng thái, dùng giá hiện tại và ngày mẫu cố định; trừ kho cho CONFIRMED/SHIPPING/COMPLETED. Thiếu kho rollback toàn bộ. |
 | BR44 | Ghi dữ liệu dùng giao dịch SQLite BEGIN IMMEDIATE trước đọc kiểm tra; WAL và busy_timeout=30000ms. Request xác nhận trùng không trừ kho nhiều lần. |
 | BR45 | Input JSON phải là object; trường body/query ngoài hợp đồng hoặc query lặp bị từ chối 400. Thông báo chỉ rõ trường vi phạm đầu tiên. |

@@ -3,6 +3,24 @@ from functools import wraps
 from flask import request, session, g, jsonify
 from .models import db, User
 
+FIELD_LABELS = {
+    "name": "Tên", "email": "Email", "password": "Mật khẩu",
+    "old_password": "Mật khẩu cũ", "new_password": "Mật khẩu mới",
+    "phone": "Số điện thoại", "address": "Địa chỉ", "recipient_name": "Tên người nhận",
+    "product_id": "Mã sản phẩm", "category_id": "Danh mục", "brand": "Hãng",
+    "description": "Mô tả", "price": "Giá", "stock": "Tồn kho", "quantity": "Số lượng",
+    "unit_cost": "Giá nhập", "note": "Ghi chú", "rating": "Điểm đánh giá",
+    "comment": "Nội dung đánh giá", "is_locked": "Trạng thái khóa", "status": "Trạng thái",
+    "payment_method": "Phương thức thanh toán", "count": "Số đơn mẫu",
+    "page": "Trang", "page_size": "Số phần tử mỗi trang", "search": "Từ khóa tìm kiếm",
+    "min_price": "Giá tối thiểu", "max_price": "Giá tối đa", "sort": "Thứ tự sắp xếp",
+    "threshold": "Ngưỡng tồn kho", "from": "Ngày bắt đầu", "to": "Ngày kết thúc",
+    "group_by": "Cách nhóm báo cáo", "role": "Vai trò", "body": "Nội dung yêu cầu",
+}
+
+def field_label(key):
+    return FIELD_LABELS.get(key, "Trường dữ liệu")
+
 class ApiError(Exception):
     def __init__(self, message, status=400, errors=None):
         self.message, self.status, self.errors = message, status, errors or {}
@@ -16,10 +34,10 @@ def ok(data=None, message="Thành công", status=200):
 def body(allowed):
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
-        fail("body", "Body phải là một đối tượng JSON")
+        fail("body", "Nội dung yêu cầu phải là một đối tượng JSON")
     extra = set(data) - set(allowed.split())
     if extra:
-        fail(sorted(extra)[0], "Trường không được hỗ trợ: " + sorted(extra)[0])
+        fail(sorted(extra)[0], "Yêu cầu chứa trường dữ liệu không được hỗ trợ")
     return data
 
 def string(data, key, low, high, optional=False, strip=True):
@@ -27,10 +45,10 @@ def string(data, key, low, high, optional=False, strip=True):
         return None
     value = data.get(key)
     if not isinstance(value, str):
-        fail(key, f"{key} phải là chuỗi ký tự")
+        fail(key, f"{field_label(key)} phải là chuỗi ký tự")
     value = value.strip() if strip else value
     if not low <= len(value) <= high:
-        fail(key, f"{key} phải dài từ {low} đến {high} ký tự")
+        fail(key, f"{field_label(key)} phải dài từ {low} đến {high} ký tự")
     return value
 
 def integer(data, key, low, high, default=None, query=False):
@@ -41,7 +59,7 @@ def integer(data, key, low, high, default=None, query=False):
         if len(digits) <= len(str(high)):
             value = int(digits)
     if type(value) is not int or not low <= value <= high:
-        fail(key, f"{key} phải là số nguyên từ {low} đến {high}")
+        fail(key, f"{field_label(key)} phải là số nguyên từ {low} đến {high}")
     return value
 
 def email(data):

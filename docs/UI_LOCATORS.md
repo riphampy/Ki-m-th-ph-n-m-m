@@ -91,7 +91,6 @@ Mọi trang dùng HTML riêng, render dữ liệu ngay sau fetch. Chờ `loading
 
 | data-testid | Ý nghĩa |
 |---|---|
-| `product-back-link` | Về danh sách |
 | `product-name-text` | Tên sản phẩm |
 | `product-rating-value` | Điểm trung bình |
 | `product-price-amount` | Giá bán |
@@ -101,7 +100,7 @@ Mọi trang dùng HTML riêng, render dữ liệu ngay sau fetch. Chờ `loading
 | `product-review-login-link` | Đăng nhập để đánh giá |
 | `product-review-submit-button` | Gửi đánh giá |
 | `product-add-to-cart-button-{productId}` | Thêm với số lượng đã nhập |
-| `product-quantity-input` | Số lượng |
+| `product-quantity-input` | Số nguyên từ 1 đến tồn kho; chặn nhập/tăng/giảm ngoài giới hạn, vô hiệu hóa khi hết hàng |
 | `product-quantity-error` | Lỗi trường số lượng, nguyên văn errors của server |
 | `product-error-message` | Lỗi chung form, nguyên văn message của server |
 | `product-review-rating-select` | Điểm đánh giá |
@@ -368,3 +367,7 @@ Bốn nút `admin-order-*` trên cũng dùng trong order-detail.html khi ADMIN t
 - Ngày giờ hiển thị dd/MM/yyyy HH:mm theo Asia/Ho_Chi_Minh. Ngày lọc báo cáo theo UTC đúng hợp đồng backend.
 - Không dùng alert/confirm/prompt native; Escape trong confirm-dialog tương đương nút Giữ nguyên.
 - Không có test Selenium dựng sẵn. Tài liệu này là căn cứ để sinh viên tự viết test.
+
+Ô lọc giá hiển thị dấu phẩy hàng nghìn (ví dụ `2,500,000`); API nhận `2500000`. `product-review-purchase-required` hiển thị lý do chưa được đánh giá; form tạo/sửa chỉ xuất hiện với khách có đơn hoàn thành tương ứng.
+
+Bộ lọc danh mục/hãng/giá chỉ được áp dụng sau khi gửi form lọc thành công. Tìm kiếm, sắp xếp và phân trang dùng bộ lọc đã áp dụng, không lấy giá trị đang sửa. Xóa bộ lọc đưa về toàn bộ sản phẩm.

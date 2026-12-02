@@ -55,6 +55,11 @@ class ShopUI(unittest.TestCase):
         locator.fill(str(value))
         expect(locator).to_have_value(str(value))
 
+    def fill_price(self, tid, value):
+        locator = self.page.get_by_test_id(tid)
+        locator.fill(str(value))
+        expect(locator).to_have_value(format(value, ','))
+
     def text_is(self, tid, expected):
         locator = self.page.get_by_test_id(tid)
         if tid == 'toast-message':
@@ -159,21 +164,42 @@ class ShopUI(unittest.TestCase):
         self.go('/index.html')
         self.el('filter-category-select').select_option('1')
         self.el('filter-brand-select').select_option('Intel')
-        self.fill('filter-min-price-input', 3000000)
-        self.fill('filter-max-price-input', 3400000)
-        self.el('sort-select').select_option('price_asc')
+        self.fill_price('filter-min-price-input', 3000000)
+        self.fill_price('filter-max-price-input', 3400000)
+        with self.page.expect_response(lambda response: '/api/products?' in response.url) as response:
+            self.el('sort-select').select_option('price_asc')
+        self.assertNotIn('min_price=', response.value.url)
+        self.assertNotIn('category_id=', response.value.url)
+        self.text_is('home-results-count', '100 sản phẩm')
+        self.click('pagination-next-button')
+        self.text_is('pagination-current-page', 'Trang 2 / 9')
+        self.text_is('home-results-count', '100 sản phẩm')
         self.click('filter-apply-button')
         expect(self.page.locator('[data-testid^="product-card-name-"]')).to_have_count(2)
         expect(self.page.locator('[data-testid^="product-card-name-"]')).to_have_text(['Intel Core i5-12400F', 'Intel Core i5-12500'])
         self.money_is('product-card-price-4', 3000000)
         self.money_is('product-card-price-5', 3400000)
+        self.fill_price('filter-min-price-input', 8000000)
+        self.el('filter-category-select').select_option('3')
+        self.click('search-button')
+        self.text_is('home-results-count', '2 sản phẩm')
+        self.el('sort-select').select_option('price_desc')
+        expect(self.page.locator('[data-testid^="product-card-name-"]')).to_have_text(['Intel Core i5-12500', 'Intel Core i5-12400F'])
+        self.click('filter-reset-button')
+        self.text_is('home-results-count', '100 sản phẩm')
+        expect(self.el('filter-min-price-input')).to_have_value('')
 
     def test_TC11_filter_invalid(self):
         self.go('/index.html')
-        self.fill('filter-min-price-input', 2000)
-        self.fill('filter-max-price-input', 1000)
+        self.fill_price('filter-min-price-input', 2000)
+        self.fill_price('filter-max-price-input', 1000)
         self.click('filter-apply-button')
         self.text_is('filter-min-price-error', 'Giá tối thiểu không được lớn hơn giá tối đa')
+        with self.page.expect_response(lambda response: '/api/products?' in response.url) as response:
+            self.el('sort-select').select_option('price_asc')
+        self.assertEqual(response.value.status, 200)
+        self.assertNotIn('min_price=', response.value.url)
+        self.text_is('home-results-count', '100 sản phẩm')
 
     def test_TC12_cart_update(self):
         self.login()
@@ -191,28 +217,46 @@ class ShopUI(unittest.TestCase):
         self.login()
         self.add()
         self.go('/cart.html')
-        self.fill('cart-item-quantity-input-4', 0)
+        quantity = self.el('cart-item-quantity-input-4')
+        expect(quantity).to_have_attribute('min', '1')
+        for value in ('0', '-1'):
+            quantity.fill(value)
+            expect(quantity).to_have_value('1')
+        quantity.press('ArrowDown')
+        expect(quantity).to_have_value('1')
         self.click('cart-item-update-button-4')
-        self.text_is('cart-item-4-quantity-error', 'quantity phải là số nguyên từ 1 đến 10')
+        self.money_is('cart-total-amount', 3000000)
         self.page.reload()
         expect(self.el('cart-item-quantity-input-4')).to_have_value('1')
         self.money_is('cart-total-amount', 3000000)
 
-    def test_TC14_cart_quantity_ten(self):
+    def test_TC14_cart_quantity_stock_limit(self):
         self.login()
-        self.add(10)
+        self.add(103)
         self.go('/cart.html')
-        expect(self.el('cart-item-quantity-input-4')).to_have_value('10')
-        self.money_is('cart-total-amount', 30000000)
+        quantity = self.el('cart-item-quantity-input-4')
+        expect(quantity).to_have_value('103')
+        expect(quantity).to_have_attribute('max', '103')
+        quantity.press('ArrowUp')
+        expect(quantity).to_have_value('103')
+        self.money_is('cart-total-amount', 309000000)
 
-    def test_TC15_cart_quantity_eleven(self):
+    def test_TC15_cart_quantity_above_stock(self):
         self.login()
         self.go('/product.html?id=4')
-        self.fill('product-quantity-input', 11)
+        expect(self.page.get_by_test_id('product-back-link')).to_have_count(0)
+        quantity = self.el('product-quantity-input')
+        expect(quantity).to_have_attribute('min', '1')
+        expect(quantity).to_have_attribute('max', '103')
+        quantity.fill('104')
+        expect(quantity).to_have_value('103')
+        quantity.press('ArrowUp')
+        expect(quantity).to_have_value('103')
         self.click('product-add-to-cart-button-4')
-        self.text_is('product-quantity-error', 'quantity phải là số nguyên từ 1 đến 10')
+        self.text_is('toast-message', 'Đã thêm sản phẩm vào giỏ')
         self.go('/cart.html')
-        self.money_is('cart-total-amount', 0)
+        expect(self.el('cart-item-quantity-input-4')).to_have_value('103')
+        self.money_is('cart-total-amount', 309000000)
 
     def test_TC16_cart_delete(self):
         self.login()
@@ -282,7 +326,7 @@ class ShopUI(unittest.TestCase):
         self.product_form()
         self.fill('admin-product-price-input', 999)
         self.click('admin-product-submit-button')
-        self.text_is('admin-product-price-error', 'price phải là số nguyên từ 1000 đến 500000000')
+        self.text_is('admin-product-price-error', 'Giá phải là số nguyên từ 1000 đến 500000000')
 
     def test_TC23_receipt(self):
         self.login(admin=True)

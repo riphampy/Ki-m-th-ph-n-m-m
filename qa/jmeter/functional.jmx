@@ -135,7 +135,7 @@ try {
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
     if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
     assert data.success == false
-    assert data.errors.page == 'page phải là số nguyên từ 1 đến 1000000'
+    assert data.errors.page == 'Trang phải là số nguyên từ 1 đến 1000000'
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -261,7 +261,7 @@ try {
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
     if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
     assert data.success == false
-    assert data.errors.quantity == 'quantity phải là số nguyên từ 1 đến 10'
+    assert data.errors.quantity == 'Số lượng phải là số nguyên từ 1 trở lên'
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {

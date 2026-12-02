@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from waitress import create_server
 from app import create_app
-from app.models import db
+from app.models import db, Review, Order
 
 SHIPPING = {"recipient_name": "Nguyễn Văn An", "phone": "0912345678", "address": "123 Nguyễn Trãi, Hà Nội"}
 
@@ -52,6 +52,12 @@ class BackendTests(unittest.TestCase):
         client = client or self.customer
         self.call(client, "POST", "/api/cart/items", {"product_id": product_id, "quantity": quantity}, 201)
         return self.call(client, "POST", "/api/orders", SHIPPING, 201)
+
+    def complete_purchase(self, product_id=5):
+        order = self.checkout(product_id=product_id, quantity=1)
+        for status in ('CONFIRMED', 'SHIPPING', 'COMPLETED'):
+            self.call(self.admin, 'PUT', f"/api/admin/orders/{order['id']}/status", {'status': status})
+        return order
 
     def test_smoke_register_checkout_confirm_cancel(self):
         data = {"name": "Người kiểm thử", "email": "NEW@Test.com", "password": "Testing@123", "phone": SHIPPING["phone"], "address": SHIPPING["address"]}
@@ -135,15 +141,48 @@ class BackendTests(unittest.TestCase):
     def test_cart_limits_and_ownership(self):
         self.call(self.customer, "POST", "/api/cart/items", {"product_id": 1, "quantity": 1}, 409)
         self.call(self.customer, "POST", "/api/cart/items", {"product_id": 2, "quantity": 2}, 409)
-        for quantity in (0, 11, True, "2"):
-            self.call(self.customer, "POST", "/api/cart/items", {"product_id": 4, "quantity": quantity}, 400)
-        cart = self.call(self.customer, "POST", "/api/cart/items", {"product_id": 4, "quantity": 10}, 201)
+        for quantity in (0, -1, 1.5, True, "2", None):
+            error = self.call(self.customer, "POST", "/api/cart/items", {"product_id": 4, "quantity": quantity}, 400)
+            self.assertEqual(error['errors']['quantity'], 'Số lượng phải là số nguyên từ 1 trở lên')
+        self.call(self.admin, "PUT", "/api/admin/products/4", {"stock": 20})
+        cart = self.call(self.customer, "POST", "/api/cart/items", {"product_id": 4, "quantity": 11}, 201)
+        self.assertEqual(cart['total'], 33000000)
         id = cart["items"][0]["id"]
-        self.call(self.customer, "POST", "/api/cart/items", {"product_id": 4, "quantity": 1}, 400)
+        cart = self.call(self.customer, "POST", "/api/cart/items", {"product_id": 4, "quantity": 9}, 201)
+        self.assertEqual(cart['items'][0]['quantity'], 20)
+        self.assertEqual(cart['total'], 60000000)
+        for method, path, quantity, status in [
+            ('POST', '/api/cart/items', 1, 409),
+            ('PUT', f'/api/cart/items/{id}', 21, 409),
+            ('PUT', f'/api/cart/items/{id}', 0, 400),
+        ]:
+            data = {'quantity': quantity}
+            if method == 'POST':
+                data['product_id'] = 4
+            self.call(self.customer, method, path, data, status)
+            self.assertEqual(self.call(self.customer, 'GET', '/api/cart'), cart)
+        self.call(self.admin, 'PUT', '/api/admin/products/4', {'stock': 19})
+        self.call(self.customer, 'POST', '/api/orders', SHIPPING, 409)
+        self.assertEqual(self.call(self.customer, 'GET', '/api/cart')['items'][0]['quantity'], 20)
         self.call(self.login("customer2@test.com"), "PUT", f"/api/cart/items/{id}", {"quantity": 1}, 404)
         self.call(self.customer, "PUT", f"/api/cart/items/{id}", {"quantity": 1})
         self.call(self.customer, "DELETE", f"/api/cart/items/{id}")
         self.call(self.customer, "POST", "/api/orders", SHIPPING, 400)
+
+    def test_validation_messages_in_vietnamese(self):
+        cases = [
+            (self.public, 'GET', '/api/products?page=0', None, 'page', 'Trang phải là số nguyên từ 1 đến 1000000'),
+            (self.admin, 'PUT', '/api/admin/products/4', {'price': 999}, 'price', 'Giá phải là số nguyên từ 1000 đến 500000000'),
+            (self.admin, 'PUT', '/api/admin/products/4', {'name': ''}, 'name', 'Tên phải dài từ 3 đến 100 ký tự'),
+            (self.public, 'GET', '/api/products?sort=invalid', None, 'sort', 'Chỉ hỗ trợ sắp xếp theo giá tăng dần, giá giảm dần hoặc mới nhất'),
+            (self.admin, 'GET', '/api/admin/reports/revenue?from=bad&to=2026-03-31', None, 'from', 'Ngày bắt đầu phải là ngày hợp lệ dạng năm-tháng-ngày, năm từ 0001 đến 9998'),
+            (self.customer, 'PUT', '/api/auth/profile', {'unknown_field': 1}, 'unknown_field', 'Yêu cầu chứa trường dữ liệu không được hỗ trợ'),
+        ]
+        for client, method, path, data, key, message in cases:
+            with self.subTest(path=path, field=key):
+                result = self.call(client, method, path, data, 400)
+                self.assertEqual(result['message'], message)
+                self.assertEqual(result['errors'][key], message)
 
     def test_atomic_confirmation_and_state_machine(self):
         stock = self.product()["stock"]
@@ -174,6 +213,7 @@ class BackendTests(unittest.TestCase):
         self.call(self.admin, "POST", "/api/admin/receipts", {"product_id": 4, "quantity": 1, "unit_cost": 1000}, 409)
         self.assertEqual(self.call(self.admin, "GET", "/api/admin/receipts")["total"], 1)
         self.assertEqual(self.call(self.admin, "GET", "/api/admin/inventory/low-stock?threshold=0")["total"], 4)
+        self.complete_purchase()
         review = self.call(self.customer, "POST", "/api/products/5/reviews", {"rating": 5, "comment": "Sản phẩm rất tốt"}, 201)
         self.call(self.customer, "POST", "/api/products/5/reviews", {"rating": 4, "comment": "Sản phẩm rất tốt"}, 409)
         path = f"/api/reviews/{review['id']}"
@@ -182,6 +222,50 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(self.product(5)["average_rating"], 1)
         self.call(self.admin, "DELETE", path)
         self.assertEqual(self.product(5)["average_rating"], 0)
+
+    def test_reviews_require_completed_purchase(self):
+        data = {'rating': 5, 'comment': 'Sản phẩm hoạt động rất tốt'}
+        path = '/api/products/5/reviews'
+        self.call(self.public, 'POST', path, data, 401)
+        self.call(self.admin, 'POST', path, data, 403)
+        self.call(self.customer, 'POST', path, data, 403)
+        cancelled = self.checkout(product_id=5, quantity=1)
+        self.call(self.customer, 'PUT', f"/api/orders/{cancelled['id']}/cancel")
+        self.call(self.customer, 'POST', path, data, 403)
+        order = self.checkout(product_id=5, quantity=1)
+        for status in ('PENDING', 'CONFIRMED', 'SHIPPING'):
+            if status != 'PENDING':
+                self.call(self.admin, 'PUT', f"/api/admin/orders/{order['id']}/status", {'status': status})
+            with self.subTest(status=status):
+                self.assertFalse(self.call(self.customer, 'GET', '/api/products/5')['can_review'])
+                error = self.call(self.customer, 'POST', path, data, 403)
+                self.assertEqual(error['message'], 'Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành')
+        self.call(self.admin, 'PUT', f"/api/admin/orders/{order['id']}/status", {'status': 'COMPLETED'})
+        self.assertTrue(self.call(self.customer, 'GET', '/api/products/5')['can_review'])
+        self.assertFalse(self.call(self.public, 'GET', '/api/products/5')['can_review'])
+        self.call(self.login('customer2@test.com'), 'POST', path, data, 403)
+        self.call(self.customer, 'POST', '/api/products/4/reviews', data, 403)
+        review = self.call(self.customer, 'POST', path, data, 201)
+        self.call(self.customer, 'POST', path, data, 409)
+        self.assertEqual(self.call(self.public, 'GET', path)['total'], 1)
+        self.assertEqual(self.product(5)['average_rating'], 5)
+        # A legacy review without a qualifying purchase must not affect public ratings.
+        with self.app.app_context():
+            legacy = Review(user_id=3, product_id=5, rating=1, comment='Đánh giá từ dữ liệu cũ')
+            db.session.add(legacy)
+            db.session.commit()
+            legacy_id = legacy.id
+        self.assertEqual(self.call(self.public, 'GET', path)['total'], 1)
+        self.assertEqual(self.product(5)['average_rating'], 5)
+        self.call(self.login('customer2@test.com'), 'PUT', f'/api/reviews/{legacy_id}', data, 403)
+        # Any non-completed state is excluded; there is no refund endpoint yet.
+        with self.app.app_context():
+            db.session.get(Order, order['id']).status = 'REFUNDED'
+            db.session.commit()
+        self.assertFalse(self.call(self.customer, 'GET', '/api/products/5')['can_review'])
+        self.call(self.customer, 'PUT', f"/api/reviews/{review['id']}", data, 403)
+        self.assertEqual(self.call(self.public, 'GET', path)['total'], 0)
+        self.assertEqual(self.product(5)['average_rating'], 0)
 
     def test_reports_reset_prod_and_swagger(self):
         daily = self.call(self.admin, "GET", "/api/admin/reports/revenue?from=2026-01-01&to=2026-03-31")
@@ -218,7 +302,8 @@ class BackendTests(unittest.TestCase):
     def test_remaining_endpoints_and_review_receipt_boundaries(self):
         self.assertIn("Intel", self.call(self.public, "GET", "/api/brands"))
         self.assertEqual(self.call(self.admin, "GET", "/api/admin/users")["total"], 4)
-        self.assertEqual(self.call(self.public, "GET", "/api/products/4/reviews")["total"], 3)
+        self.assertEqual(self.call(self.public, "GET", "/api/products/4/reviews")["total"], 0)
+        self.assertEqual(self.call(self.public, "GET", "/api/products/7/reviews")["total"], 1)
         created = self.call(self.admin, "POST", "/api/admin/products", {"name": "CPU Test", "brand": "Test", "category_id": 1, "price": 1000, "stock": 10}, 201)
         self.assertEqual(created["stock"], 10)
         order = self.checkout(product_id=created["id"], quantity=1)
@@ -227,6 +312,7 @@ class BackendTests(unittest.TestCase):
         self.call(self.customer, "POST", "/api/cart/items", {"product_id": 4, "quantity": 1}, 201)
         self.call(self.customer, "DELETE", "/api/cart")
         self.assertEqual(self.call(self.customer, "GET", "/api/cart")["total"], 0)
+        self.complete_purchase()
         for rating in (0, 6, True, 1.5, "5"):
             self.call(self.customer, "POST", "/api/products/5/reviews", {"rating": rating, "comment": "a"*10}, 400)
         for comment in ("a"*9, "a"*501, " "*10):

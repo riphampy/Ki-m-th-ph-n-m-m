@@ -1027,7 +1027,7 @@
                       "stock": 103,
                       "is_active": true,
                       "created_at": "2026-01-01T09:00:00",
-                      "average_rating": 4.0
+                      "average_rating": 0
                     }
                   ],
                   "page": 1,
@@ -1135,7 +1135,7 @@
                   "stock": 103,
                   "is_active": true,
                   "created_at": "2026-01-01T09:00:00",
-                  "average_rating": 4.0
+                  "average_rating": 0
                 },
                 "message": "Thành công"
               }
@@ -1478,7 +1478,7 @@
                   "stock": 103,
                   "is_active": true,
                   "created_at": "2026-01-01T09:00:00",
-                  "average_rating": 4.0
+                  "average_rating": 0
                 },
                 "message": "Thành công"
               }
@@ -1635,7 +1635,7 @@
                   "stock": 103,
                   "is_active": true,
                   "created_at": "2026-01-01T09:00:00",
-                  "average_rating": 4.0
+                  "average_rating": 0
                 },
                 "message": "Thành công"
               }
@@ -1998,7 +1998,7 @@
                 "quantity": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 10,
+                  "description": "Tổng số lượng trong giỏ không được vượt quá tồn kho hiện tại",
                   "example": 2
                 }
               },
@@ -2130,7 +2130,7 @@
                 "quantity": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 10,
+                  "description": "Tổng số lượng trong giỏ không được vượt quá tồn kho hiện tại",
                   "example": 2
                 }
               },
@@ -3010,8 +3010,9 @@
                 "quantity": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 1000,
-                  "example": 2
+                  "description": "Số lượng nhập từ 1 đến 1000",
+                  "example": 2,
+                  "maximum": 1000
                 },
                 "unit_cost": {
                   "type": "integer",
@@ -3284,7 +3285,7 @@
                       "stock": 103,
                       "is_active": true,
                       "created_at": "2026-01-01T09:00:00",
-                      "average_rating": 4.0
+                      "average_rating": 0
                     }
                   ],
                   "page": 1,
@@ -3480,7 +3481,7 @@
         }
       },
       "post": {
-        "summary": "Một đánh giá cho mỗi customer/sản phẩm, không yêu cầu mua hàng",
+        "summary": "Một đánh giá cho mỗi khách hàng/sản phẩm; phải có đơn hàng chứa sản phẩm đã hoàn thành",
         "description": "Quyền: CUSTOMER. Sử dụng session cookie sau khi đăng nhập. Các thay đổi ghi dữ liệu được xử lý nguyên tử.",
         "tags": [
           "reviews"
@@ -3610,7 +3611,7 @@
     },
     "/api/reviews/{id}": {
       "put": {
-        "summary": "Sửa đánh giá của mình",
+        "summary": "Sửa đánh giá của mình; vẫn phải có đơn hàng hoàn thành",
         "description": "Quyền: CUSTOMER. Sử dụng session cookie sau khi đăng nhập. Các thay đổi ghi dữ liệu được xử lý nguyên tử.",
         "tags": [
           "reviews"
@@ -4068,7 +4069,7 @@
                   "users": 4,
                   "products": 100,
                   "orders": 10,
-                  "reviews": 3
+                  "reviews": 2
                 },
                 "message": "Thành công"
               }

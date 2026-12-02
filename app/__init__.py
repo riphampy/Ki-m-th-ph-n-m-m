@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 from werkzeug.exceptions import HTTPException
 from flask_swagger_ui import get_swaggerui_blueprint
 from .models import db, User
-from .core import ApiError, fail
+from .core import ApiError, fail, field_label
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -45,9 +45,9 @@ def create_app(config=None):
         if contract:
             for key in request.args:
                 if key not in contract[4]:
-                    fail(key, "Tham số truy vấn không được hỗ trợ: " + key)
+                    fail(key, "Yêu cầu chứa tham số truy vấn không được hỗ trợ")
                 if len(request.args.getlist(key)) != 1:
-                    fail(key, "Tham số truy vấn không được lặp lại: " + key)
+                    fail(key, field_label(key) + " không được xuất hiện nhiều lần trong truy vấn")
         if request.path.startswith("/api/") and request.method in ("POST", "PUT", "DELETE", "PATCH"):
             db.session.execute(text("BEGIN IMMEDIATE"))
 
@@ -77,7 +77,7 @@ def create_app(config=None):
 
     @app.errorhandler(HTTPException)
     def http_error(error):
-        messages = {400: "Yêu cầu không đúng cú pháp", 404: "Không tìm thấy đường dẫn", 405: "Phương thức HTTP không được hỗ trợ", 413: "Nội dung yêu cầu vượt quá 1 MB", 415: "Content-Type phải là application/json"}
+        messages = {400: "Yêu cầu không đúng cú pháp", 404: "Không tìm thấy đường dẫn", 405: "Phương thức HTTP không được hỗ trợ", 413: "Nội dung yêu cầu vượt quá 1 MB", 415: "Nội dung yêu cầu phải ở định dạng JSON"}
         return jsonify(success=False, message=messages.get(error.code, "Không thể xử lý yêu cầu HTTP"), errors={}), error.code
 
     @app.errorhandler(Exception)

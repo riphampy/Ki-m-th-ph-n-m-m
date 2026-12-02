@@ -6,7 +6,7 @@ Xác minh chức năng tối thiểu của đề BTL và các rủi ro giao dị
 
 ## Phạm vi
 
-Trong phạm vi: 25 ca Playwright UI TC01–TC25 và 10 ca API JMeter TC26–TC35; TC36 đo tải đọc. Bao gồm đăng nhập, đăng ký, phân quyền, thêm/sửa/xóa sản phẩm, tìm kiếm/lọc, giỏ hàng, checkout/hủy, hồ sơ, nhập kho, doanh thu, khóa/mở khóa. Bộ backend cũ được chạy hồi quy bổ trợ và không cộng 12 test methods của nó vào tổng 36 TC.
+Trong phạm vi: 25 ca Playwright UI TC01–TC25 và 10 ca API JMeter TC26–TC35; TC36 đo tải đọc. Bao gồm đăng nhập, đăng ký, phân quyền, thêm/sửa/xóa sản phẩm, tìm kiếm/lọc, giỏ hàng, checkout/hủy, hồ sơ, nhập kho, doanh thu, khóa/mở khóa. Bộ backend cũ được chạy hồi quy bổ trợ và không cộng 14 test methods của nó vào tổng 36 TC.
 
 Ngoài phạm vi bộ 36 TC: thanh toán online (không có chức năng), email thật, kiểm thử xâm nhập, nhiều trình duyệt/điện thoại, tải ghi lâu dài, hạ tầng production, toàn bộ biên dữ liệu. Review/đổi mật khẩu và tranh chấp kho đã có một số test backend nhưng chưa nằm trong Playwright/JMeter catalog này. Không tuyên bố bao phủ tất cả website.
 
@@ -17,7 +17,7 @@ Ngoài phạm vi bộ 36 TC: thanh toán online (không có chức năng), email
 - Playwright reset seed trước từng TC, browser context mới; không chạy parallel các TC trên cùng DB.
 - JMeter functional một thread/một vòng, reset đầu test plan. Các bước giỏ/đơn có phụ thuộc được ghi trong catalog. JMeter tải dùng server sạch riêng, không reset trong mỗi request.
 - Admin `admin@test.com / Admin@123`; khách `customer1@test.com / Customer@123`. Tài khoản thử đăng ký `ui.qa@test.com / Testing@123` chỉ nằm trong DB tạm.
-- Seed100 sản phẩm,4users,10đơn,3review. Product4 giá3.000.000,tồn103; product5 giá3.400.000. Hai đơn COMPLETED cho doanh thu22.800.000 trong quý1/2026.
+- Seed100 sản phẩm,4users,10đơn,2review hợp lệ. Product4 giá3.000.000,tồn103; product5 giá3.400.000. Hai đơn COMPLETED cho doanh thu22.800.000 trong quý1/2026.
 
 ## Quy trình
 

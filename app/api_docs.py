@@ -16,7 +16,7 @@ FIELDS = {
     "description": {"type": "string", "maxLength": 1000, "example": "CPU phục vụ kiểm thử"},
     "price": {"type": "integer", "minimum": 1000, "maximum": 500000000, "example": 3000000},
     "stock": {"type": "integer", "minimum": 0, "maximum": 9999, "example": 100},
-    "quantity": {"type": "integer", "minimum": 1, "maximum": 10, "example": 2},
+    "quantity": {"type": "integer", "minimum": 1, "description": "Tổng số lượng trong giỏ không được vượt quá tồn kho hiện tại", "example": 2},
     "unit_cost": {"type": "integer", "minimum": 1000, "maximum": 500000000, "example": 2000000},
     "note": {"type": "string", "maxLength": 1000, "example": "Nhập hàng kiểm thử"},
     "rating": {"type": "integer", "minimum": 1, "maximum": 5, "example": 5},
@@ -58,8 +58,8 @@ CONTRACT = {
     "inventory.receipts": ("Danh sách phiếu nhập", "ADMIN", "", "", PAGING, "page:receipt"),
     "inventory.low_stock": ("Sản phẩm đang bán có tồn kho nhỏ hơn hoặc bằng threshold", "ADMIN", "", "", {**PAGING, "threshold": ("integer", "Ngưỡng 0–9999, mặc định 5", 5)}, "page:product"),
     "reviews.reviews": ("Đánh giá sản phẩm, mới nhất trước", "PUBLIC", "", "", PAGING, "page:review"),
-    "reviews.create": ("Một đánh giá cho mỗi customer/sản phẩm, không yêu cầu mua hàng", "CUSTOMER", "rating comment", "rating comment", {}, "review"),
-    "reviews.update": ("Sửa đánh giá của mình", "CUSTOMER", "rating comment", "rating comment", {}, "review"),
+    "reviews.create": ("Một đánh giá cho mỗi khách hàng/sản phẩm; phải có đơn hàng chứa sản phẩm đã hoàn thành", "CUSTOMER", "rating comment", "rating comment", {}, "review"),
+    "reviews.update": ("Sửa đánh giá của mình; vẫn phải có đơn hàng hoàn thành", "CUSTOMER", "rating comment", "rating comment", {}, "review"),
     "reviews.delete": ("Customer xóa đánh giá của mình; admin xóa bất kỳ", "LOGIN", "", "", {}, "null"),
     "reports.revenue": ("Doanh thu theo ngày hoàn thành UTC, gồm cả from và to; chỉ trả kỳ có doanh thu", "ADMIN", "", "", {"from": ("string", "Bắt buộc YYYY-MM-DD", "2026-01-01"), "to": ("string", "Bắt buộc YYYY-MM-DD, không trước from", "2026-03-31"), "group_by": ("string", "day hoặc month, mặc định day", "day")}, "revenue"),
     "reports.top_products": ("Top 10 theo số lượng đơn COMPLETED; from/to tùy chọn nhưng phải đi cùng nhau", "ADMIN", "", "", {"from": ("string", "YYYY-MM-DD", "2026-01-01"), "to": ("string", "YYYY-MM-DD", "2026-03-31")}, "top"),
@@ -69,7 +69,7 @@ CONTRACT = {
 EXAMPLES = {
     "null": None,
     "user": {"id": 2, "name": "Khách hàng 1", "email": "customer1@test.com", "phone": "0900000001", "address": "123 Nguyễn Trãi, Hà Nội", "role": "CUSTOMER", "is_locked": False, "failed_attempts": 0},
-    "product": {"id": 4, "name": "Intel Core i5-12400F", "category_id": 1, "brand": "Intel", "description": "CPU phục vụ kiểm thử", "price": 3000000, "stock": 103, "is_active": True, "created_at": "2026-01-01T09:00:00", "average_rating": 4.0},
+    "product": {"id": 4, "name": "Intel Core i5-12400F", "category_id": 1, "brand": "Intel", "description": "CPU phục vụ kiểm thử", "price": 3000000, "stock": 103, "is_active": True, "created_at": "2026-01-01T09:00:00", "average_rating": 0},
     "categories": [{"id": 1, "name": "CPU"}, {"id": 2, "name": "RAM"}, {"id": 3, "name": "VGA"}, {"id": 4, "name": "PSU"}],
     "brands": ["AMD", "ASUS", "Intel"],
     "cart": {"items": [{"id": 1, "user_id": 2, "product_id": 4, "quantity": 2, "product_name": "Intel Core i5-12400F", "unit_price": 3000000, "subtotal": 6000000, "stock": 103, "is_active": True}], "total": 6000000},
@@ -78,7 +78,7 @@ EXAMPLES = {
     "review": {"id": 4, "user_id": 2, "product_id": 5, "rating": 5, "comment": "Sản phẩm hoạt động rất tốt", "created_at": "2026-01-01T09:00:00"},
     "revenue": [{"period": "2026-01-06", "revenue": 4200000, "order_count": 1}],
     "top": [{"product_id": 7, "product_name": "Intel Core i5-13400F", "quantity": 1, "revenue": 4200000}],
-    "reset": {"users": 4, "products": 100, "orders": 10, "reviews": 3},
+    "reset": {"users": 4, "products": 100, "orders": 10, "reviews": 2},
     "seed": {"count": 5, "order_ids": [11, 12, 13, 14, 15]},
 }
 CREATED = {"accounts.register", "products.create", "orders.add_cart", "orders.checkout", "inventory.create_receipt", "reviews.create", "test_support.seed_orders"}
@@ -103,6 +103,7 @@ def build_spec(app):
                 properties["name"].update(minLength=3, maxLength=100, example="Intel Core i5-12400F")
             if rule.endpoint == "inventory.create_receipt":
                 properties["quantity"]["maximum"] = 1000
+                properties["quantity"]["description"] = "Số lượng nhập từ 1 đến 1000"
             params.append({"name": "body", "in": "body", "required": True, "schema": {"type": "object", "additionalProperties": False, "properties": properties, **({"required": required.split()} if required else {}), "example": {k: v["example"] for k, v in properties.items()}}})
         status = "201" if rule.endpoint in CREATED else "200"
         responses = {status: {"description": "Thành công", "examples": {"application/json": {"success": True, "data": response_example(kind), "message": "Thành công"}}}}

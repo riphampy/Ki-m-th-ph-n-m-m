@@ -1,17 +1,25 @@
 import { api, query } from './api.js';
-import { $, boot, page, content, esc, money, date, field, formError, bindForm, values, action, toast, heading, empty, pager, confirmDialog, statuses } from './ui.js';
+import { $, boot, page, content, esc, money, date, field, formError, bindForm, values, action, toast, heading, empty, pager, confirmDialog, statuses, clearErrors, bindPriceInput } from './ui.js';
 import { orderTable, bindOrderActions } from './order-ui.js';
 const categories=[[1,'CPU'],[2,'RAM'],[3,'VGA'],[4,'PSU']];
 const categoryName=id=>categories.find(([key])=>key===id)?.[1]||'';
 const table=(headers,rows)=>`<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 
 async function products(){
-  content.innerHTML=heading('Sản phẩm','Quản lý linh kiện, giá bán và tồn kho.','<button type="button" data-testid="admin-product-add-button">Thêm sản phẩm</button>')+`<section id="product-editor" class="panel admin-form" hidden></section><form id="admin-product-search-form" class="search-row" novalidate>${formError('admin-product-search')}<label for="admin-product-search" class="sr-only">Tìm sản phẩm</label><input id="admin-product-search" name="search" aria-describedby="admin-product-search-error" placeholder="Tìm theo tên sản phẩm…" data-testid="admin-product-search-input"><button type="submit" data-testid="admin-product-search-button">Tìm kiếm</button><p id="admin-product-search-error" class="field-error" data-testid="admin-product-search-error" role="alert" hidden></p></form><p class="muted" data-testid="admin-products-count" id="products-count"></p><div id="product-results" data-testid="admin-products-results"></div><div id="product-pagination"></div>`;
+  content.innerHTML=heading('Sản phẩm','Quản lý linh kiện, giá bán và tồn kho.','<button type="button" data-testid="admin-product-add-button">Thêm sản phẩm</button>')+`<section id="product-editor" class="panel admin-form" hidden></section><form id="admin-product-search-form" class="admin-toolbar" novalidate>${formError('admin-product-search')}<div class="field search"><label for="admin-product-search">Tên sản phẩm</label><input id="admin-product-search" name="search" aria-describedby="admin-product-search-error" placeholder="Tìm theo tên sản phẩm…" data-testid="admin-product-search-input"><p id="admin-product-search-error" class="field-error" data-testid="admin-product-search-error" role="alert" hidden></p></div>${field('admin-product-filter','category_id','Danh mục',{options:[['','Tất cả danh mục'],...categories]})}${field('admin-product-filter','min_price','Giá từ (₫)',{inputmode:'numeric'})}${field('admin-product-filter','max_price','Giá đến (₫)',{inputmode:'numeric'})}<button type="submit" data-testid="admin-product-search-button">Tìm kiếm</button><button type="button" class="secondary" data-testid="admin-product-filter-reset-button">Xóa bộ lọc</button></form><p class="muted" data-testid="admin-products-count" id="products-count"></p><div id="product-results" data-testid="admin-products-results"></div><div id="product-pagination"></div>`;
+  for(const key of ['min','max'])bindPriceInput($(`#admin-product-filter-${key}-price`));
+  function readFilters(){
+    const filters=values($('#admin-product-search-form'));
+    for(const key of ['min_price','max_price'])filters[key]=filters[key].replaceAll(',','');
+    return filters;
+  }
   let currentPage=1;
-  async function load(pageNumber=1){
+  let appliedFilters=readFilters();
+  async function load(pageNumber=1,filters=appliedFilters){
     currentPage=pageNumber;
-    const data=(await api('/products?'+query({page:pageNumber,search:$('#admin-product-search').value}))).data;
-    if(!data.items.length && data.total && pageNumber>1){await load(pageNumber-1);return;}
+    const data=(await api('/products?'+query({page:pageNumber,...filters}))).data;
+    appliedFilters=filters;
+    if(!data.items.length && data.total && pageNumber>1){await load(pageNumber-1,filters);return;}
     $('#products-count').textContent=`${data.total} sản phẩm đang bán`;
     $('#product-results').innerHTML=data.items.length?table(['Sản phẩm','Danh mục','Giá bán','Tồn kho','Thao tác'],data.items.map(product=>`<tr data-testid="admin-product-row-${product.id}"><td><strong data-testid="admin-product-name-${product.id}">${esc(product.name)}</strong><small>${esc(product.brand)}</small></td><td>${categoryName(product.category_id)}</td><td class="amount" data-testid="admin-product-price-${product.id}">${money(product.price)}</td><td data-testid="admin-product-stock-${product.id}">${product.stock}</td><td><div class="actions"><button type="button" class="secondary small" data-edit="${product.id}" data-testid="admin-product-edit-button-${product.id}">Sửa</button><button type="button" class="danger small" data-delete="${product.id}" data-testid="admin-product-delete-button-${product.id}">Xóa</button></div></td></tr>`).join('')):empty('Không tìm thấy sản phẩm phù hợp');
     $('#product-results').querySelectorAll('[data-edit]').forEach(button=>{button.onclick=()=>editor(data.items.find(p=>p.id===Number(button.dataset.edit)));});
@@ -26,7 +34,14 @@ async function products(){
     $('#admin-product-name').focus();
   }
   $('[data-testid="admin-product-add-button"]').onclick=()=>editor();
-  bindForm('admin-product-search-form',()=>load());await load();
+  bindForm('admin-product-search-form',()=>load(1,readFilters()));
+  $('[data-testid="admin-product-filter-reset-button"]').onclick=event=>action(event.currentTarget,async()=>{
+    const form=$('#admin-product-search-form');
+    clearErrors(form);
+    form.reset();
+    await load(1,readFilters());
+  });
+  await load();
 }
 
 async function inventory(){

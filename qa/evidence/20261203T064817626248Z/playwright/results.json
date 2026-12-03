@@ -1,0 +1,346 @@
+[
+  {
+    "id": "TC01",
+    "status": "Pass",
+    "seconds": 3.387,
+    "actual": "nav-user-name: Khách hàng 1",
+    "detail": "",
+    "evidence": "TC01.png"
+  },
+  {
+    "id": "TC02",
+    "status": "Pass",
+    "seconds": 1.068,
+    "actual": "nav-user-name: Quản trị viên",
+    "detail": "",
+    "evidence": "TC02.png"
+  },
+  {
+    "id": "TC03",
+    "status": "Pass",
+    "seconds": 0.888,
+    "actual": "login-error-message: Email hoặc mật khẩu không đúng",
+    "detail": "",
+    "evidence": "TC03.png"
+  },
+  {
+    "id": "TC04",
+    "status": "Pass",
+    "seconds": 1.404,
+    "actual": "toast-message: Đăng ký thành công; nav-user-name: Người kiểm thử",
+    "detail": "",
+    "evidence": "TC04.png"
+  },
+  {
+    "id": "TC05",
+    "status": "Pass",
+    "seconds": 1.065,
+    "actual": "register-email-error: Email đã được sử dụng",
+    "detail": "",
+    "evidence": "TC05.png"
+  },
+  {
+    "id": "TC06",
+    "status": "Pass",
+    "seconds": 0.953,
+    "actual": "register-password-error: Mật khẩu phải có từ 8 đến 32 ký tự",
+    "detail": "",
+    "evidence": "TC06.png"
+  },
+  {
+    "id": "TC07",
+    "status": "Pass",
+    "seconds": 1.097,
+    "actual": "access-denied-message: Bạn không có quyền truy cập",
+    "detail": "",
+    "evidence": "TC07.png"
+  },
+  {
+    "id": "TC08",
+    "status": "Pass",
+    "seconds": 1.02,
+    "actual": "product-card-name-4: Intel Core i5-12400F",
+    "detail": "",
+    "evidence": "TC08.png"
+  },
+  {
+    "id": "TC09",
+    "status": "Pass",
+    "seconds": 0.982,
+    "actual": "index-empty-message: Không tìm thấy sản phẩm phù hợp",
+    "detail": "",
+    "evidence": "TC09.png"
+  },
+  {
+    "id": "TC10",
+    "status": "Pass",
+    "seconds": 1.407,
+    "actual": "home-results-count: 100 sản phẩm; pagination-current-page: Trang 2 / 9; home-results-count: 100 sản phẩm; product-card-price-4: 3000000 VND; product-card-price-5: 3400000 VND; home-results-count: 2 sản phẩm; home-results-count: 100 sản phẩm",
+    "detail": "",
+    "evidence": "TC10.png"
+  },
+  {
+    "id": "TC11",
+    "status": "Pass",
+    "seconds": 1.007,
+    "actual": "filter-min-price-error: Giá tối thiểu không được lớn hơn giá tối đa; home-results-count: 100 sản phẩm",
+    "detail": "",
+    "evidence": "TC11.png"
+  },
+  {
+    "id": "TC12",
+    "status": "Pass",
+    "seconds": 1.351,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; cart-item-subtotal-4: 6000000 VND; cart-total-amount: 6000000 VND; cart-total-amount: 6000000 VND",
+    "detail": "",
+    "evidence": "TC12.png"
+  },
+  {
+    "id": "TC13",
+    "status": "Pass",
+    "seconds": 1.399,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 3000000 VND; cart-total-amount: 3000000 VND",
+    "detail": "",
+    "evidence": "TC13.png"
+  },
+  {
+    "id": "TC14",
+    "status": "Pass",
+    "seconds": 1.23,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 309000000 VND",
+    "detail": "",
+    "evidence": "TC14.png"
+  },
+  {
+    "id": "TC15",
+    "status": "Pass",
+    "seconds": 1.233,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 309000000 VND",
+    "detail": "",
+    "evidence": "TC15.png"
+  },
+  {
+    "id": "TC16",
+    "status": "Pass",
+    "seconds": 1.208,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; cart-total-amount: 0 VND",
+    "detail": "",
+    "evidence": "TC16.png"
+  },
+  {
+    "id": "TC17",
+    "status": "Pass",
+    "seconds": 1.373,
+    "actual": "toast-message: Đã thêm sản phẩm vào giỏ; checkout-total-amount: 6000000 VND; order-status-11: Chờ xác nhận; order-detail-quantity-4: 2; order-detail-total-amount: 6000000 VND; order-status-11: Đã hủy; cart-total-amount: 0 VND",
+    "detail": "",
+    "evidence": "TC17.png"
+  },
+  {
+    "id": "TC18",
+    "status": "Pass",
+    "seconds": 1.148,
+    "actual": "nav-user-name: Khách QA cập nhật",
+    "detail": "",
+    "evidence": "TC18.png"
+  },
+  {
+    "id": "TC19",
+    "status": "Pass",
+    "seconds": 1.35,
+    "actual": "admin-product-name-101: CPU Playwright QA; admin-product-price-101: 1000 VND; admin-product-stock-101: 10; product-name-text: CPU Playwright QA",
+    "detail": "",
+    "evidence": "TC19.png"
+  },
+  {
+    "id": "TC20",
+    "status": "Pass",
+    "seconds": 1.38,
+    "actual": "admin-product-price-4: 4500000 VND; product-price-amount: 4500000 VND",
+    "detail": "",
+    "evidence": "TC20.png"
+  },
+  {
+    "id": "TC21",
+    "status": "Pass",
+    "seconds": 1.308,
+    "actual": "admin-products-count: 0 sản phẩm đang bán; product-page-error-message: Không tìm thấy dữ liệu hoặc sản phẩm đã bị xóa",
+    "detail": "",
+    "evidence": "TC21.png"
+  },
+  {
+    "id": "TC22",
+    "status": "Pass",
+    "seconds": 1.435,
+    "actual": "admin-product-price-error: Giá phải là số nguyên từ 1000 đến 500000000",
+    "detail": "",
+    "evidence": "TC22.png"
+  },
+  {
+    "id": "TC23",
+    "status": "Pass",
+    "seconds": 1.307,
+    "actual": "admin-inventory-quantity-1: 3; admin-inventory-cost-1: 1000 VND; product-stock-quantity: Còn 106 sản phẩm",
+    "detail": "",
+    "evidence": "TC23.png"
+  },
+  {
+    "id": "TC24",
+    "status": "Pass",
+    "seconds": 1.156,
+    "actual": "admin-report-total-amount: 22800000 VND; admin-report-revenue-amount-2026-01-06: 4200000 VND; admin-report-revenue-amount-2026-01-11: 18600000 VND; admin-report-order-count-2026-01-06: 1; admin-report-order-count-2026-01-11: 1",
+    "detail": "",
+    "evidence": "TC24.png"
+  },
+  {
+    "id": "TC25",
+    "status": "Pass",
+    "seconds": 1.576,
+    "actual": "admin-user-status-2: Đã khóa; admin-user-status-2: Đang hoạt động; nav-user-name: Khách hàng 1",
+    "detail": "",
+    "evidence": "TC25.png"
+  },
+  {
+    "id": "TC37",
+    "status": "Pass",
+    "seconds": 1.294,
+    "actual": "Quyền đánh giá: True; HTTP tạo đánh giá: 201; JSON thành công: True; Dữ liệu đánh giá: [2, 5, 5, 'Sản phẩm đã mua và sử dụng rất tốt']; product-review-comment-3: Sản phẩm đã mua và sử dụng rất tốt; product-review-comment-3: Sản phẩm đã mua và sử dụng rất tốt; product-rating-value: Điểm đánh giá: 5/5",
+    "detail": "",
+    "evidence": "TC37.png"
+  },
+  {
+    "id": "TC38",
+    "status": "Pass",
+    "seconds": 1.103,
+    "actual": "Thông báo từ chối: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; Quyền đánh giá: False; Số đánh giá sau khi bị từ chối: 0",
+    "detail": "",
+    "evidence": "TC38.png"
+  },
+  {
+    "id": "TC39",
+    "status": "Pass",
+    "seconds": 1.319,
+    "actual": "Trạng thái đơn đang kiểm tra: PENDING; Thông báo từ chối: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; Quyền đánh giá: False; Số đánh giá sau khi bị từ chối: 0; Trạng thái đơn đang kiểm tra: CONFIRMED; Thông báo từ chối: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; Quyền đánh giá: False; Số đánh giá sau khi bị từ chối: 0; Trạng thái đơn đang kiểm tra: SHIPPING; Thông báo từ chối: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; Quyền đánh giá: False; Số đánh giá sau khi bị từ chối: 0",
+    "detail": "",
+    "evidence": "TC39.png"
+  },
+  {
+    "id": "TC40",
+    "status": "Pass",
+    "seconds": 1.121,
+    "actual": "Trạng thái đơn: CANCELLED; Thông báo từ chối: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; Quyền đánh giá: False; Số đánh giá sau khi bị từ chối: 0",
+    "detail": "",
+    "evidence": "TC40.png"
+  },
+  {
+    "id": "TC41",
+    "status": "Pass",
+    "seconds": 1.293,
+    "actual": "Thông báo từ chối: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; Quyền đánh giá: False; Số đánh giá sau khi bị từ chối: 0",
+    "detail": "",
+    "evidence": "TC41.png"
+  },
+  {
+    "id": "TC42",
+    "status": "Pass",
+    "seconds": 1.235,
+    "actual": "Thông báo từ chối: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; Quyền đánh giá: False; Số đánh giá sau khi bị từ chối: 0",
+    "detail": "",
+    "evidence": "TC42.png"
+  },
+  {
+    "id": "TC43",
+    "status": "Pass",
+    "seconds": 1.281,
+    "actual": "Thông báo trùng: Bạn đã đánh giá sản phẩm này; Số đánh giá: 1; Đánh giá ban đầu giữ nguyên: [5, 'Sản phẩm hoạt động rất tốt']; product-rating-value: Điểm đánh giá: 5/5",
+    "detail": "",
+    "evidence": "TC43.png"
+  },
+  {
+    "id": "TC44",
+    "status": "Pass",
+    "seconds": 1.434,
+    "actual": "HTTP sửa đánh giá: 200; product-review-comment-3: Nội dung cập nhật sau khi sử dụng; product-rating-value: Điểm đánh giá: 1/5; Đánh giá lưu sau sửa: [1, 1, 'Nội dung cập nhật sau khi sử dụng']",
+    "detail": "",
+    "evidence": "TC44.png"
+  },
+  {
+    "id": "TC45",
+    "status": "Pass",
+    "seconds": 1.158,
+    "actual": "Thông báo từ chối sửa: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; Đánh giá cũ không bị sửa: [1, 'Đánh giá cũ chưa có đơn mua hợp lệ']",
+    "detail": "",
+    "evidence": "TC45.png"
+  },
+  {
+    "id": "TC46",
+    "status": "Pass",
+    "seconds": 1.217,
+    "actual": "Số đánh giá công khai: 1; Chỉ hiển thị người mua hợp lệ: [3]; Điểm trung bình hợp lệ: 5.0; Dữ liệu cũ được giữ: 2; product-rating-value: Điểm đánh giá: 5/5",
+    "detail": "",
+    "evidence": "TC46.png"
+  },
+  {
+    "id": "TC47",
+    "status": "Pass",
+    "seconds": 1.227,
+    "actual": "Sau thêm 11: [11, 33000000]; Sau thêm tiếp 9: [1, 20, 60000000]; Thông báo vượt kho: Sản phẩm Intel Core i5-12400F chỉ còn 20 trong kho; Giỏ sau từ chối: [20, 60000000]; cart-total-amount: 60000000 VND",
+    "detail": "",
+    "evidence": "TC47.png"
+  },
+  {
+    "id": "TC48",
+    "status": "Pass",
+    "seconds": 1.281,
+    "actual": "HTTP đặt hàng thiếu kho: 409; toast-message: Sản phẩm Intel Core i5-12400F chỉ còn 19 trong kho; Không tạo đơn mới: 4; Giữ nguyên giỏ: [20, 60000000]; Không trừ kho: 19",
+    "detail": "",
+    "evidence": "TC48.png"
+  },
+  {
+    "id": "TC49",
+    "status": "Pass",
+    "seconds": 1.193,
+    "actual": "product-stock-quantity: Hết hàng; Thông báo hết kho: Sản phẩm Intel Core i3-12100F chỉ còn 0 trong kho; Giỏ không có sản phẩm: []; Tổng tiền giỏ rỗng: 0",
+    "detail": "",
+    "evidence": "TC49.png"
+  },
+  {
+    "id": "TC50",
+    "status": "Pass",
+    "seconds": 3.272,
+    "actual": "Hình nút danh mục 1: True; Hình danh mục chọn 2: True; Hình nút danh mục 2: True; Hình danh mục chọn 3: True; Hình nút danh mục 3: True; Hình danh mục chọn 4: True; Hình nút danh mục 4: True; Hình danh mục chọn 1: True",
+    "detail": "",
+    "evidence": "TC50.png"
+  },
+  {
+    "id": "TC51",
+    "status": "Pass",
+    "seconds": 1.122,
+    "actual": "pagination-current-page: Trang 2 / 9; Sản phẩm đúng trang: [88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77]; Vị trí cuộn sau chuyển trang: 0; pagination-current-page: Trang 1 / 9; Sản phẩm đúng trang: [100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89]; Vị trí cuộn sau chuyển trang: 0",
+    "detail": "",
+    "evidence": "TC51.png"
+  },
+  {
+    "id": "TC52",
+    "status": "Pass",
+    "seconds": 1.2,
+    "actual": "admin-products-count: 2 sản phẩm đang bán; admin-product-price-4: 3000000 VND; admin-product-price-5: 3400000 VND; Danh mục đúng: ['CPU', 'CPU']",
+    "detail": "",
+    "evidence": "TC52.png"
+  },
+  {
+    "id": "TC53",
+    "status": "Pass",
+    "seconds": 1.43,
+    "actual": "admin-products-count: 25 sản phẩm đang bán; HTTP bộ lọc sai: 400; admin-product-filter-min-price-error: Giá tối thiểu không được lớn hơn giá tối đa; admin-products-count: 25 sản phẩm đang bán; HTTP chuyển trang với bộ lọc cũ: 200; pagination-current-page: Trang 2 / 3; Danh mục giữ nguyên: ['CPU', 'CPU', 'CPU', 'CPU', 'CPU', 'CPU', 'CPU', 'CPU', 'CPU', 'CPU', 'CPU', 'CPU']",
+    "detail": "",
+    "evidence": "TC53.png"
+  },
+  {
+    "id": "TC54",
+    "status": "Pass",
+    "seconds": 1.41,
+    "actual": "pagination-current-page: Trang 2 / 3; admin-products-count: 100 sản phẩm đang bán; pagination-current-page: Trang 1 / 9; Các ô lọc đã xóa: ['', '', '', '']",
+    "detail": "",
+    "evidence": "TC54.png"
+  }
+]

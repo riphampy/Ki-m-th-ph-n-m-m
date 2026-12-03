@@ -21,7 +21,7 @@ Nếu JMeter đặt nơi khác, thêm `--jmeter-home 'C:\Tools\apache-jmeter-5.6
 
 ## 2 Playwright
 
-Chạy toàn bộ 25 TC UI, mặc định Chromium headless, cửa sổ1440×1000:
+Chạy toàn bộ 43 TC Playwright (UI và API), mặc định Chromium headless, cửa sổ1440×1000:
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m qa.run_playwright
@@ -39,10 +39,11 @@ Runner tạo `qa/results/playwright-<UTC timestamp>/` với:
 
 - `report.html`: bảng kết quả và liên kết ảnh.
 - `results.json`, `results.csv`: trạng thái, actual assertion, thời gian và chi tiết lỗi.
+- `TCxx-checks.json`: đối chiếu HTTP/JSON/dữ liệu và fixture của TC37–TC54; ghi actual và expected riêng.
 - `TCxx.png`, `TCxx.html`: screenshot và DOM lúc kết thúc case, cả khi Fail nếu browser vẫn chạy.
 - `console.log`: unittest trace và lỗi; `environment.json`: phiên bản, commit nền và SHA256 nguồn đang chạy. SHA dùng để phân biệt thay đổi chưa commit.
 
-Mỗi TC dùng browser/context mới, reset DB tạm rồi thao tác UI thực. Login cũng qua UI; API reset chỉ chuẩn bị dữ liệu. Playwright `fill()` nhập cả trường ngày theo ISO, `click()` tự chờ phần tử có thể thao tác và `expect()` thử lại đến khi kết quả đúng hoặc timeout12giây. Không dùng sleep cố định và không bỏ assertion khi DOM thay mới.
+Mỗi TC dùng browser/context mới và reset DB tạm. TC01–TC25 chủ yếu thao tác UI; TC37–TC54 kết hợp UI và Playwright APIRequestContext để thiết lập đơn/tồn kho, đối chiếu HTTP/JSON và kiểm tra gọi thẳng API. Các tài khoản thiết lập dùng context riêng; không chia sẻ cookie giữa vai trò. TC45–TC46 chèn fixture đánh giá cũ trực tiếp vào DB tạm do runner cung cấp, không dùng shop.db. Playwright `fill()` nhập cả trường ngày theo ISO, `click()` tự chờ phần tử có thể thao tác và `expect()` thử lại đến khi kết quả đúng hoặc timeout12giây. Không dùng sleep cố định và không bỏ assertion khi DOM thay mới.
 
 Mỗi case còn có `TCxx-trace.zip` ghi thao tác, DOM snapshot và network. Mở trace cục bộ:
 
@@ -108,7 +109,7 @@ Mở Thread Group → HTTP Request → JSR223 Assertion để giải thích. Có
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -v
 ```
 
-12test methods backend là kiểm thử bổ trợ, không cộng vào tổng36TC Playwright/JMeter. Chọn các lần chạy mới nhất phù hợp để lập bảng trạng thái từng TC; không gộp tất cả retries thành số case mới.
+14test methods backend là kiểm thử bổ trợ, không cộng vào tổng54TC Playwright/JMeter. Chọn các lần chạy mới nhất phù hợp để lập bảng trạng thái từng TC; không gộp tất cả retries thành số case mới.
 
 Quy ước: Pass=mọi assertion đạt; Fail=có sai khác (phân loại app/script sau phân tích); Blocked=không đủ môi trường/tiền điều kiện; Not run=chưa thực thi. Lưu lý do và log cho hai trạng thái sau. Tỷ lệ đạt=Pass/(Pass+Fail), không âm thầm bỏ case Fail hoặc chưa chạy khỏi thống kê.
 
@@ -124,3 +125,7 @@ Quy ước: Pass=mọi assertion đạt; Fail=có sai khác (phân loại app/sc
 | Dashboard kết quả cũ | Mỗi run dùng thư mục mới; mở đúng timestamp trong log |
 
 Nguồn: Playwright https://playwright.dev/python/docs/intro và https://playwright.dev/python/docs/test-assertions ; JMeter https://jmeter.apache.org/usermanual/get-started.html và https://jmeter.apache.org/usermanual/component_reference.html .
+
+## Chạy và viết phần mở rộng
+
+Chạy riêng TC mới bằng `python -m qa.run_playwright --case TC37` (hoặc TC38…TC54); chạy toàn bộ bằng lệnh không có `--case`. Bộ chính thức gồm43 Playwright +10 JMeter chức năng +1 JMeter tải =54TC; TC39 chạy3 trạng thái nhưng vẫn là1TC. Dùng [TRACEABILITY.md](TRACEABILITY.md) để tìm quy tắc, scenario, hàm kiểm thử và minh chứng. Không chỉ xem ảnh cho ca API: mở thêm checks.json và trace.

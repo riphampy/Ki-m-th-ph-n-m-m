@@ -9,17 +9,17 @@ Phân công theo năng lực, thời gian và phạm vi công việc. Tỷ trọ
 - Phụ trách SC11 và phần API của SC02/SC04/SC05/SC09: TC26–TC35 trong functional.jmx. Giải thích session, quyền truy cập, chuyển trạng thái, trừ/hoàn kho và case âm.
 - Kiểm tra BUG01, bản sửa và retest; chạy bộ backend hồi quy. Rà soát các lỗi Playwright mà Trúc chưa phân loại được.
 - Tổng hợp kết quả của cả nhóm theo TC, kiểm tra liên kết minh chứng, quản lý Git và bản nộp.
-- Viết mục 2.1 Test Plan, 3.3 kết quả/bug, chương 4 kết luận; rà soát nội dung kỹ thuật toàn báo cáo.
+- Viết mục 3.1 Test Plan, 4.3 kết quả/bug, chương 5 kết luận; rà soát nội dung kỹ thuật toàn báo cáo.
 
-Nghiệm thu: chạy được 10 TC API và bộ hồi quy; giải thích được lỗi500→400, assertion dữ liệu, tính nguyên tử và cách tính tỷ lệ Pass. Bảng cuối đủ36TC, không đếm trùng retries. Nếu có Fail phải ghi trung thực và phân loại, không sửa expected để làm Pass.
+Nghiệm thu: chạy được 10 TC API và bộ hồi quy; giải thích được lỗi500→400, assertion dữ liệu, tính nguyên tử và cách tính tỷ lệ Pass. Bảng cuối đủ54TC, không đếm trùng retries. Nếu có Fail phải ghi trung thực và phân loại, không sửa expected để làm Pass.
 
 ## Trúc — test design, Playwright và biên tập
 
 - Viết giới thiệu đề tài, mô tả hệ thống ở mục1.1–1.2 dựa trên chức năng thật.
-- Rà soát 12scenario và bảng36TC về mã, trường thông tin, cách diễn đạt; trực tiếp phụ trách nội dung UI SC01–SC10, TC01–TC25. Hiển cung cấp/duyệt TC26–TC35, Châu cung cấp TC36.
-- Đọc mã Playwright, locator và assertion tự chờ; tự chạy từng nhóm nhỏ rồi toàn bộ25TC. Bắt đầu từ TC01, TC03, TC08, sau đó TC12–TC17, cuối cùng các case quản trị.
+- Rà soát 13scenario và bảng54TC về mã, trường thông tin, cách diễn đạt; trực tiếp phụ trách nội dung UI SC01–SC10, TC01–TC25. Hiển cung cấp/duyệt TC26–TC35, Châu cung cấp TC36.
+- Đọc mã Playwright, locator và assertion tự chờ; tự chạy từng nhóm nhỏ rồi toàn bộ43TC. Bắt đầu từ TC01, TC03, TC08, sau đó TC12–TC17, cuối cùng các case quản trị.
 - Lưu screenshot/log, ghi actual và trạng thái; báo Hiển khi gặp lỗi môi trường hoặc không rõ lỗi website/kịch bản.
-- Viết mục2.2–2.3 và phần Playwright trong3.1–3.2, 3.4. Ghép báo cáo, định dạng Heading/mục lục, bảng/hình và tài liệu tham khảo; Hiển duyệt bản cuối.
+- Viết mục3.2–3.3 và phần Playwright trong4.1–4.2, 4.4. Ghép báo cáo, định dạng Heading/mục lục, bảng/hình và tài liệu tham khảo; Hiển duyệt bản cuối.
 
 Nghiệm thu: tự chạy lại Playwright, tìm được minh chứng từngTC; giải thích TC12 kiểm tra quantity và tiền sau refresh; giải thích biên dưới1 và biên tồn kho103/104 ở TC13–TC15 và cách chờ DOM thay mới. Bảng testcase đủ mục tiêu, tiền điều kiện, dữ liệu, bước, expected và Pass/Fail.
 
@@ -37,7 +37,7 @@ Nhiệm vụ chính là SC12/TC36, dùng `qa/jmeter/catalog-load.jmx` đã có. 
 
 4. Ghi số mẫu thực tế, lỗi, trung bình, p95, throughput, phiên bản và thời điểm chạy. Chỉ rõ số liệu lấy từ runner hay dashboard; không nhầm tổng thời gian khởi động công cụ với response time.
 5. Chụp cấu hình và dashboard, bàn giao JTL, log, environment.json, results.json cùng đường dẫn thư mục cho Hiển. Gửi nội dung mô tả công cụ/kết quả cho Trúc ghép báo cáo.
-6. Viết mục1.3 lựa chọn công cụ (Trúc bổ sung Playwright, Hiển duyệt), phần JMeter tải trong3.1–3.2 và nhận xét JMeter ở3.4.
+6. Viết mục2.6 lựa chọn công cụ (Trúc bổ sung Playwright, Hiển duyệt), phần JMeter tải trong4.1–4.2 và nhận xét JMeter ở4.4.
 
 Nghiệm thu: tự chạy được bài, đủ100samples hoặc giải thích thiếu mẫu; biết mỗi response cần HTTP200, success=true, total100, 12sản phẩm hợp lệ. Giải thích được users/ramp/loops, error%, p95 và vì sao100request không đồng nghĩa100người dùng đồng thời. Không yêu cầu Châu tự sửa backend hoặc xây bộ JMeter phức tạp mới.
 
@@ -49,7 +49,7 @@ Ngày dưới đây là ngày tương đối tính từ lúc nhóm bắt đầu 
 |---|---|---|---|
 | Ngày1–2 | Chốt phạm vi, hỗ trợ cài đặt | Đọc yêu cầu, chạy3case UI cơ bản | Cài Java/JMeter, mở được JMX |
 | Ngày3–4 | Duyệt oracle/API case và kế hoạch | Bàn giao scenario/case UI đã rà | Bàn giao cấu hìnhTC36 và mô tả công cụ |
-| Ngày5–7 | Hỗ trợ lỗi kỹ thuật, chạyAPI | Chạy25TC, lưu ảnh/log | Chạy thửTC36, đọc được dashboard |
+| Ngày5–7 | Hỗ trợ lỗi kỹ thuật, chạyAPI | Chạy43TC, lưu ảnh/log | Chạy thửTC36, đọc được dashboard |
 | Ngày8–10 | Phân tích bug/retest | Chạy lại case cần thiết, hoàn thiện nội dung Playwright | Chạy tải chính thức khi máy rảnh, bàn giao đầy đủ minh chứng |
 | Ngày11–12 | Chốt bảng kết quả, viết kết luận | Ghép báo cáo, kiểm tra mã và liên kết | Hoàn thiện số liệu/nhận xét JMeter |
 | Ngày13–14 | Duyệt bản cuối, điều phối diễn tập | Rà định dạng, demoPlaywright | DemoJMeter, tập trả lời câu hỏi |
@@ -69,3 +69,11 @@ Ngày dưới đây là ngày tương đối tính từ lúc nhóm bắt đầu 
 - Châu: cấu hình và demo JMeter tảiTC36, đọc dashboard, nêu giới hạn đo trênlocalhost.
 
 Chi tiết thời lượng theo [DEMO.md](DEMO.md). Mỗi người phải tự giải thích được phần mình; Hiển hỗ trợ bổ sung, không trả lời thay toàn bộ.
+
+## Phần mở rộng TC37–TC54
+
+- Hiển: TC37–TC49; giải thích điều kiện COMPLETED, kiểm tra API chống bỏ qua giao diện, fixture đánh giá cũ và kiểm tra bảo toàn giỏ/kho.
+- Trúc: TC50–TC54; banner, phân trang/cuộn trang, bộ lọc quản trị; phối hợp Hiển phần UI đánh giá.
+- Châu: giữ phạm vi TC36; tự chạy lại bài tải và đọc báo cáo thực tế.
+
+Đây là phân công đề xuất cho nhóm đọc hiểu/chạy lại; không gán lần chạy của công cụ hỗ trợ thành công việc từng thành viên đã thực hiện.

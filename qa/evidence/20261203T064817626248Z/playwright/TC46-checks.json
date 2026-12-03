@@ -1,0 +1,282 @@
+[
+  {
+    "method": "POST",
+    "path": "/cart/items",
+    "status": 201,
+    "expected_status": 201,
+    "response": {
+      "data": {
+        "items": [
+          {
+            "id": 1,
+            "is_active": true,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "stock": 102,
+            "subtotal": 3400000,
+            "unit_price": 3400000,
+            "user_id": 2
+          }
+        ],
+        "total": 3400000
+      },
+      "message": "Đã thêm sản phẩm vào giỏ",
+      "success": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders",
+    "status": 201,
+    "expected_status": 201,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "completed_at": null,
+        "created_at": "2026-12-03T06:44:52.094485",
+        "id": 11,
+        "items": [
+          {
+            "id": 11,
+            "order_id": 11,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "subtotal": 3400000,
+            "unit_price": 3400000
+          }
+        ],
+        "payment_method": "COD",
+        "phone": "0912345678",
+        "recipient_name": "Khách kiểm thử",
+        "status": "PENDING",
+        "status_label": "Chờ xác nhận",
+        "total": 3400000,
+        "user_id": 2
+      },
+      "message": "Đặt hàng thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "email": "admin@test.com",
+        "failed_attempts": 0,
+        "id": 1,
+        "is_locked": false,
+        "name": "Quản trị viên",
+        "phone": "0900000000",
+        "role": "ADMIN"
+      },
+      "message": "Đăng nhập thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/orders/11/status",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "completed_at": null,
+        "created_at": "2026-12-03T06:44:52.094485",
+        "id": 11,
+        "items": [
+          {
+            "id": 11,
+            "order_id": 11,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "subtotal": 3400000,
+            "unit_price": 3400000
+          }
+        ],
+        "payment_method": "COD",
+        "phone": "0912345678",
+        "recipient_name": "Khách kiểm thử",
+        "status": "CONFIRMED",
+        "status_label": "Đã xác nhận",
+        "total": 3400000,
+        "user_id": 2
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/orders/11/status",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "completed_at": null,
+        "created_at": "2026-12-03T06:44:52.094485",
+        "id": 11,
+        "items": [
+          {
+            "id": 11,
+            "order_id": 11,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "subtotal": 3400000,
+            "unit_price": 3400000
+          }
+        ],
+        "payment_method": "COD",
+        "phone": "0912345678",
+        "recipient_name": "Khách kiểm thử",
+        "status": "SHIPPING",
+        "status_label": "Đang giao",
+        "total": 3400000,
+        "user_id": 2
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/orders/11/status",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "completed_at": "2026-12-03T06:44:52.195688",
+        "created_at": "2026-12-03T06:44:52.094485",
+        "id": 11,
+        "items": [
+          {
+            "id": 11,
+            "order_id": 11,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "subtotal": 3400000,
+            "unit_price": 3400000
+          }
+        ],
+        "payment_method": "COD",
+        "phone": "0912345678",
+        "recipient_name": "Khách kiểm thử",
+        "status": "COMPLETED",
+        "status_label": "Hoàn thành",
+        "total": 3400000,
+        "user_id": 2
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/products/5/reviews",
+    "status": 201,
+    "expected_status": 201,
+    "response": {
+      "data": {
+        "comment": "Sản phẩm hoạt động rất tốt",
+        "created_at": "2026-12-03T06:44:52.200823",
+        "id": 3,
+        "product_id": 5,
+        "rating": 5,
+        "user_id": 2
+      },
+      "message": "Đã tạo đánh giá",
+      "success": true
+    }
+  },
+  {
+    "fixture": "legacy_review",
+    "database": "isolated temporary DB",
+    "id": 4,
+    "user_id": 3,
+    "product_id": 5,
+    "rating": 1
+  },
+  {
+    "method": "GET",
+    "path": "/products/5/reviews",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "items": [
+          {
+            "comment": "Sản phẩm hoạt động rất tốt",
+            "created_at": "2026-12-03T06:44:52.200823",
+            "id": 3,
+            "product_id": 5,
+            "rating": 5,
+            "user_id": 2
+          }
+        ],
+        "page": 1,
+        "page_size": 12,
+        "total": 1
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "label": "Số đánh giá công khai",
+    "actual": 1,
+    "expected": 1
+  },
+  {
+    "label": "Chỉ hiển thị người mua hợp lệ",
+    "actual": [
+      3
+    ],
+    "expected": [
+      3
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/products/5",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "average_rating": 5.0,
+        "brand": "Intel",
+        "can_review": true,
+        "category_id": 1,
+        "created_at": "2026-01-01T09:00:00",
+        "description": "CPU Intel Core i5-12500. Dữ liệu mô phỏng phục vụ kiểm thử, giá không phải báo giá thị trường.",
+        "id": 5,
+        "is_active": true,
+        "name": "Intel Core i5-12500",
+        "price": 3400000,
+        "stock": 101
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "label": "Điểm trung bình hợp lệ",
+    "actual": 5.0,
+    "expected": 5
+  },
+  {
+    "label": "Dữ liệu cũ được giữ",
+    "actual": 2,
+    "expected": 2
+  }
+]

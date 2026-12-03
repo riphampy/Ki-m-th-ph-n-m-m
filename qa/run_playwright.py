@@ -65,6 +65,7 @@ def main():
         thread = threading.Thread(target=server.run, daemon=True)
         thread.start()
         ShopUI.base_url = 'http://127.0.0.1:' + str(server.effective_port)
+        ShopUI.qa_app = app
         ShopUI.evidence_dir = out
         start = time.perf_counter()
         try:

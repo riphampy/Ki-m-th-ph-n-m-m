@@ -1,0 +1,261 @@
+[
+  {
+    "method": "POST",
+    "path": "/cart/items",
+    "status": 201,
+    "expected_status": 201,
+    "response": {
+      "data": {
+        "items": [
+          {
+            "id": 1,
+            "is_active": true,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "stock": 102,
+            "subtotal": 3400000,
+            "unit_price": 3400000,
+            "user_id": 2
+          }
+        ],
+        "total": 3400000
+      },
+      "message": "Đã thêm sản phẩm vào giỏ",
+      "success": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/orders",
+    "status": 201,
+    "expected_status": 201,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "completed_at": null,
+        "created_at": "2026-12-03T06:44:48.288806",
+        "id": 11,
+        "items": [
+          {
+            "id": 11,
+            "order_id": 11,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "subtotal": 3400000,
+            "unit_price": 3400000
+          }
+        ],
+        "payment_method": "COD",
+        "phone": "0912345678",
+        "recipient_name": "Khách kiểm thử",
+        "status": "PENDING",
+        "status_label": "Chờ xác nhận",
+        "total": 3400000,
+        "user_id": 2
+      },
+      "message": "Đặt hàng thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "email": "admin@test.com",
+        "failed_attempts": 0,
+        "id": 1,
+        "is_locked": false,
+        "name": "Quản trị viên",
+        "phone": "0900000000",
+        "role": "ADMIN"
+      },
+      "message": "Đăng nhập thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/orders/11/status",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "completed_at": null,
+        "created_at": "2026-12-03T06:44:48.288806",
+        "id": 11,
+        "items": [
+          {
+            "id": 11,
+            "order_id": 11,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "subtotal": 3400000,
+            "unit_price": 3400000
+          }
+        ],
+        "payment_method": "COD",
+        "phone": "0912345678",
+        "recipient_name": "Khách kiểm thử",
+        "status": "CONFIRMED",
+        "status_label": "Đã xác nhận",
+        "total": 3400000,
+        "user_id": 2
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/orders/11/status",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "completed_at": null,
+        "created_at": "2026-12-03T06:44:48.288806",
+        "id": 11,
+        "items": [
+          {
+            "id": 11,
+            "order_id": 11,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "subtotal": 3400000,
+            "unit_price": 3400000
+          }
+        ],
+        "payment_method": "COD",
+        "phone": "0912345678",
+        "recipient_name": "Khách kiểm thử",
+        "status": "SHIPPING",
+        "status_label": "Đang giao",
+        "total": 3400000,
+        "user_id": 2
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/admin/orders/11/status",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "address": "123 Nguyễn Trãi, Hà Nội",
+        "completed_at": "2026-12-03T06:44:48.390269",
+        "created_at": "2026-12-03T06:44:48.288806",
+        "id": 11,
+        "items": [
+          {
+            "id": 11,
+            "order_id": 11,
+            "product_id": 5,
+            "product_name": "Intel Core i5-12500",
+            "quantity": 1,
+            "subtotal": 3400000,
+            "unit_price": 3400000
+          }
+        ],
+        "payment_method": "COD",
+        "phone": "0912345678",
+        "recipient_name": "Khách kiểm thử",
+        "status": "COMPLETED",
+        "status_label": "Hoàn thành",
+        "total": 3400000,
+        "user_id": 2
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/products/5/reviews",
+    "status": 201,
+    "expected_status": 201,
+    "response": {
+      "data": {
+        "comment": "Sản phẩm hoạt động rất tốt",
+        "created_at": "2026-12-03T06:44:48.392270",
+        "id": 3,
+        "product_id": 5,
+        "rating": 5,
+        "user_id": 2
+      },
+      "message": "Đã tạo đánh giá",
+      "success": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/products/5/reviews",
+    "status": 409,
+    "expected_status": 409,
+    "response": {
+      "errors": {
+        "product_id": "Bạn đã đánh giá sản phẩm này"
+      },
+      "message": "Bạn đã đánh giá sản phẩm này",
+      "success": false
+    }
+  },
+  {
+    "label": "Thông báo trùng",
+    "actual": "Bạn đã đánh giá sản phẩm này",
+    "expected": "Bạn đã đánh giá sản phẩm này"
+  },
+  {
+    "method": "GET",
+    "path": "/products/5/reviews",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "items": [
+          {
+            "comment": "Sản phẩm hoạt động rất tốt",
+            "created_at": "2026-12-03T06:44:48.392270",
+            "id": 3,
+            "product_id": 5,
+            "rating": 5,
+            "user_id": 2
+          }
+        ],
+        "page": 1,
+        "page_size": 12,
+        "total": 1
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "label": "Số đánh giá",
+    "actual": 1,
+    "expected": 1
+  },
+  {
+    "label": "Đánh giá ban đầu giữ nguyên",
+    "actual": [
+      5,
+      "Sản phẩm hoạt động rất tốt"
+    ],
+    "expected": [
+      5,
+      "Sản phẩm hoạt động rất tốt"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Danh mục đúng",
+    "actual": [
+      "CPU",
+      "CPU"
+    ],
+    "expected": [
+      "CPU",
+      "CPU"
+    ]
+  }
+]

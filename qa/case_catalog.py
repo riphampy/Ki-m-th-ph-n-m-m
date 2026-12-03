@@ -7,16 +7,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = [
  ('SC01', 'Xác thực và đăng ký', 'Khách đăng ký, đăng nhập đúng/sai, kiểm tra vai trò và lỗi dữ liệu.'),
  ('SC02', 'Phân quyền', 'Khách chưa đăng nhập và CUSTOMER truy cập chức năng ADMIN.'),
- ('SC03', 'Tìm kiếm và lọc', 'Tìm tên một phần, không có kết quả, lọc giá bao gồm biên, khoảng giá sai.'),
- ('SC04', 'Giỏ hàng', 'Thêm, sửa, xóa; số lượng biên; kiểm tra số lượng, thành tiền và dữ liệu sau tải lại.'),
+ ('SC03', 'Tìm kiếm và lọc', 'Tìm tên, lọc giá có định dạng, áp dụng bộ lọc; hình danh mục và cuộn lên đầu khi phân trang.'),
+ ('SC04', 'Giỏ hàng', 'Thêm/sửa/xóa; biên số lượng theo tồn kho, cộng dồn, thiếu kho trước checkout; đối chiếu tiền và lưu dữ liệu.'),
  ('SC05', 'Đơn hàng', 'Checkout COD, xóa giỏ, chuyển trạng thái, trừ kho và hoàn kho đúng một lần.'),
  ('SC06', 'Hồ sơ', 'Sửa tên và kiểm tra dữ liệu còn tồn tại sau tải lại.'),
- ('SC07', 'Quản lý sản phẩm', 'ADMIN thêm, sửa, xóa mềm; kiểm tra giá hợp lệ và ngoài biên.'),
+ ('SC07', 'Quản lý sản phẩm', 'ADMIN thêm/sửa/xóa mềm; giá biên; lọc tên/danh mục/giá và xóa bộ lọc.'),
  ('SC08', 'Nhập kho', 'Tạo phiếu nhập và đối chiếu tồn kho tăng đúng số lượng.'),
  ('SC09', 'Báo cáo', 'Đối chiếu doanh thu COMPLETED với bộ dữ liệu chuẩn.'),
  ('SC10', 'Quản lý người dùng', 'Khóa/mở khóa khách hàng và đăng nhập lại.'),
  ('SC11', 'Dữ liệu bất thường API', 'Số nguyên query quá dài và kiểu bool thay vì quantity.'),
- ('SC12', 'Tải đọc danh mục', 'Nhiều virtual users đọc danh mục, kiểm tra nội dung JSON, lỗi và p95.')]
+ ('SC12', 'Tải đọc danh mục', 'Nhiều virtual users đọc danh mục, kiểm tra nội dung JSON, lỗi và p95.'),
+ ('SC13', 'Đánh giá sau mua hàng', 'Xác minh người mua, sản phẩm và trạng thái đơn trước khi tạo/sửa đánh giá; chống gửi trùng và loại đánh giá cũ không hợp lệ khỏi điểm trung bình.')]
 
 # TC, SC, requirements, objective, input, steps, expected, technique
 ROWS = [
@@ -29,8 +30,8 @@ ROWS = [
 ('TC07','SC02','BR02 BR10','Chặn giao diện ADMIN với CUSTOMER','customer1@test.com','Đăng nhập; mở admin/products.html','Bạn không có quyền truy cập; không có nút thêm sản phẩm','Bảng quyền'),
 ('TC08','SC03','BR18','Tìm không phân biệt hoa thường','i5-12400f','Mở index; nhập tìm kiếm; bấm Tìm kiếm','Đúng 1 thẻ Intel Core i5-12400F, ID4','Phân vùng tìm kiếm'),
 ('TC09','SC03','BR18','Không có kết quả','NO_SUCH_PART_QA','Tìm từ khóa','Không tìm thấy sản phẩm phù hợp; 0 thẻ sản phẩm','Phân vùng rỗng'),
-('TC10','SC03','BR18 BR19','Lọc kết hợp và bao gồm biên','CPU=1; Intel; min=3000000 (hiện 3,000,000); max=3400000 (hiện 3,400,000); price_asc','Chọn danh mục/hãng; nhập giá; sắp xếp/chuyển trang chưa áp dụng vẫn 100 sản phẩm; áp dụng; sửa nháp rồi tìm kiếm/sắp xếp; xóa bộ lọc','Sau áp dụng đúng 2 thẻ ID4 giá3000000 và ID5 giá3400000 theo giá tăng; sửa nháp chưa áp dụng không đổi bộ lọc; xóa lọc trở lại100 sản phẩm','Biên bao gồm và kết hợp điều kiện'),
-('TC11','SC03','BR18','Khoảng giá đảo ngược','min=2000; max=1000','Nhập giá; áp dụng; sắp xếp lại','Giá tối thiểu không được lớn hơn giá tối đa; lọc sai không thay thế bộ lọc đã áp dụng','Phân vùng không hợp lệ'),
+('TC10','SC03','BR18 BR19 UI01 UI02','Lọc kết hợp và bao gồm biên','CPU=1; Intel; min=3000000 (hiện 3,000,000); max=3400000 (hiện 3,400,000); price_asc','Chọn danh mục/hãng; nhập giá; sắp xếp/chuyển trang chưa áp dụng vẫn 100 sản phẩm; áp dụng; sửa nháp rồi tìm kiếm/sắp xếp; xóa bộ lọc','Sau áp dụng đúng 2 thẻ ID4 giá3000000 và ID5 giá3400000 theo giá tăng; sửa nháp chưa áp dụng không đổi bộ lọc; xóa lọc trở lại100 sản phẩm','Biên bao gồm và kết hợp điều kiện'),
+('TC11','SC03','BR18 UI02','Khoảng giá đảo ngược','min=2000; max=1000','Nhập giá; áp dụng; sắp xếp lại','Giá tối thiểu không được lớn hơn giá tối đa; lọc sai không thay thế bộ lọc đã áp dụng','Phân vùng không hợp lệ'),
 ('TC12','SC04','BR21 BR22','Cập nhật số lượng và tổng tiền','ID4 đơn giá 3000000; từ 1 lên 2','Login; thêm 1; mở giỏ; sửa 2; cập nhật; tải lại','quantity=2; subtotal=6000000; total=6000000; tải lại vẫn đúng','Luồng cập nhật và lưu dữ liệu'),
 ('TC13','SC04','BR22','Khóa số lượng ở biên dưới','ID4 đang có 1; nhập 0 và -1','Login; thêm 1; nhập 0/-1; nhấn giảm; cập nhật; tải lại','Ô nhập giữ 1; không giảm dưới 1; dữ liệu vẫn 1 và total=3000000','Biên dưới 1'),
 ('TC14','SC04','BR22','Số lượng bằng tồn kho','ID4; tồn103; quantity=103','Login; thêm 103; mở giỏ; nhấn tăng','quantity=103; không tăng vượt 103; total=309000000','Biên trên bằng tồn kho103'),
@@ -58,6 +59,28 @@ ROWS = [
 ('TC36','SC12','BR17 BR20 NFR01','Tải đọc danh mục','10 users; ramp5s; 10 loops; GET products?page_size=12','Server DB tạm sạch; chạy catalog-load.jmx non-GUI; tổng100 samples; thống kê','100 samples; lỗi0%; mỗi response HTTP200 success=true total100 và12items active giá>=1000; p95<=2000ms','Tải đọc với ngưỡng đề xuất trước chạy')]
 
 
+ROWS.extend([
+('TC37','SC13','BR35 BR37','Gửi đánh giá sau đơn hoàn thành','customer1 (ID2); sản phẩm5; rating5; Sản phẩm đã mua và sử dụng rất tốt','Đăng nhập; tạo đơn mua1 sản phẩm5; admin xác nhận/giao/hoàn thành; mở chi tiết5; gửi đánh giá; tải lại','can_review=true; HTTP201 success=true; lưu user2/product5/rating5 và đúng nội dung; tải lại còn đánh giá; trung bình5','Luồng hợp lệ'),
+('TC38','SC13','BR35','Chặn đánh giá khi chưa mua','customer1; sản phẩm5 chưa có đơn hoàn thành; rating5 và nội dung hợp lệ','Đăng nhập; mở chi tiết5; kiểm tra form; gọi trực tiếp POST đánh giá; GET danh sách','Không có nút gửi; can_review=false; HTTP403: Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành; tổng đánh giá0','Phân vùng chưa mua'),
+('TC39','SC13','BR35 BR26','Chặn đánh giá đơn chưa hoàn thành','Một đơn sản phẩm5; lần lượt PENDING, CONFIRMED, SHIPPING; cùng khách mua','Tạo đơn; với mỗi trạng thái mở chi tiết và gọi POST đánh giá; kiểm tra trạng thái đơn và số đánh giá','Cả3 bộ dữ liệu: ẩn form; can_review=false; HTTP403 thông báo chỉ đánh giá đơn hoàn thành; không tạo đánh giá','Chuyển trạng thái; 1TC với3 bộ dữ liệu'),
+('TC40','SC13','BR35 BR28','Chặn đánh giá đơn đã hủy','customer1; đơn sản phẩm5 CANCELLED','Tạo đơn PENDING; hủy; xác minh CANCELLED; mở chi tiết; gọi POST đánh giá','Ẩn form; can_review=false; HTTP403 thông báo chỉ đánh giá đơn hoàn thành; tổng đánh giá0','Phân vùng đơn hủy'),
+('TC41','SC13','BR35','Không dùng đơn của người khác để đánh giá','customer1 có đơn COMPLETED sản phẩm5; customer2 là người gửi','Chuẩn bị đơn của customer1; đăng nhập customer2; mở sản phẩm5; gọi POST đánh giá','customer2 không có quyền đánh giá; ẩn form; HTTP403; không tạo đánh giá','Phân vùng chủ sở hữu'),
+('TC42','SC13','BR35','Không đánh giá sản phẩm khác với sản phẩm đã mua','customer1 mua sản phẩm5 COMPLETED; gửi đánh giá sản phẩm6','Hoàn thành đơn sản phẩm5; mở sản phẩm6; gọi POST đánh giá6','can_review sản phẩm6=false; ẩn form; HTTP403; sản phẩm6 không có đánh giá mới','Phân vùng sản phẩm'),
+('TC43','SC13','BR35 BR36','Chặn đánh giá trùng','customer1 mua sản phẩm5 COMPLETED; lần1 rating5; lần2 rating1','Tạo đánh giá hợp lệ; gửi đánh giá thứ2 cùng sản phẩm; xem danh sách và trung bình','Lần1 HTTP201; lần2 HTTP409 Bạn đã đánh giá sản phẩm này; chỉ1 đánh giá giữ rating5/nội dung cũ; trung bình5','Ràng buộc duy nhất'),
+('TC44','SC13','BR35 BR36 BR37','Sửa đánh giá hợp lệ','customer1 có đơn COMPLETED sản phẩm5 và đánh giá5sao; sửa1sao, Nội dung cập nhật sau khi sử dụng','Mở sản phẩm; sửa đánh giá của mình; lưu; tải lại; GET danh sách','HTTP200; vẫn1 đánh giá; rating1 và đúng nội dung mới được lưu; trung bình1','Cập nhật và lưu dữ liệu'),
+('TC45','SC13','BR35 BR36','Chặn sửa đánh giá cũ không có đơn mua','Fixture DB tạm: user2/product5/rating1, Đánh giá cũ chưa có đơn mua hợp lệ; không có đơn hoàn thành','Tạo fixture đánh giá cũ; đăng nhập chủ đánh giá; gọi PUT sửa5sao; đọc lại DB tạm; mở chi tiết','HTTP403 thông báo chỉ đánh giá đơn hoàn thành; bản ghi giữ rating1/nội dung cũ; không hiện nút sửa','Dữ liệu cũ và phân quyền'),
+('TC46','SC13','BR35 BR37','Loại đánh giá không hợp lệ khỏi danh sách và điểm','Sản phẩm5 có đánh giá hợp lệ5sao của user2; fixture đánh giá cũ1sao user3 không có đơn mua','Hoàn thành đơn user2 và tạo đánh giá5sao; chèn fixture cũ; GET danh sách/chi tiết; kiểm tra UI và số bản ghi DB','Danh sách chỉ1 đánh giá của user2; trung bình5 chứ không phải3; UI không có đánh giá cũ; DB giữ cả2 bản ghi','Đối chiếu phép tính và dữ liệu lịch sử'),
+('TC47','SC04','BR21 BR22','Cộng dồn giỏ theo tồn kho','Sản phẩm4 giá3000000; admin đặt tồn20; lần lượt thêm11,9,1','Thêm11; thêm9; thêm1; đọc giỏ; mở giỏ UI','Lần1 quantity11,total33000000; lần2 chỉ1 dòng quantity20,total60000000; lần3 HTTP409 Sản phẩm Intel Core i5-12400F chỉ còn 20 trong kho; giỏ giữ20/60000000','Biên cộng dồn'),
+('TC48','SC04','BR22 BR24 BR25','Tồn kho giảm trước checkout','Sản phẩm4 tồn20; giỏ20; admin giảm tồn19; thông tin nhận hàng hợp lệ','Ghi số đơn ban đầu; giảm tồn; mở checkout và đặt; đọc lại giỏ, kho, số đơn','HTTP409 Sản phẩm Intel Core i5-12400F chỉ còn 19 trong kho; không tạo đơn; giỏ giữ20,total60000000; kho19','Thay đổi dữ liệu giữa các bước'),
+('TC49','SC04','BR22','Chặn thêm sản phẩm hết hàng','Sản phẩm1 Intel Core i3-12100F tồn0; customer1; quantity1','Mở chi tiết1; kiểm tra input/nút; gọi trực tiếp API thêm1; đọc giỏ','Hiện Hết hàng; input/nút bị vô hiệu hóa; API HTTP409 Sản phẩm Intel Core i3-12100F chỉ còn 0 trong kho; giỏ rỗng,total0','Biên tồn kho0'),
+('TC50','SC03','UI04','Hình banner đồng bộ danh mục','CPU1, RAM2, VGA3, PSU4','Với mỗi danh mục bấm liên kết; kiểm tra hình theo bộ SVG danh mục; đổi dropdown và đối chiếu hình','Cả4 nút và cả4 lựa chọn dropdown hiển thị đúng hình danh mục; hình thay đổi ngay khi chọn','Ánh xạ giao diện; 1TC nhiều bộ dữ liệu'),
+('TC51','SC03','BR20 UI03','Cuộn lên đầu khi phân trang','Seed100 sản phẩm; mặc định mới nhất;12 sản phẩm/trang','Mở danh mục; kéo tới phân trang; bấm Trang sau; kiểm tra vị trí/ID; kéo xuống và bấm Trang trước','Trang2/9 có ID88..77; Trang1/9 có ID100..89; sau mỗi lần tải thành công scrollY=0','Điều hướng hai chiều'),
+('TC52','SC07','BR18 UI01 UI05','Admin lọc kết hợp tên/danh mục/giá','ADMIN; tên i5-12; CPU1; giá3000000–3400000','Đăng nhập admin; mở sản phẩm; nhập điều kiện; bấm Tìm kiếm','Giá hiện3,000,000 và3,400,000; kết quả đúng2 sản phẩm ID5 rồi4; tên i5-12500/i5-12400F; danh mụcCPU; giá3400000/3000000 bao gồm hai biên','Kết hợp điều kiện và biên'),
+('TC53','SC07','BR18 UI05','Admin giữ lọc cũ khi lọc mới sai','Đã áp dụng CPU1; giá0–500000000; sau đó nhập4000000–3000000','Áp dụng lọc hợp lệ; gửi giá đảo; kiểm tra lỗi; chuyển trang','HTTP400 Giá tối thiểu không được lớn hơn giá tối đa; giữ25 sản phẩmCPU; chuyển Trang2/3 HTTP200 vẫn dùng giá0–500000000 và12 dòngCPU','Phân vùng không hợp lệ'),
+('TC54','SC07','UI05','Admin xóa bộ lọc','Đã lọc CPU1; giá0–500000000; đang Trang2/3; sửa nháp tên draft và VGA','Bấm Xóa bộ lọc; kiểm tra các ô, số lượng và trang','Tên/danh mục/giá từ/giá đến đều rỗng;100 sản phẩm; Trang1/9','Khôi phục trạng thái mặc định'),
+])
+
+
 def main():
     out = ROOT / 'docs/coursework'
     out.mkdir(exist_ok=True)
@@ -69,10 +92,14 @@ def main():
     md = '# Test cases\n\nNguồn oracle: `docs/BUSINESS_RULES.md` và hợp đồng UI. Thiết kế được tách khỏi kết quả chạy; không ghi đè expected bằng actual.\n\nNFR01 là mục tiêu đề xuất cho bài tập trên localhost, không phải SLA của khách hàng: tải đọc 10 users × 10 loops, ramp 5s, lỗi 0%, p95 ≤ 2000ms. Không suy rộng thành năng lực production.\n\n'
     for row in ROWS:
         code, sc, br, objective, data, steps, expected, technique = row
-        tool = 'Playwright' if int(code[2:]) <= 25 else 'JMeter'
+        tool = 'JMeter' if 26 <= int(code[2:]) <= 36 else 'Playwright'
         pre = 'Server QA database tạm; reset trước từng TC; Chromium context mới; dữ liệu seed 4 users, 100 sản phẩm, 10 đơn, 2 đánh giá hợp lệ.' if tool == 'Playwright' else 'Server QA database tạm; functional.jmx chạy tuần tự từ reset. TC30→TC31→TC32→TC33→TC34 dùng chung giỏ/đơn11. Không chạy lẻ sample phụ thuộc.'
         if code == 'TC36':
             pre = 'Server QA database tạm sạch riêng; không chạy Playwright hoặc tác vụ ghi đồng thời; Waitress16threads; ghi cấu hình máy trước chạy.'
+        if code in {'TC45', 'TC46'}:
+            pre += ' Fixture đánh giá cũ được chèn trực tiếp vào DB tạm qua qa_app; không dùng hoặc sửa shop.db. Fixture được ghi trong TCxx-checks.json.'
+        if 37 <= int(code[2:]) <= 54:
+            pre += ' Thiết lập đơn/tồn kho qua API với tài khoản đúng vai trò như mục dữ liệu; các bước thiết lập có kiểm tra HTTP và JSON. Expected được chốt trước chạy.'
         case = dict(id=code, scenario=sc, requirements=br, objective=objective, preconditions=pre, data=data, steps=steps, expected=expected, criteria='Pass khi tất cả assertion nêu trong expected đều đạt; Fail khi có sai khác. Blocked nếu thiếu môi trường/tiền điều kiện; Not run nếu chưa thực thi, ghi rõ lý do.', technique=technique, tool=tool, automation='qa/playwright_suite.py::test_' + code + '_*' if tool == 'Playwright' else 'qa/jmeter/' + ('catalog-load.jmx' if code == 'TC36' else 'functional.jmx') + '::' + code)
         cases.append(case)
         md += f'## {code} {objective}\n\n' + '\n'.join(f'- **{label}:** {case[key]}' for key, label in [('scenario','Scenario'),('requirements','Yêu cầu'),('preconditions','Tiền điều kiện'),('data','Dữ liệu'),('steps','Các bước theo thứ tự'),('expected','Kết quả mong đợi'),('criteria','Tiêu chí'),('technique','Kỹ thuật'),('automation','Tự động hóa')]) + '\n\n'
@@ -82,7 +109,12 @@ def main():
         writer = csv.DictWriter(f, fieldnames=list(cases[0]))
         writer.writeheader()
         writer.writerows(cases)
-    assert len(cases) == len({c['id'] for c in cases}) == 36
+    assert len(cases) == len({c['id'] for c in cases}) == 54
+    trace = '# Liên kết yêu cầu và kiểm thử\n\nQuy tắc trong [BUSINESS_RULES.md](../BUSINESS_RULES.md); kết quả/ảnh/trace/đối chiếu từng TC ở [RESULTS.md](RESULTS.md).\n\n| TC | SC | BR/UI/NFR | Công cụ | Mã tự động hóa |\n|---|---|---|---|---|\n'
+    for case in cases:
+        path, name = case['automation'].split('::')
+        trace += f"| {case['id']} | {case['scenario']} | {case['requirements']} | {case['tool']} | [{name}](../../{path}) |\n"
+    (out/'TRACEABILITY.md').write_text(trace, encoding='utf-8')
 
 
 if __name__ == '__main__':

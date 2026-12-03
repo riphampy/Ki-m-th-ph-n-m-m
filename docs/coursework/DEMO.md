@@ -2,7 +2,7 @@
 
 ## Chuẩn bị trước buổi báo cáo
 
-1. Cài dependency/browser/browser/Java/JMeter trên máy trình bày; chạy thử khi còn mạng.
+1. Cài dependency/Chromium/Java/JMeter trên máy trình bày; chạy thử khi còn mạng.
 2. Đọc RUN_GUIDE; bảo đảm có nguồn code, case catalog, run evidence và backup offline. Chốt commit và phiên bản.
 3. Hiển điều phối, Trúc phụ trách Playwright, Châu phụ trách tải JMeter; chạy thử toàn bộ demo. Không cần reset website cổng5000. Xem [phân công chi tiết](PHAN_CONG.md).
 
@@ -31,6 +31,8 @@
 - TC36 có chứng minh100người dùng đồng thời không? Không; cấu hình chính là10users với10loops, và thời gian request ngắn.
 - BUG01 khác lỗi script/Java ra sao? BUG01 lệch BR20; các vấn đề locator/popup/path thuộc hạ tầng kiểm thử.
 - Sau sửa lỗi chạy lại gì? Case tái hiện và bộ hồi quy kiểm tra caller dùng chung hàm số nguyên.
-- Các test Pass còn thiếu gì? Đa browser, review/đổi mật khẩu UI, tải dài, security, dữ liệu biên bổ sung.
+- Các test Pass còn thiếu gì? Đa browser, đổi mật khẩu UI, tải dài, security, dữ liệu biên bổ sung.
 
 Mỗi người bổ sung câu trả lời theo phần thực sự làm. Không học thuộc số liệu của máy khác; mở run tương ứng khi trình bày.
+
+Demo bổ sung: TC37 cho phép đánh giá sau COMPLETED; TC38 gọi trực tiếp API vẫn403 khi chưa mua; TC46 giải thích fixture đánh giá cũ và điểm trung bình5 thay vì3. Mở TCxx-checks.json để chỉ ra đối chiếu dữ liệu bên cạnh ảnh/trace.

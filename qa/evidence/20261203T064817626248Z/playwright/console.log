@@ -1,0 +1,48 @@
+test_TC01_login_customer (qa.playwright_suite.ShopUI.test_TC01_login_customer) ... ok
+test_TC02_login_admin (qa.playwright_suite.ShopUI.test_TC02_login_admin) ... ok
+test_TC03_login_wrong (qa.playwright_suite.ShopUI.test_TC03_login_wrong) ... ok
+test_TC04_register_valid (qa.playwright_suite.ShopUI.test_TC04_register_valid) ... ok
+test_TC05_register_duplicate (qa.playwright_suite.ShopUI.test_TC05_register_duplicate) ... ok
+test_TC06_register_password_short (qa.playwright_suite.ShopUI.test_TC06_register_password_short) ... ok
+test_TC07_customer_admin_denied (qa.playwright_suite.ShopUI.test_TC07_customer_admin_denied) ... ok
+test_TC08_search (qa.playwright_suite.ShopUI.test_TC08_search) ... ok
+test_TC09_search_empty (qa.playwright_suite.ShopUI.test_TC09_search_empty) ... ok
+test_TC10_price_filter (qa.playwright_suite.ShopUI.test_TC10_price_filter) ... ok
+test_TC11_filter_invalid (qa.playwright_suite.ShopUI.test_TC11_filter_invalid) ... ok
+test_TC12_cart_update (qa.playwright_suite.ShopUI.test_TC12_cart_update) ... ok
+test_TC13_cart_quantity_zero (qa.playwright_suite.ShopUI.test_TC13_cart_quantity_zero) ... ok
+test_TC14_cart_quantity_stock_limit (qa.playwright_suite.ShopUI.test_TC14_cart_quantity_stock_limit) ... ok
+test_TC15_cart_quantity_above_stock (qa.playwright_suite.ShopUI.test_TC15_cart_quantity_above_stock) ... ok
+test_TC16_cart_delete (qa.playwright_suite.ShopUI.test_TC16_cart_delete) ... ok
+test_TC17_checkout_cancel (qa.playwright_suite.ShopUI.test_TC17_checkout_cancel) ... ok
+test_TC18_profile_update (qa.playwright_suite.ShopUI.test_TC18_profile_update) ... ok
+test_TC19_product_create (qa.playwright_suite.ShopUI.test_TC19_product_create) ... ok
+test_TC20_product_edit (qa.playwright_suite.ShopUI.test_TC20_product_edit) ... ok
+test_TC21_product_delete (qa.playwright_suite.ShopUI.test_TC21_product_delete) ... ok
+test_TC22_product_invalid_price (qa.playwright_suite.ShopUI.test_TC22_product_invalid_price) ... ok
+test_TC23_receipt (qa.playwright_suite.ShopUI.test_TC23_receipt) ... ok
+test_TC24_revenue (qa.playwright_suite.ShopUI.test_TC24_revenue) ... ok
+test_TC25_user_lock_unlock (qa.playwright_suite.ShopUI.test_TC25_user_lock_unlock) ... ok
+test_TC37_review_completed_purchase (qa.playwright_suite.ShopUI.test_TC37_review_completed_purchase) ... ok
+test_TC38_review_without_purchase (qa.playwright_suite.ShopUI.test_TC38_review_without_purchase) ... ok
+test_TC39_review_unfinished_order (qa.playwright_suite.ShopUI.test_TC39_review_unfinished_order) ... ok
+test_TC40_review_cancelled_order (qa.playwright_suite.ShopUI.test_TC40_review_cancelled_order) ... ok
+test_TC41_review_other_customer_purchase (qa.playwright_suite.ShopUI.test_TC41_review_other_customer_purchase) ... ok
+test_TC42_review_other_product (qa.playwright_suite.ShopUI.test_TC42_review_other_product) ... ok
+test_TC43_review_duplicate (qa.playwright_suite.ShopUI.test_TC43_review_duplicate) ... ok
+test_TC44_review_edit_verified (qa.playwright_suite.ShopUI.test_TC44_review_edit_verified) ... ok
+test_TC45_review_edit_without_purchase (qa.playwright_suite.ShopUI.test_TC45_review_edit_without_purchase) ... ok
+test_TC46_rating_excludes_legacy_review (qa.playwright_suite.ShopUI.test_TC46_rating_excludes_legacy_review) ... ok
+test_TC47_cart_cumulative_stock (qa.playwright_suite.ShopUI.test_TC47_cart_cumulative_stock) ... ok
+test_TC48_checkout_stock_decreased (qa.playwright_suite.ShopUI.test_TC48_checkout_stock_decreased) ... ok
+test_TC49_out_of_stock (qa.playwright_suite.ShopUI.test_TC49_out_of_stock) ... ok
+test_TC50_category_illustration (qa.playwright_suite.ShopUI.test_TC50_category_illustration) ... ok
+test_TC51_pagination_scroll_top (qa.playwright_suite.ShopUI.test_TC51_pagination_scroll_top) ... ok
+test_TC52_admin_combined_filters (qa.playwright_suite.ShopUI.test_TC52_admin_combined_filters) ... ok
+test_TC53_admin_invalid_filter_keeps_applied (qa.playwright_suite.ShopUI.test_TC53_admin_invalid_filter_keeps_applied) ... ok
+test_TC54_admin_reset_filters (qa.playwright_suite.ShopUI.test_TC54_admin_reset_filters) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 57.326s
+
+OK

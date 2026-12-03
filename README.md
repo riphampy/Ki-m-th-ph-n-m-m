@@ -4,7 +4,7 @@ Backend Flask + Flask-SQLAlchemy + SQLite, chạy bằng Waitress. Có 36 API ng
 
 ## Bộ bài tập lớn kiểm thử
 
-Xem [docs/coursework/README.md](docs/coursework/README.md): outline theo thang điểm, Test Plan, 12 scenario, 36 test case, mã Playwright/JMeter, hướng dẫn chạy, kết quả và bug report. Bộ mới bổ sung kiểm thử tự động UI/API/tải vào các kiểm tra backend trước đây. Không cần chạy server demo: runner tạo server và database tạm riêng.
+Xem [docs/coursework/README.md](docs/coursework/README.md): outline theo thang điểm, Test Plan, 13 scenario, 54 test case, mã Playwright/JMeter, hướng dẫn chạy, kết quả và bug report. Bộ mới bổ sung kiểm thử tự động UI/API/tải vào các kiểm tra backend trước đây. Không cần chạy server demo: runner tạo server và database tạm riêng.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-test.txt

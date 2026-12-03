@@ -1,0 +1,17 @@
+{
+  "duration_seconds": 25.62,
+  "total_samples_including_setup": 100,
+  "failed_samples_including_setup": 0,
+  "test_cases": [
+    {
+      "id": "TC36",
+      "status": "Pass",
+      "samples": 100,
+      "failed_samples": 0,
+      "p95_ms": 16,
+      "actual": "TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ; TC36 catalog read: HTTP 200, success=true, ",
+      "reason": "",
+      "evidence": "samples.jtl; dashboard/index.html"
+    }
+  ]
+}

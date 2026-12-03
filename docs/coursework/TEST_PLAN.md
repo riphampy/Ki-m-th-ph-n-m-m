@@ -2,13 +2,13 @@
 
 ## Mục tiêu và cơ sở
 
-Xác minh chức năng tối thiểu của đề BTL và các rủi ro giao dịch quan trọng bằng kiểm thử tự động có assertion. Oracle là BR01–BR46 trong `docs/BUSINESS_RULES.md`, nội dung UI trong hợp đồng locator và dữ liệu seed cố định. Mục tiêu tải NFR01 đề xuất trước chạy: 10 virtual users, ramp5s, 10 vòng/người, 100 GET danh mục, lỗi0% và p95≤2000ms. Nhóm xác nhận mục tiêu này trong báo cáo; không gọi đó là SLA khách hàng.
+Xác minh chức năng tối thiểu của đề BTL và các rủi ro giao dịch quan trọng bằng kiểm thử tự động có assertion. Oracle là BR01–BR46 và UI01–UI05 trong `docs/BUSINESS_RULES.md`, nội dung UI trong hợp đồng locator và dữ liệu seed cố định. Mục tiêu tải NFR01 đề xuất trước chạy: 10 virtual users, ramp5s, 10 vòng/người, 100 GET danh mục, lỗi0% và p95≤2000ms. Nhóm xác nhận mục tiêu này trong báo cáo; không gọi đó là SLA khách hàng.
 
 ## Phạm vi
 
-Trong phạm vi: 25 ca Playwright UI TC01–TC25 và 10 ca API JMeter TC26–TC35; TC36 đo tải đọc. Bao gồm đăng nhập, đăng ký, phân quyền, thêm/sửa/xóa sản phẩm, tìm kiếm/lọc, giỏ hàng, checkout/hủy, hồ sơ, nhập kho, doanh thu, khóa/mở khóa. Bộ backend cũ được chạy hồi quy bổ trợ và không cộng 14 test methods của nó vào tổng 36 TC.
+Trong phạm vi: 43 ca Playwright UI/API TC01–TC25 và TC37–TC54 và 10 ca API JMeter TC26–TC35; TC36 đo tải đọc. Thêm SC13 đánh giá sau mua hàng, quyền tạo/sửa và điểm trung bình hợp lệ. Bao gồm đăng nhập, đăng ký, phân quyền, thêm/sửa/xóa sản phẩm, tìm kiếm/lọc, giỏ hàng, checkout/hủy, hồ sơ, nhập kho, doanh thu, khóa/mở khóa. Bộ backend cũ được chạy hồi quy bổ trợ và không cộng 14 test methods của nó vào tổng 54 TC.
 
-Ngoài phạm vi bộ 36 TC: thanh toán online (không có chức năng), email thật, kiểm thử xâm nhập, nhiều trình duyệt/điện thoại, tải ghi lâu dài, hạ tầng production, toàn bộ biên dữ liệu. Review/đổi mật khẩu và tranh chấp kho đã có một số test backend nhưng chưa nằm trong Playwright/JMeter catalog này. Không tuyên bố bao phủ tất cả website.
+Ngoài phạm vi bộ 54 TC: thanh toán online (không có chức năng), email thật, kiểm thử xâm nhập, nhiều trình duyệt/điện thoại, tải ghi lâu dài, hạ tầng production, toàn bộ biên dữ liệu. Đổi mật khẩu và tranh chấp kho đã có một số test backend nhưng chưa nằm trong Playwright/JMeter catalog này. Không tuyên bố bao phủ tất cả website.
 
 ## Môi trường và dữ liệu
 
@@ -33,9 +33,9 @@ Ngoài phạm vi bộ 36 TC: thanh toán online (không có chức năng), email
 
 | Thành viên | Trách nhiệm | Sản phẩm |
 |---|---|---|
-| Hiển — nhóm trưởng, phụ trách kỹ thuật | Chốt yêu cầu/kế hoạch; hướng dẫn môi trường; phụ trách TC26–TC35, bug/retest; duyệt assertion và tổng hợp kết quả | Test Plan; kiểm thử API; bug report; bảng kết quả cuối; phần báo cáo 2.1, 3.3, 4 |
-| Trúc — thiết kế kiểm thử và Playwright | Rà soát SC01–SC10, TC01–TC25; chạy và giải thích Playwright; thu thập ảnh/log; biên tập báo cáo | Scenario/case UI; minh chứng 25 TC; phần báo cáo 1.1–1.2, 2.2–2.3, phần Playwright của 3.1–3.2 và 3.4 |
-| Châu — JMeter tải đọc và tài liệu công cụ | Phụ trách SC12/TC36 theo JMX có sẵn; cấu hình workload đã chốt; chạy, lưu JTL/dashboard; đọc số liệu | Minh chứng TC36; bảng thông số và kết quả tải; phần báo cáo 1.3 cùng phần JMeter tải của 3.1–3.2 và 3.4 |
+| Hiển — nhóm trưởng, phụ trách kỹ thuật | Chốt yêu cầu/kế hoạch; hướng dẫn môi trường; phụ trách TC26–TC35, bug/retest; duyệt assertion và tổng hợp kết quả | Test Plan; kiểm thử API; bug report; bảng kết quả cuối; phần báo cáo 3.1, 4.3, 5 |
+| Trúc — thiết kế kiểm thử và Playwright | Rà soát SC01–SC10, TC01–TC25; chạy và giải thích Playwright; thu thập ảnh/log; biên tập báo cáo | Scenario/case UI; minh chứng Playwright; phần báo cáo 1.1–1.2, 3.2–3.3, phần Playwright của 4.1–4.2 và 4.4 |
+| Châu — JMeter tải đọc và tài liệu công cụ | Phụ trách SC12/TC36 theo JMX có sẵn; cấu hình workload đã chốt; chạy, lưu JTL/dashboard; đọc số liệu | Minh chứng TC36; bảng thông số và kết quả tải; phần báo cáo 2.6 cùng phần JMeter tải của 4.1–4.2 và 4.4 |
 
 Hiển rà soát kỹ thuật phần Trúc và Châu; Trúc kiểm tra tính đầy đủ của bảng kết quả và tài liệu Hiển. Châu tự chạy và giải thích bài tải; Hiển hỗ trợ lỗi cài đặt/Java hoặc sửa Groovy phức tạp. Chi tiết đầu việc, mốc bàn giao và nghiệm thu trong [PHAN_CONG.md](PHAN_CONG.md). Đây là phân công dự kiến, không phải xác nhận đóng góp đã hoàn thành.
 
@@ -61,7 +61,7 @@ Nhóm gắn ngày cụ thể theo lịch học; bảng này không chứng minh 
 
 Bắt đầu khi chạy được app, fixture seed đúng, browser/Java/JMeter sẵn sàng và TC có expected đã duyệt.
 
-Hoàn thành thực thi khi 36/36 TC có trạng thái nhất quán, actual và đường dẫn minh chứng; Blocked/Not run phải ghi nguyên nhân. Không có TC thiếu trạng thái. Mọi Fail được phân loại lỗi app/kịch bản/môi trường. Bug đã sửa phải liên kết retest. Chạy lại demo được trên máy nhóm.
+Hoàn thành thực thi khi 36/54 TC có trạng thái nhất quán, actual và đường dẫn minh chứng; Blocked/Not run phải ghi nguyên nhân. Không có TC thiếu trạng thái. Mọi Fail được phân loại lỗi app/kịch bản/môi trường. Bug đã sửa phải liên kết retest. Chạy lại demo được trên máy nhóm.
 
 Mục tiêu chấp nhận chức năng: không còn lỗi chưa xử lý làm sai quyền, số tiền hoặc tồn kho trong phạm vi đã kiểm thử; nếu chưa đạt vẫn báo cáo Fail trung thực. TC36 đạt khi đủ100samples, lỗi0 vàp95≤2000ms. Không đổi ngưỡng sau chạy để làm kết quả Pass.
 
@@ -70,3 +70,5 @@ Thống kê: Pass/(Pass+Fail); Blocked/Not run báo riêng. Một TC JMeter có 
 ## Rủi ro thực hiện
 
 Thiếu mạng tải Chromium: cài browser trước buổi demo bằng `python -m playwright install chromium`. Đường dẫn Windows có dấu với Java: runner dùng đường dẫn tương đối. Locator đổi: cập nhật theo UI_LOCATORS, giữ nguyên oracle nghiệp vụ. Máy bị tải nền: chạy lại workload đã chốt, giữ log và nêu điều kiện. Không reset server demo đang chứa dữ liệu người dùng.
+
+Bổ sung phân công: Hiển phụ trách TC37–TC49 (quyền đánh giá, API và dữ liệu cũ); Trúc phụ trách TC50–TC54 và phối hợp phần UI của TC37–TC49; Châu tiếp tục TC36. TC39 có ba trạng thái đầu vào nhưng chỉ tính một test case.

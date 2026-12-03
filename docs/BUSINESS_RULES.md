@@ -62,3 +62,15 @@
 ## Dữ liệu chuẩn kiểm tra báo cáo ngay sau reset
 
 Từ `2026-01-01` đến `2026-03-31`: có 2 đơn hoàn thành, tổng doanh thu **22.800.000 VND**. Các ngày có doanh thu là `2026-01-06` (4.200.000) và `2026-01-11` (18.600.000). Báo cáo tháng 1/2026 có cùng tổng. Dữ liệu sau seed-orders sẽ thay đổi tương ứng.
+
+## Yêu cầu giao diện bổ sung (UI)
+
+Các yêu cầu này được chốt từ yêu cầu thay đổi của người dùng, tách khỏi quy tắc nghiệp vụ BR.
+
+| Mã | Yêu cầu |
+|---|---|
+| UI01 | Giá lọc hiển thị dấu phẩy hàng nghìn, ví dụ 2,500,000; API nhận chuỗi số nguyên 2500000. |
+| UI02 | Bộ lọc cửa hàng chỉ có hiệu lực sau khi áp dụng thành công; tìm kiếm/sắp xếp/phân trang dùng bộ lọc đã áp dụng; lọc sai không thay thế bộ lọc cũ; xóa lọc khôi phục mặc định. |
+| UI03 | Sau khi tải thành công trang sản phẩm kế tiếp/trước, cuộn lên đầu trang. |
+| UI04 | Hình banner đổi theo CPU/RAM/VGA/PSU khi bấm liên kết danh mục hoặc chọn dropdown. |
+| UI05 | Admin chỉ áp dụng bộ lọc tên/danh mục/giá khi gửi form Tìm kiếm thành công; giá đảo bị từ chối và giữ lọc cũ; xóa lọc về ô trống và trang1. |

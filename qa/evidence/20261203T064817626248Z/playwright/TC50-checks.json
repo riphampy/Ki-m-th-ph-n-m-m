@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Hình nút danh mục 1",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "label": "Hình danh mục chọn 2",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "label": "Hình nút danh mục 2",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "label": "Hình danh mục chọn 3",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "label": "Hình nút danh mục 3",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "label": "Hình danh mục chọn 4",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "label": "Hình nút danh mục 4",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "label": "Hình danh mục chọn 1",
+    "actual": true,
+    "expected": true
+  }
+]

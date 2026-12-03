@@ -1,0 +1,58 @@
+[
+  {
+    "method": "POST",
+    "path": "/cart/items",
+    "status": 409,
+    "expected_status": 409,
+    "response": {
+      "errors": {
+        "quantity": "Sản phẩm Intel Core i3-12100F chỉ còn 0 trong kho"
+      },
+      "message": "Sản phẩm Intel Core i3-12100F chỉ còn 0 trong kho",
+      "success": false
+    }
+  },
+  {
+    "label": "Thông báo hết kho",
+    "actual": "Sản phẩm Intel Core i3-12100F chỉ còn 0 trong kho",
+    "expected": "Sản phẩm Intel Core i3-12100F chỉ còn 0 trong kho"
+  },
+  {
+    "method": "GET",
+    "path": "/cart",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "items": [],
+        "total": 0
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "label": "Giỏ không có sản phẩm",
+    "actual": [],
+    "expected": []
+  },
+  {
+    "method": "GET",
+    "path": "/cart",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "items": [],
+        "total": 0
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "label": "Tổng tiền giỏ rỗng",
+    "actual": 0,
+    "expected": 0
+  }
+]

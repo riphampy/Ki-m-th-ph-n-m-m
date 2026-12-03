@@ -1,0 +1,67 @@
+[
+  {
+    "method": "POST",
+    "path": "/products/5/reviews",
+    "status": 403,
+    "expected_status": 403,
+    "response": {
+      "errors": {},
+      "message": "Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành",
+      "success": false
+    }
+  },
+  {
+    "label": "Thông báo từ chối",
+    "actual": "Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành",
+    "expected": "Bạn chỉ có thể đánh giá sản phẩm đã mua trong đơn hàng hoàn thành"
+  },
+  {
+    "method": "GET",
+    "path": "/products/5",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "average_rating": 0,
+        "brand": "Intel",
+        "can_review": false,
+        "category_id": 1,
+        "created_at": "2026-01-01T09:00:00",
+        "description": "CPU Intel Core i5-12500. Dữ liệu mô phỏng phục vụ kiểm thử, giá không phải báo giá thị trường.",
+        "id": 5,
+        "is_active": true,
+        "name": "Intel Core i5-12500",
+        "price": 3400000,
+        "stock": 102
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "label": "Quyền đánh giá",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "method": "GET",
+    "path": "/products/5/reviews",
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "data": {
+        "items": [],
+        "page": 1,
+        "page_size": 12,
+        "total": 0
+      },
+      "message": "Thành công",
+      "success": true
+    }
+  },
+  {
+    "label": "Số đánh giá sau khi bị từ chối",
+    "actual": 0,
+    "expected": 0
+  }
+]

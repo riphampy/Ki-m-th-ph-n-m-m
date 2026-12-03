@@ -1,0 +1,29 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences <init>
+WARNING: Could not open/create prefs root node Software\JavaSoft\Prefs at root 0xffffffff80000001. Windows RegCreateKeyEx(...) returned error code 5.
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences WindowsRegOpenKey1
+WARNING: Trying to recreate Windows registry node Software\JavaSoft\Prefs at root 0xffffffff80000001.
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences openKey
+WARNING: Could not open windows registry node Software\JavaSoft\Prefs at root 0xffffffff80000001. Windows RegOpenKey(...) returned error code 2.
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences WindowsRegOpenKey1
+WARNING: Trying to recreate Windows registry node Software\JavaSoft\Prefs\org at root 0xffffffff80000001.
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences openKey
+WARNING: Could not open windows registry node Software\JavaSoft\Prefs\org at root 0xffffffff80000001. Windows RegOpenKey(...) returned error code 2.
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences WindowsRegOpenKey1
+WARNING: Trying to recreate Windows registry node Software\JavaSoft\Prefs\org\apache at root 0xffffffff80000001.
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences openKey
+WARNING: Could not open windows registry node Software\JavaSoft\Prefs\org\apache at root 0xffffffff80000001. Windows RegOpenKey(...) returned error code 2.
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences WindowsRegOpenKey1
+WARNING: Trying to recreate Windows registry node Software\JavaSoft\Prefs\org\apache\jmeter at root 0xffffffff80000001.
+Dec 03, 2026 1:45:33 PM java.util.prefs.WindowsPreferences openKey
+WARNING: Could not open windows registry node Software\JavaSoft\Prefs\org\apache\jmeter at root 0xffffffff80000001. Windows RegOpenKey(...) returned error code 2.
+Creating summariser <summary>
+Created the tree successfully using qa\jmeter\functional.jmx
+Starting standalone test @ 2026 Dec 3 13:45:40 ICT (1796280340836)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary =     19 in 00:00:01 =   17.5/s Avg:    14 Min:     1 Max:    87 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 3 13:45:42 ICT (1796280342201)
+... end of run

@@ -1,0 +1,27 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.11.0",
+  "java": "java version \"17.0.12\" 2024-07-16 LTS\nJava(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)\n",
+  "jmeter": "5.6.3",
+  "plan": "functional",
+  "plan_sha256": "5fb36c8a9222031d7f7b556373bbbdc217d152da9138ecfbd76c524bd91feb3e",
+  "users": 1,
+  "loops": 1,
+  "ramp_seconds": 1,
+  "p95_target_ms": 2000,
+  "error_target_percent": 0,
+  "database": "new temporary SQLite database, isolated from shop.db",
+  "source_sha256": {
+    "__init__.py": "6678a8b609f0cd5540c7935d3dfa322978ed0344c660dbdfafea587346450bec",
+    "api_docs.py": "65c41b4696238f41dff8e9a8a7d29f2f2669aa143344355d08bbb7dba99b4928",
+    "auth.py": "721d9b050490efc417a9fdc31774716f460b2b3a811003c094245fdf8a9c3621",
+    "core.py": "752b56b1294e7e66d3e40e56ad4bcef30bc9c30a9c0fe21c950c0ea50e235b4b",
+    "inventory.py": "91dd99ec71fa314c3b47986f169c9dfa7a4a67b67769df52f124e2ec8d6b6f97",
+    "models.py": "806a468016cf791f8e457d807faf2e6a72cddd64c511bf948938e42d5b293460",
+    "orders.py": "6e363606a980ed4d5ce0e3077847d7cbe9e38c801bcb1f9c365d064a3fa8a2ff",
+    "products.py": "7bdf8b2f872d86d3a67dd948d62cd59d50169e770c2822ebb77e2868748d6df0",
+    "reports.py": "e4313a8388e02769cf21fca295d9a1fe4852243a14176de0f981d79fa649f6ed",
+    "reviews.py": "8f680df09ed50c3c51d69f2f729e683aa73ae16bfaf46eb6636b1265ac788765",
+    "seed.py": "e2fa24f77a1795134788da9f7d561d57eb2d6d509ae822aa3cf671d8ec4b5379"
+  }
+}

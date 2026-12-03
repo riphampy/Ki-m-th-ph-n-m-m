@@ -1,0 +1,43 @@
+[
+  {
+    "label": "HTTP bộ lọc sai",
+    "actual": 400,
+    "expected": 400
+  },
+  {
+    "label": "HTTP chuyển trang với bộ lọc cũ",
+    "actual": 200,
+    "expected": 200
+  },
+  {
+    "label": "Danh mục giữ nguyên",
+    "actual": [
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU"
+    ],
+    "expected": [
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU",
+      "CPU"
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # Biên bản kiểm tra
 
-**Ghi chú lịch sử:** các mục dưới ghi lại giai đoạn xây backend/frontend ban đầu. Bộ kiểm thử BTL hiện dùng 25 Playwright TC, 10 JMeter API TC và 1 TC tải, cùng 12 backend test methods hồi quy. Xem [kết quả hiện tại](coursework/RESULTS.md), [hướng dẫn chạy](coursework/RUN_GUIDE.md) và [bug report](coursework/BUG_REPORT.md). Những dòng “chưa Selenium/JMeter” hoặc “chưa push” bên dưới chỉ đúng tại thời điểm biên bản ban đầu.
+**Ghi chú lịch sử:** các mục dưới ghi lại giai đoạn xây backend/frontend ban đầu. Bộ kiểm thử BTL hiện dùng 43 Playwright TC (UI/API), 10 JMeter API TC và 1 TC tải (tổng54 TC), cùng 14 backend test methods bổ trợ. Xem [kết quả hiện tại](coursework/RESULTS.md), [hướng dẫn chạy](coursework/RUN_GUIDE.md) và [bug report](coursework/BUG_REPORT.md). Những dòng “chưa Selenium/JMeter” hoặc “chưa push” bên dưới chỉ đúng tại thời điểm biên bản ban đầu.
 
 Ngày thực hiện: 11/11/2026 (Asia/Saigon). Môi trường Windows, Python 3.11.0.
 

@@ -1,0 +1,22 @@
+[
+  "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\java.EXE",
+  "-Dfile.encoding=UTF-8",
+  "-jar",
+  ".tools\\apache-jmeter-5.6.3\\bin\\ApacheJMeter.jar",
+  "-n",
+  "-t",
+  "qa\\jmeter\\functional.jmx",
+  "-l",
+  "qa\\results\\jmeter-functional-20261203T064530816955Z\\samples.jtl",
+  "-j",
+  "qa\\results\\jmeter-functional-20261203T064530816955Z\\jmeter.log",
+  "-e",
+  "-o",
+  "qa\\results\\jmeter-functional-20261203T064530816955Z\\dashboard",
+  "-Jhost=127.0.0.1",
+  "-Jport=55103",
+  "-Jusers=10",
+  "-Jloops=10",
+  "-Jramp=5",
+  "-Jjmeter.save.saveservice.assertion_results_failure_message=true"
+]

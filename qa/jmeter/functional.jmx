@@ -1,29 +1,31 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
   <hashTree>
     <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="API functional checks - one user" enabled="true">
       <boolProp name="TestPlan.serialize_threadgroups">true</boolProp>
       <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" enabled="true">
-        <collectionProp name="Arguments.arguments" />
+        <collectionProp name="Arguments.arguments"/>
       </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
     </TestPlan>
     <hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="API functional checks - one user" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="API functional checks - one user">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" enabled="true">
-          <boolProp name="LoopController.continue_forever">false</boolProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController">
           <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">1</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
-        <boolProp name="ThreadGroup.scheduler">false</boolProp>
       </ThreadGroup>
       <hashTree>
         <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="Session cookie per virtual user" enabled="true">
-          <collectionProp name="CookieManager.cookies" />
+          <collectionProp name="CookieManager.cookies"/>
           <boolProp name="CookieManager.clearEachIteration">true</boolProp>
+          <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
         </CookieManager>
-        <hashTree />
+        <hashTree/>
         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="JSON headers" enabled="true">
           <collectionProp name="HeaderManager.headers">
             <elementProp name="" elementType="Header">
@@ -32,22 +34,20 @@
             </elementProp>
           </collectionProp>
         </HeaderManager>
-        <hashTree />
+        <hashTree/>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="SETUP reset isolated QA DB" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/test/reset</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="SETUP reset isolated QA DB assertions" enabled="true">
@@ -55,9 +55,9 @@
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
     assert data.data.products == 100
     // Expected negative responses are successful test samples after all assertions pass.
@@ -68,24 +68,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC26 guest admin forbidden" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/admin/users</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC26 guest admin forbidden assertions" enabled="true">
@@ -93,11 +93,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '401' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;401&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == false
-    assert data.message == 'Bạn chưa đăng nhập'
+    assert data.message == &apos;Bạn chưa đăng nhập&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -106,36 +106,36 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC27 pagination huge integer" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC27 pagination huge integer">
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/products?page=99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC27 pagination huge integer assertions" enabled="true">
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC27 pagination huge integer assertions">
             <stringProp name="scriptLanguage">groovy</stringProp>
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '400' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;400&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == false
-    assert data.errors.page == 'Trang phải là số nguyên từ 1 đến 1000000'
+    assert data.errors.page == &apos;Trang phải là số nguyên từ 1 đến 1000000&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -144,30 +144,30 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="SETUP customer login" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments">
-              <elementProp name="" elementType="HTTPArgument">
-                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">{"email": "customer1@test.com", "password": "Customer@123"}</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
-            </collectionProp>
-          </elementProp>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="SETUP customer login">
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/auth/login</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&quot;email&quot;: &quot;customer1@test.com&quot;, &quot;password&quot;: &quot;Customer@123&quot;}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="SETUP customer login assertions" enabled="true">
@@ -175,11 +175,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
-    assert data.data.role == 'CUSTOMER'
+    assert data.data.role == &apos;CUSTOMER&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -188,24 +188,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC28 customer admin forbidden" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/admin/users</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC28 customer admin forbidden assertions" enabled="true">
@@ -213,11 +213,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '403' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;403&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == false
-    assert data.message == 'Bạn không có quyền thực hiện chức năng này'
+    assert data.message == &apos;Bạn không có quyền thực hiện chức năng này&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -226,30 +226,30 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC29 cart quantity type" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments">
-              <elementProp name="" elementType="HTTPArgument">
-                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">{"product_id": 4, "quantity": true}</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
-            </collectionProp>
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/cart/items</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&quot;product_id&quot;: 4, &quot;quantity&quot;: true}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC29 cart quantity type assertions" enabled="true">
@@ -257,11 +257,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '400' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;400&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == false
-    assert data.errors.quantity == 'Số lượng phải là số nguyên từ 1 trở lên'
+    assert data.errors.quantity == &apos;Số lượng phải là số nguyên từ 1 trở lên&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -270,30 +270,30 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC30 cart add totals" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments">
-              <elementProp name="" elementType="HTTPArgument">
-                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">{"product_id": 4, "quantity": 2}</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
-            </collectionProp>
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/cart/items</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&quot;product_id&quot;: 4, &quot;quantity&quot;: 2}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC30 cart add totals assertions" enabled="true">
@@ -301,9 +301,9 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '201' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;201&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
     assert data.data.items.size() == 1; assert data.data.items[0].quantity == 2; assert data.data.items[0].subtotal == 6000000; assert data.data.total == 6000000
     // Expected negative responses are successful test samples after all assertions pass.
@@ -314,30 +314,30 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC31 checkout COD" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments">
-              <elementProp name="" elementType="HTTPArgument">
-                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">{"recipient_name": "Khách JMeter", "phone": "0912345678", "address": "123 Nguyễn Trãi, Hà Nội"}</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
-            </collectionProp>
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/orders</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&quot;recipient_name&quot;: &quot;Khách JMeter&quot;, &quot;phone&quot;: &quot;0912345678&quot;, &quot;address&quot;: &quot;123 Nguyễn Trãi, Hà Nội&quot;}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC31 checkout COD assertions" enabled="true">
@@ -345,11 +345,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '201' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;201&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
-    assert data.data.status == 'PENDING'; assert data.data.total == 6000000; assert data.data.id == 11
+    assert data.data.status == &apos;PENDING&apos;; assert data.data.total == 6000000; assert data.data.id == 11
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -358,24 +358,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC31 checkout clears cart" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/cart</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC31 checkout clears cart assertions" enabled="true">
@@ -383,9 +383,9 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
     assert data.data.items.size() == 0; assert data.data.total == 0
     // Expected negative responses are successful test samples after all assertions pass.
@@ -396,30 +396,30 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="SETUP admin login" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments">
-              <elementProp name="" elementType="HTTPArgument">
-                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">{"email": "admin@test.com", "password": "Admin@123"}</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
-            </collectionProp>
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/auth/login</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&quot;email&quot;: &quot;admin@test.com&quot;, &quot;password&quot;: &quot;Admin@123&quot;}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="SETUP admin login assertions" enabled="true">
@@ -427,11 +427,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
-    assert data.data.role == 'ADMIN'
+    assert data.data.role == &apos;ADMIN&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -440,30 +440,30 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC32 reject skipped status" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments">
-              <elementProp name="" elementType="HTTPArgument">
-                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">{"status": "SHIPPING"}</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
-            </collectionProp>
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/admin/orders/11/status</stringProp>
           <stringProp name="HTTPSampler.method">PUT</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&quot;status&quot;: &quot;SHIPPING&quot;}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC32 reject skipped status assertions" enabled="true">
@@ -471,11 +471,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '409' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;409&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == false
-    assert data.errors.status == 'Không thể chuyển từ Chờ xác nhận sang Đang giao'
+    assert data.errors.status == &apos;Không thể chuyển từ Chờ xác nhận sang Đang giao&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -484,24 +484,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC32 status unchanged" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/orders/11</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC32 status unchanged assertions" enabled="true">
@@ -509,11 +509,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
-    assert data.data.status == 'PENDING'
+    assert data.data.status == &apos;PENDING&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -522,30 +522,30 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC33 confirm order" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments">
-              <elementProp name="" elementType="HTTPArgument">
-                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">{"status": "CONFIRMED"}</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
-            </collectionProp>
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/admin/orders/11/status</stringProp>
           <stringProp name="HTTPSampler.method">PUT</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&quot;status&quot;: &quot;CONFIRMED&quot;}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC33 confirm order assertions" enabled="true">
@@ -553,11 +553,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
-    assert data.data.status == 'CONFIRMED'
+    assert data.data.status == &apos;CONFIRMED&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -566,24 +566,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC33 stock decremented" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/products/4</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC33 stock decremented assertions" enabled="true">
@@ -591,9 +591,9 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
     assert data.data.stock == 101
     // Expected negative responses are successful test samples after all assertions pass.
@@ -604,24 +604,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC34 cancel confirmed" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/orders/11/cancel</stringProp>
           <stringProp name="HTTPSampler.method">PUT</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC34 cancel confirmed assertions" enabled="true">
@@ -629,11 +629,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
-    assert data.data.status == 'CANCELLED'
+    assert data.data.status == &apos;CANCELLED&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -642,24 +642,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC34 stock restored" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/products/4</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC34 stock restored assertions" enabled="true">
@@ -667,9 +667,9 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
     assert data.data.stock == 103
     // Expected negative responses are successful test samples after all assertions pass.
@@ -680,24 +680,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC34 repeated cancel rejected" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/orders/11/cancel</stringProp>
           <stringProp name="HTTPSampler.method">PUT</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC34 repeated cancel rejected assertions" enabled="true">
@@ -705,11 +705,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '409' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;409&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == false
-    assert data.errors.status == 'Không được hủy đơn ở trạng thái Đã hủy'
+    assert data.errors.status == &apos;Không được hủy đơn ở trạng thái Đã hủy&apos;
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -718,24 +718,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC34 stock restored once" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/products/4</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC34 stock restored once assertions" enabled="true">
@@ -743,9 +743,9 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
     assert data.data.stock == 103
     // Expected negative responses are successful test samples after all assertions pass.
@@ -756,24 +756,24 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TC35 revenue seed oracle" enabled="true">
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
-            <collectionProp name="Arguments.arguments" />
-          </elementProp>
+          <intProp name="HTTPSampler.connect_timeout">10000</intProp>
+          <intProp name="HTTPSampler.response_timeout">15000</intProp>
           <stringProp name="HTTPSampler.domain">${__P(host,127.0.0.1)}</stringProp>
           <stringProp name="HTTPSampler.port">${__P(port,5001)}</stringProp>
           <stringProp name="HTTPSampler.protocol">http</stringProp>
           <stringProp name="HTTPSampler.path">/api/admin/reports/revenue?from=2026-01-01&amp;to=2026-03-31</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
-          <stringProp name="HTTPSampler.connect_timeout">10000</stringProp>
-          <stringProp name="HTTPSampler.response_timeout">15000</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
-          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
           <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="TC35 revenue seed oracle assertions" enabled="true">
@@ -781,11 +781,11 @@ try {
             <stringProp name="cacheKey">true</stringProp>
             <stringProp name="script">import groovy.json.JsonSlurper
 try {
-    assert prev.getResponseCode() == '200' : 'Unexpected HTTP ' + prev.getResponseCode()
+    assert prev.getResponseCode() == &apos;200&apos; : &apos;Unexpected HTTP &apos; + prev.getResponseCode()
     def data = new JsonSlurper().parseText(prev.getResponseDataAsString())
-    if (!prev.getSampleLabel().startsWith('TC36')) log.info(prev.getSampleLabel() + ' actual JSON: ' + prev.getResponseDataAsString())
+    if (!prev.getSampleLabel().startsWith(&apos;TC36&apos;)) log.info(prev.getSampleLabel() + &apos; actual JSON: &apos; + prev.getResponseDataAsString())
     assert data.success == true
-    assert data.data == [[order_count:1, period:'2026-01-06', revenue:4200000], [order_count:1, period:'2026-01-11', revenue:18600000]]
+    assert data.data == [[order_count:1, period:&apos;2026-01-06&apos;, revenue:4200000], [order_count:1, period:&apos;2026-01-11&apos;, revenue:18600000]]
     // Expected negative responses are successful test samples after all assertions pass.
     prev.setSuccessful(true)
 } catch (Throwable failure) {
@@ -794,8 +794,10 @@ try {
     prev.setSuccessful(false)
 }
 </stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
           </JSR223Assertion>
-          <hashTree />
+          <hashTree/>
         </hashTree>
       </hashTree>
     </hashTree>

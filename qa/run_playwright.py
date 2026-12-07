@@ -93,7 +93,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=['id', 'status', 'seconds', 'actual', 'detail', 'evidence'])
         writer.writeheader()
         writer.writerows(records)
-    rows = ''.join(f'<tr><td>{r["id"]}</td><td>{r["status"]}</td><td>{r["seconds"]}</td><td>{html.escape(r["actual"])}</td><td><a href="{r["evidence"]}">Screenshot/log</a> <a href="{r["id"]}-trace.zip">Trace</a><pre>{html.escape(r["detail"])}</pre></td></tr>' for r in records)
+    rows = ''.join(f'<tr><td>{r["id"]}</td><td>{r["status"]}</td><td>{r["seconds"]}</td><td>{html.escape(r["actual"])}</td><td><a href="{r["evidence"]}">Screenshot/log</a> <a href="{r["id"]}-trace.zip">Trace</a> <a href="{r["id"]}-checks.json">Đối chiếu JSON</a><pre>{html.escape(r["detail"])}</pre></td></tr>' for r in records)
     (out / 'report.html').write_text('<!doctype html><meta charset="utf-8"><title>Playwright results</title><style>body{font:16px Arial;margin:32px}td,th{border:1px solid #ddd;padding:10px}table{border-collapse:collapse}pre{white-space:pre-wrap;max-width:600px}</style><h1>Playwright PC Parts Shop</h1><p>' + stamp + f' — {duration}s</p><table><tr><th>TC</th><th>Status</th><th>Seconds</th><th>Observed assertions</th><th>Evidence</th></tr>' + rows + '</table>', encoding='utf-8')
     print((out / 'console.log').read_text(encoding='utf-8'))
     print('Evidence:', out)

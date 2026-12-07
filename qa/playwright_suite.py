@@ -3,6 +3,7 @@ import os
 import json
 import re
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright, expect
@@ -64,18 +65,47 @@ class ShopUI(unittest.TestCase):
         locator.fill(str(value))
         expect(locator).to_have_value(format(value, ','))
 
+    @contextmanager
+    def ui_check(self, label, expected, read_actual):
+        record = {'label': label, 'expected': expected, 'actual': None, 'result': 'Blocked'}
+        try:
+            yield
+            record['result'] = 'Pass'
+        except AssertionError as error:
+            record['result'] = 'Fail'
+            record['detail'] = str(error)
+            raise
+        except Exception as error:
+            record['detail'] = str(error)
+            raise
+        finally:
+            # Reading evidence must not hide the original assertion failure.
+            try:
+                record['actual'] = read_actual()
+            except Exception as error:
+                record['actual_unavailable'] = str(error)
+            self.checks.append(record)
+
+    def value_is(self, tid, expected, label=None):
+        locator = self.page.get_by_test_id(tid)
+        with self.ui_check(label or f'Giá trị ô {tid}', str(expected), lambda: locator.input_value(timeout=1000)):
+            expect(locator).to_have_value(str(expected))
+
     def text_is(self, tid, expected):
         locator = self.page.get_by_test_id(tid)
         if tid == 'toast-message':
             locator = locator.locator('#toast-text')
-        expect(locator).to_have_text(expected)
+        with self.ui_check(f'Nội dung {tid}', expected, lambda: locator.inner_text(timeout=1000)):
+            expect(locator).to_have_text(expected)
         self.observations.append(f'{tid}: {locator.inner_text()}')
 
     def money_is(self, tid, expected):
         locator = self.page.get_by_test_id(tid)
         amount = format(expected, ',').replace(',', '.')
-        expect(locator).to_have_text(re.compile(r'^(?:Tổng cộng: )?' + re.escape(amount) + r'\s*₫$'))
-        self.assertEqual(int(re.sub(r'\D', '', locator.inner_text())), expected)
+        with self.ui_check(f'Số tiền {tid} (VND)', expected,
+                           lambda: int(re.sub(r'\D', '', locator.inner_text(timeout=1000)))):
+            expect(locator).to_have_text(re.compile(r'^(?:Tổng cộng: )?' + re.escape(amount) + r'\s*₫$'))
+            self.assertEqual(int(re.sub(r'\D', '', locator.inner_text())), expected)
         self.observations.append(f'{tid}: {expected} VND')
 
     def login(self, admin=False, email=None, password=None):
@@ -274,7 +304,7 @@ class ShopUI(unittest.TestCase):
         self.money_is('cart-item-subtotal-4', 6000000)
         self.money_is('cart-total-amount', 6000000)
         self.page.reload()
-        expect(self.el('cart-item-quantity-input-4')).to_have_value('2')
+        self.value_is('cart-item-quantity-input-4', '2', 'Số lượng giỏ hàng sau khi tải lại trang')
         self.money_is('cart-total-amount', 6000000)
 
     def test_TC13_cart_quantity_zero(self):

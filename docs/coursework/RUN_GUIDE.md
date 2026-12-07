@@ -109,11 +109,26 @@ Mở Thread Group → HTTP Request → JSR223 Assertion để giải thích. Có
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -v
 ```
 
-14test methods backend là kiểm thử bổ trợ, không cộng vào tổng54TC Playwright/JMeter. Chọn các lần chạy mới nhất phù hợp để lập bảng trạng thái từng TC; không gộp tất cả retries thành số case mới.
+14test methods backend là kiểm thử bổ trợ, không cộng vào tổng54TC Playwright/JMeter. Ngoài ra, `tests/test_qa_evidence.py` có 4 kiểm tra cơ chế ghi minh chứng (thành công, thất bại, không đọc được phần tử và lỗi thực thi), cũng không cộng vào tổng54TC. Chọn các lần chạy mới nhất phù hợp để lập bảng trạng thái từng TC; không gộp tất cả retries thành số case mới.
 
 Quy ước: Pass=mọi assertion đạt; Fail=có sai khác (phân loại app/script sau phân tích); Blocked=không đủ môi trường/tiền điều kiện; Not run=chưa thực thi. Lưu lý do và log cho hai trạng thái sau. Tỷ lệ đạt=Pass/(Pass+Fail), không âm thầm bỏ case Fail hoặc chưa chạy khỏi thống kê.
 
 ## 7 Khắc phục lỗi thường gặp
+
+`TCxx-checks.json` ghi dữ liệu đối chiếu API, fixture và các kiểm tra giao diện qua
+`text_is`, `money_is`, `value_is`. Với kiểm tra giao diện, `label` là nội dung kiểm tra,
+`expected` là giá trị mong đợi được xác định trong mã, `actual` là giá trị đọc từ trang
+sau khi assertion kết thúc, `result` là trạng thái của riêng kiểm tra đó. Khi assertion
+thất bại, tệp vẫn ghi `Fail` và `detail`; nếu không đọc được phần tử, `actual` là `null`
+và có `actual_unavailable`, không tự thay bằng giá trị mong đợi. `Blocked` ở bản ghi
+biểu thị lỗi thực thi kiểm tra; trạng thái toàn TC do runner quyết định và cần phân tích log.
+Các assertion trực tiếp ngoài những helper trên chưa được liệt kê đầy đủ trong JSON;
+xem thêm mã kiểm thử và `console.log`. Tệp JSON không phải bản ghi đầy đủ mọi assertion.
+
+Nếu minh chứng cũ chứa `[]`, không điền lại bằng tay. Chạy lại TC với mã ghi minh chứng
+đã cập nhật, ví dụ `python -m qa.run_playwright --case TC12`, rồi mở thư mục mới được in
+sau dòng `Evidence:`. Báo cáo HTML mới có liên kết **Đối chiếu JSON**. Giữ nguyên các
+lần chạy cũ và chỉ cập nhật số liệu báo cáo khi đã chọn rõ lần chạy mới.
 
 | Hiện tượng | Cách xử lý |
 |---|---|

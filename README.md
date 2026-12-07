@@ -119,19 +119,68 @@ Mọi request ghi dữ liệu dùng `BEGIN IMMEDIATE`, giữ khóa ghi trước 
 
 ## Chạy kiểm thử tự động
 
+Chạy các lệnh dưới đây từ thư mục gốc dự án, sau khi tạo `.venv` và cài dependencies kiểm thử theo phần đầu README. Bộ bài tập lớn gồm **54 TC: 43 Playwright, 10 JMeter chức năng và 1 JMeter tải**. Lệnh `unittest discover` chỉ chạy các kiểm thử bổ trợ trong `tests/`, không chạy bộ 54 TC này.
+
+### Playwright — 43 TC giao diện và API
+
+Chạy toàn bộ TC01–TC25 và TC37–TC54:
+
 ```powershell
-.\.venv\Scripts\python -X utf8 -m unittest discover -v
+.\.venv\Scripts\python.exe -X utf8 -m qa.run_playwright
 ```
 
-Hoặc chỉ chạy smoke test ngắn theo đề bài:
+Chạy riêng TC12 và hiện trình duyệt khi demo:
 
 ```powershell
-.\.venv\Scripts\python -X utf8 -m unittest tests.test_backend.BackendTests.test_smoke_register_checkout_confirm_cancel -v
+$env:HEADLESS = '0'
+.\.venv\Scripts\python.exe -X utf8 -m qa.run_playwright --case TC12
+Remove-Item Env:HEADLESS
 ```
 
-Test dùng DB tạm, không xóa `shop.db`. Bao phủ đăng ký → đăng nhập → giỏ → đặt đơn → xác nhận → trừ kho → hủy → hoàn kho, validation, phân quyền, báo cáo, reset, API prod, và 100 request HTTP qua Waitress. Test đồng thời xác nhận 2 đơn tranh 1 sản phẩm kiểm tra không bán quá kho.
+Mặc định chạy ẩn trình duyệt. Runner tự tạo server và DB tạm, reset dữ liệu trước mỗi TC; không cần chạy `run.py` trước và không xóa `shop.db`. Playwright thao tác/kiểm tra trình duyệt; unittest tổ chức thực thi; runner của nhóm xuất báo cáo HTML.
 
-Đã có bộ Playwright và JMeter trong `qa/`, liên kết TC trong `docs/coursework/`. Locator được mô tả trong `docs/UI_LOCATORS.md`. Request ghi SQLite được tuần tự hóa; kết quả thử 100 request không phải cam kết throughput cho mọi kịch bản.
+### JMeter — 10 TC chức năng và 1 TC tải
+
+Cần Java và JMeter 5.6.3 theo [RUN_GUIDE.md](docs/coursework/RUN_GUIDE.md). Chạy lần lượt:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m qa.run_jmeter --plan functional
+.\.venv\Scripts\python.exe -X utf8 -m qa.run_jmeter --plan catalog-load --users 10 --loops 10 --ramp 5 --p95-ms 2000
+```
+
+`functional` chạy TC26–TC35; `catalog-load` chạy TC36 với 10 người dùng, mỗi người 10 lượt, ramp-up 5 giây và ngưỡng p95 2.000 ms. Runner tự chuẩn bị server và DB tạm riêng. Các TC chức năng có bước chuẩn bị và phụ thuộc dữ liệu, nên chạy cả plan thay vì tách tùy ý từng request.
+
+### Mở báo cáo và minh chứng
+
+Sau mỗi lần chạy, mở đúng thư mục được in sau dòng `Evidence:` trong `qa/results/`:
+
+| Bộ kiểm thử | Tệp cần xem |
+|---|---|
+| Playwright | `report.html`: trạng thái từng TC, thời gian, liên kết ảnh, trace và đối chiếu JSON |
+| Playwright | `TCxx-checks.json`: dữ liệu đối chiếu được helper ghi nhận; không liệt kê đầy đủ mọi assertion trực tiếp |
+| Playwright | `TCxx-trace.zip`: mở bằng Playwright Trace Viewer để xem lại diễn biến |
+| JMeter | `dashboard/index.html`: thống kê các request và thời gian phản hồi |
+| JMeter | `results.json`: trạng thái theo mã TC; `samples.jtl` và `jmeter.log`: minh chứng chi tiết |
+
+Không sửa minh chứng cũ bằng tay. Mỗi lần chạy tạo thư mục mới; kết quả trong [RESULTS.md](docs/coursework/RESULTS.md) là bộ kết quả đã chọn lưu, không tự đổi theo mỗi lần demo. Số request JMeter khác số TC; thời gian chạy toàn runner khác thời gian phản hồi API.
+
+### Kiểm thử bổ trợ bằng unittest
+
+Chạy 14 kiểm thử backend và 4 kiểm tra cơ chế ghi minh chứng, **không cộng vào tổng 54 TC**:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -v
+```
+
+Chỉ chạy smoke test backend:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_backend.BackendTests.test_smoke_register_checkout_confirm_cancel -v
+```
+
+Các kiểm thử backend dùng DB tạm, bao phủ đăng ký → đăng nhập → giỏ → đặt đơn → xác nhận → trừ kho → hủy → hoàn kho, validation, phân quyền, báo cáo, reset, API prod và 100 request HTTP qua Waitress. Test đồng thời xác nhận 2 đơn tranh 1 sản phẩm kiểm tra không bán quá kho. Request ghi SQLite được tuần tự hóa; kết quả thử 100 request không phải cam kết throughput cho mọi kịch bản.
+
+Xem [hướng dẫn chạy chi tiết](docs/coursework/RUN_GUIDE.md), [liên kết TC với mã kiểm thử](docs/coursework/TRACEABILITY.md) và [locator giao diện](docs/UI_LOCATORS.md).
 
 ## Cấu trúc
 
@@ -141,7 +190,11 @@ app/seed.py          Seed/reset cố định
 app/api_docs.py      Hợp đồng Swagger và dữ liệu sinh tài liệu API
 frontend/            14 trang HTML, CSS/JS dùng chung
 scripts/export_api.py Sinh lại docs/API.md và docs/openapi.json
-tests/              Smoke, nghiệp vụ, concurrency (DB tạm)
+tests/               Kiểm thử backend và cơ chế ghi minh chứng (bổ trợ)
+qa/                  Bộ Playwright/JMeter, runner và tổng hợp kết quả
+qa/results/          Kết quả từng lần chạy tại máy (không commit)
+qa/evidence/         Minh chứng các lần chạy đã chọn lưu
+docs/coursework/     Test Plan, scenario, TC, kết quả, bug report, hướng dẫn chạy
 docs/                API, BUSINESS_RULES, VERIFICATION
 run.py               Waitress cổng 5000
 ```
